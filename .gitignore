@@ -1,0 +1,13 @@
+# Run artefacts are never committed; share large run folders through Drive.
+outputs/runs/
+
+# DEM tiles are not committed.
+data/raw/*.tif
+data/raw/*.tiff
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
