@@ -14,6 +14,7 @@ import { useShallow } from 'zustand/react/shallow';
 
 setWorkerUrl(maplibreWorkerUrl);
 import type { DerivedNode, LoadedDataset, RealArea } from '../data/types';
+import { assetUrl } from '../lib/baseUrl';
 import { clampDpr, enuToLatLon } from '../lib/geo';
 import { extractSimIncidents, resolveAssetCoords, sectorLabelAr } from '../lib/incidents';
 import type { AreaAnchor } from '../lib/geoWorkerMath';
@@ -354,7 +355,7 @@ function buildUnifiedStyle(initialMode: 'satellite' | 'dark' | 'xray'): StyleSpe
     },
     [LOCAL_TILES_SOURCE_ID]: {
       type: 'raster',
-      tiles: ['/tiles/{z}/{y}/{x}.jpg'],
+      tiles: [assetUrl('tiles/{z}/{y}/{x}.jpg')],
       tileSize: 256,
       minzoom: 11,
       maxzoom: 15,
@@ -429,8 +430,8 @@ function buildUnifiedStyle(initialMode: 'satellite' | 'dark' | 'xray'): StyleSpe
 
   // Attach dark-mode GeoJSON immediately only when starting in dark mode; otherwise lazy-attach on toggle
   if (initialMode === 'dark') {
-    sources.localRoads = { type: 'geojson', data: '/geo/roads.geojson' };
-    sources.localBuildings = { type: 'geojson', data: '/geo/buildings.geojson' };
+    sources.localRoads = { type: 'geojson', data: assetUrl('geo/roads.geojson') };
+    sources.localBuildings = { type: 'geojson', data: assetUrl('geo/buildings.geojson') };
     layers.splice(
       1,
       0,
@@ -1115,7 +1116,7 @@ export const TwinCanvas: React.FC<TwinCanvasProps> = ({ data }) => {
       if (!map.getSource(SENTINEL_SOURCE_ID)) {
         map.addSource(SENTINEL_SOURCE_ID, {
           type: 'image',
-          url: '/geo/basemap_2026.webp',
+          url: assetUrl('geo/basemap_2026.webp'),
           coordinates: [
             [b.west, b.north],
             [b.east, b.north],
@@ -1644,10 +1645,10 @@ export const TwinCanvas: React.FC<TwinCanvasProps> = ({ data }) => {
           ? CUSTOM_LAYER_ID
           : undefined;
       if (!map.getSource('localBuildings')) {
-        map.addSource('localBuildings', { type: 'geojson', data: '/geo/buildings.geojson' });
+        map.addSource('localBuildings', { type: 'geojson', data: assetUrl('geo/buildings.geojson') });
       }
       if (!map.getSource('localRoads')) {
-        map.addSource('localRoads', { type: 'geojson', data: '/geo/roads.geojson' });
+        map.addSource('localRoads', { type: 'geojson', data: assetUrl('geo/roads.geojson') });
       }
       if (mapStyle === 'dark') {
         if (!map.getLayer('dark-local-buildings')) {

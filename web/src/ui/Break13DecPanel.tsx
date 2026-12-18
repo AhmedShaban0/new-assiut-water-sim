@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import type { LoadedDataset } from '../data/types';
+import { assetUrl } from '../lib/baseUrl';
 import { downloadCsvFile } from '../lib/csvExport';
 import { fmtInt, fmtNum } from '../lib/format';
 import { LIVE_SIM_AVAILABLE, STATIC_MODE_NOTE_AR, runCustomSimulationJob } from '../lib/simApi';
@@ -219,7 +220,7 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
 
   useEffect(() => {
     let alive = true;
-    fetch('/data/break_13dec.json')
+    fetch(assetUrl('data/break_13dec.json'))
       .then((r) => {
         if (!r.ok) throw new Error(`HTTP ${r.status}`);
         return r.json();

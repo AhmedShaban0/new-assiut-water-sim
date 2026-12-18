@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import type { LoadedDataset } from '../data/types';
 import { METRICS } from '../data/metrics';
+import { assetUrl } from '../lib/baseUrl';
 import { downloadCsvFile } from '../lib/csvExport';
 import { fmtInt, fmtNum, fmtPct } from '../lib/format';
 import { LIVE_SIM_AVAILABLE, STATIC_MODE_NOTE_AR, runCustomSimulationJob } from '../lib/simApi';
@@ -220,10 +221,10 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
     let cancelled = false;
     setLoadingExt(true);
     Promise.all([
-      fetch('/data/experiments.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('/data/validation_report.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('/data/dispatch_comparison.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
-      fetch('/data/control_comparison.json').then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(assetUrl('data/experiments.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(assetUrl('data/validation_report.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(assetUrl('data/dispatch_comparison.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      fetch(assetUrl('data/control_comparison.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]).then(([ex, va, di, ct]) => {
       if (cancelled) return;
       if (ex) setExpsData(ex as ExperimentsPayload);

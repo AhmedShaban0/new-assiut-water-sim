@@ -16,6 +16,7 @@ import './styles/global.css';
 import ReactDOM from 'react-dom/client';
 import App from './App';
 import { ErrorBoundary } from './components/ui/ErrorBoundary';
+import { assetUrl } from './lib/baseUrl';
 
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <ErrorBoundary name="التطبيق الرئيسي">
@@ -25,6 +26,6 @@ ReactDOM.createRoot(document.getElementById('root')!).render(
 
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {});
+    navigator.serviceWorker.register(assetUrl('sw.js')).catch(() => {});
   });
 }

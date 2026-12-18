@@ -208,16 +208,18 @@ function serveRepoDataPlugin(): Plugin {
         JSON.stringify(getMtimesPayload(), null, 2),
         'utf-8',
       );
-      // Surge static SPA fallback: copy index.html -> 200.html
+      // Static SPA fallbacks: 200.html (Surge) & 404.html (GitHub Pages)
       const indexHtml = path.join(outDir, 'index.html');
       if (fs.existsSync(indexHtml)) {
         fs.copyFileSync(indexHtml, path.join(outDir, '200.html'));
+        fs.copyFileSync(indexHtml, path.join(outDir, '404.html'));
       }
     },
   };
 }
 
 export default defineConfig(({ command }) => ({
+  base: process.env.VITE_BASE || '/',
   define: {
     __LIVE_SIM_API__: JSON.stringify(command === 'serve' || process.env.VITE_ENABLE_LIVE_API === 'true'),
   },

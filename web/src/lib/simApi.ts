@@ -1,4 +1,5 @@
 import type { CustomSimulationRun, SimulationInputParams } from '../store/useView';
+import { assetUrl } from './baseUrl';
 
 declare const __LIVE_SIM_API__: boolean | undefined;
 
@@ -24,7 +25,7 @@ export interface SimJobResponse {
  * for static hosting (Surge) without invoking `/api/simulate`. Clearly labelled as precomputed.
  */
 export async function loadPrecomputedBreak13DecRun(): Promise<CustomSimulationRun> {
-  const res = await fetch('/data/break_13dec.json', { cache: 'no-cache' });
+  const res = await fetch(assetUrl('data/break_13dec.json'), { cache: 'no-cache' });
   if (!res.ok) {
     throw new Error(`تعذّر تحميل ملف نتائج كسر 13 ديسمبر المحسوبة مسبقاً (HTTP ${res.status})`);
   }

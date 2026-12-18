@@ -1,6 +1,7 @@
 import type { z } from 'zod';
 import derivedRaw from './derived.json';
 import realAreasRaw from './real_areas.json';
+import { assetUrl } from '../lib/baseUrl';
 import {
   BasemapBoundsSchema,
   DerivedSchema,
@@ -123,32 +124,32 @@ export async function loadAllData(): Promise<LoadedDataset> {
   const [design, results, mtimesRes, baseBoundsRes, s2BoundsRes, tsRes] =
     await Promise.all([
       fetchAndValidateRequired(
-        '/data/design_v27-final.json',
+        assetUrl('data/design_v27-final.json'),
         'design_v27-final.json',
         'design/design_v27-final.json',
         DesignSchema,
       ),
       fetchAndValidateRequired(
-        '/data/results.json',
+        assetUrl('data/results.json'),
         'results.json',
         'simulation/results/results.json',
         ResultsSchema,
       ),
-      fetch('/data/mtimes.json', { cache: 'no-store' })
+      fetch(assetUrl('data/mtimes.json'), { cache: 'no-store' })
         .then((r) => (r.ok ? (r.json() as Promise<Record<string, string | null>>) : {}))
         .catch(() => ({})),
       fetchOptionalJson<BasemapBounds>(
-        '/geo/basemap.bounds.json',
+        assetUrl('geo/basemap.bounds.json'),
         'basemap.bounds.json',
         BasemapBoundsSchema,
       ),
       fetchOptionalJson<BasemapBounds>(
-        '/geo/basemap_2026.bounds.json',
+        assetUrl('geo/basemap_2026.bounds.json'),
         'basemap_2026.bounds.json',
         BasemapBoundsSchema,
       ),
       fetchOptionalJson<TimeseriesData>(
-        '/data/timeseries.json',
+        assetUrl('data/timeseries.json'),
         'timeseries.json',
         TimeseriesSchema,
       ),
