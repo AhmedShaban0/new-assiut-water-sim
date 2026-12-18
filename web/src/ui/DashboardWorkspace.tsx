@@ -425,9 +425,9 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
   const expB = expsData?.experiments.find((e) => e.id === cmpB) ?? null;
 
   return (
-    <div className="fixed inset-0 top-[3.25rem] z-30 flex flex-col bg-[#0B0E14] text-[#E6EDF3] md:flex-row">
+    <div className="glass-workspace-bg fixed inset-0 top-[3.25rem] z-30 flex flex-col text-[#F1F5F9] md:flex-row">
       {/* Sidebar Navigation */}
-      <aside className="flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-white/[0.08] bg-[#0C111B] p-2.5 md:w-56 md:flex-col md:overflow-y-auto md:border-b-0 md:border-l">
+      <aside className="glass-sidebar flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-[#E5D5BE]/12 p-2.5 md:w-56 md:flex-col md:overflow-y-auto md:border-b-0 md:border-l">
         <div className="hidden items-center gap-2 px-2.5 py-2 text-[0.74rem] font-bold text-[#94A3B8] md:flex">
           <IconActivity size={14} className="text-[#38BDF8]" />
           <span>لوحة التحليلات الهندسية</span>
@@ -475,7 +475,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
       {/* Main Scrollable Content */}
       <main className="panel-scroll flex-1 overflow-y-auto p-4 md:p-6">
         {/* Top Context Banner */}
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#111724]/90 px-4 py-2.5 shadow-sm">
+        <div className="glass-card mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl px-4 py-2.5">
           <div className="flex flex-wrap items-center gap-2.5 text-xs">
             <span className="inline-flex items-center gap-1.5 font-bold text-[#F1F5F9]">
               <IconDroplet size={14} className="text-[#38BDF8]" />
@@ -619,7 +619,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   <div
                     key={k.title}
                     data-src={k.src}
-                    className="rounded-xl border border-white/[0.08] bg-[#111724]/90 p-3.5 shadow-sm transition hover:border-[#0EA5E9]/35 hover:bg-[#141C2B]"
+                    className="glass-card rounded-xl p-3.5 transition"
                   >
                     <div className="flex items-start justify-between gap-2">
                       <div className="text-[0.74rem] font-medium text-[#94A3B8]">{k.title}</div>
@@ -638,7 +638,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
 
             {/* Quick Executive Insights Panel */}
             <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
-              <div className="rounded-xl border border-white/[0.08] bg-[#111724]/90 p-4">
+              <div className="glass-card rounded-xl p-4">
                 <h3 className="mb-2.5 flex items-center gap-2 text-sm font-bold text-[#F1F5F9]">
                   <IconActivity size={15} className="text-[#38BDF8]" />
                   <span>ملخص النتائج الهندسية (بيانات فعلية)</span>
@@ -650,7 +650,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   <li>• <strong>هيدروليكا EPANET 2.2 PDD</strong>: نموذج كامل للـ 61 منطقة ومقترن بكسور SimPy (مع رصد شفاف لضغط `AREA-14` البالغ `1.44 bar` مقابل حد `1.50 bar`).</li>
                 </ul>
               </div>
-              <div className="rounded-xl border border-white/[0.08] bg-[#111724]/90 p-4">
+              <div className="glass-card rounded-xl p-4">
                 <h3 className="mb-2.5 flex items-center gap-2 text-sm font-bold text-[#F1F5F9]">
                   <IconAlertTriangle size={15} className="text-amber-400" />
                   <span>أعلى 5 مناطق تأثراً بالعجز (من 61 منطقة)</span>
@@ -702,7 +702,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
 
             {tsChart && (
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <div data-src="timeseries.hourly.demand_ls" className="rounded-md border border-[#262D3B] bg-[#121721] p-3.5">
+                <div data-src="timeseries.hourly.demand_ls" className="glass-card rounded-xl p-3.5">
                   <div className="mb-2 flex items-center justify-between text-xs">
                     <span className="font-semibold text-[#E6EDF3]">الطلب الساعي للشبكة (L/s) — أول {tsChart.len} ساعة</span>
                     <span dir="ltr" className="font-mono-num text-[#38BDF8]">Max: {tsChart.maxD.toFixed(1)} L/s | Plant: 405 L/s</span>
@@ -726,7 +726,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   </div>
                 </div>
 
-                <div data-src="timeseries.hourly.tanks" className="rounded-md border border-[#262D3B] bg-[#121721] p-3.5">
+                <div data-src="timeseries.hourly.tanks" className="glass-card rounded-xl p-3.5">
                   <div className="mb-2 flex flex-wrap items-center justify-between gap-2 text-xs">
                     <span className="font-semibold text-[#E6EDF3]">مناسيب الخزانات النشطة (% من السعة)</span>
                     <div className="flex items-center gap-2 text-[0.7rem]">
@@ -754,7 +754,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
 
             {/* Monte Carlo 30-Year Shortage Histogram */}
             {histBins.length > 0 && (
-              <div data-src="experiments.json -> exp_A_baseline.raw_shortage_hours" className="rounded-md border border-[#262D3B] bg-[#121721] p-4">
+              <div data-src="experiments.json -> exp_A_baseline.raw_shortage_hours" className="glass-card rounded-xl p-4">
                 <div className="mb-2 flex items-center justify-between text-xs">
                   <span className="font-semibold text-[#E6EDF3]">توزيع ساعات العجز السنوية (30 سنة محاكاة مونت كارلو)</span>
                   <span dir="ltr" className="font-mono-num text-[#8B949E]">
@@ -804,7 +804,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   <option value="pressure">ترتيب حسب أقل ضغط</option>
                 </select>
               </div>
-              <div className="max-h-[65vh] overflow-y-auto rounded-md border border-[#262D3B] bg-[#121721]">
+              <div className="max-h-[65vh] overflow-y-auto glass-card rounded-xl">
                 <table className="w-full border-collapse text-xs">
                   <thead className="sticky top-0 bg-[#0E1117] text-[#8B949E]">
                     <tr className="border-b border-[#262D3B] text-right">
@@ -848,7 +848,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
             </div>
 
             {selectedArea && (
-              <div className="space-y-3 rounded-md border border-[#262D3B] bg-[#121721] p-4">
+              <div className="space-y-3 glass-card rounded-xl p-4">
                 <div className="text-[0.72rem] font-semibold text-[#8B949E]">تفاصيل المنطقة المختارة ({selectedArea.id})</div>
                 <h3 className="text-base font-bold text-[#E6EDF3]">{selectedArea.name_ar}</h3>
                 <div className="grid grid-cols-2 gap-2 rounded border border-[#1E2532] bg-[#0E1117] p-2.5 text-xs">
@@ -886,7 +886,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
           <div className="space-y-4">
             <h2 className="text-sm font-bold text-[#E6EDF3]">مقارنة سياسات التحكم الذكي (30 سنة مونت كارلو مقترنة)</h2>
             {ctrlData ? (
-              <div className="overflow-x-auto rounded-md border border-[#262D3B] bg-[#121721]">
+              <div className="overflow-x-auto glass-card rounded-xl">
                 <table className="w-full border-collapse text-xs">
                   <thead className="bg-[#0E1117] text-[#8B949E]">
                     <tr className="border-b border-[#262D3B] text-right">
@@ -930,7 +930,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
             <h2 className="text-sm font-bold text-[#E6EDF3]">سياسات توجيه فرق الصيانة وحجم أسطول عربيات المياه</h2>
             {dispData ? (
               <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-                <div className="overflow-x-auto rounded-md border border-[#262D3B] bg-[#121721] p-3">
+                <div className="overflow-x-auto glass-card rounded-xl p-3">
                   <div className="mb-2 text-xs font-bold text-[#E6EDF3]">مقارنة سياسات التوجيه (إجهاد 3× كسور · فريق واحد)</div>
                   <table className="w-full border-collapse text-xs">
                     <thead className="border-b border-[#262D3B] text-right text-[#8B949E]">
@@ -958,7 +958,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   </table>
                 </div>
 
-                <div className="overflow-x-auto rounded-md border border-[#262D3B] bg-[#121721] p-3">
+                <div className="overflow-x-auto glass-card rounded-xl p-3">
                   <div className="mb-2 text-xs font-bold text-[#E6EDF3]">تأثير عدد عربيات المياه (20 م³ لكل عربية)</div>
                   <table className="w-full border-collapse text-xs">
                     <thead className="border-b border-[#262D3B] text-right text-[#8B949E]">
@@ -1005,7 +1005,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
               </button>
             </div>
             {expsData ? (
-              <div className="overflow-x-auto rounded-md border border-[#262D3B] bg-[#121721]">
+              <div className="overflow-x-auto glass-card rounded-xl">
                 <table className="w-full border-collapse text-xs">
                   <thead className="bg-[#0E1117] text-[#8B949E]">
                     <tr className="border-b border-[#262D3B] text-right">
@@ -1067,7 +1067,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
               </label>
             </div>
             {expA && expB && (
-              <div className="overflow-x-auto rounded-md border border-[#262D3B] bg-[#121721]">
+              <div className="overflow-x-auto glass-card rounded-xl">
                 <table className="w-full border-collapse text-xs">
                   <thead className="bg-[#0E1117] text-[#8B949E]">
                     <tr className="border-b border-[#262D3B] text-right">
@@ -1109,7 +1109,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
         {/* SECTION 8: LIVE INTERACTIVE SIMULATION RUNNER & RUN EXPLORER */}
         {section === 'runner' && (
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <form onSubmit={handleRunLive} className="space-y-3 rounded-md border border-[#262D3B] bg-[#121721] p-4">
+            <form onSubmit={handleRunLive} className="space-y-3 glass-card rounded-xl p-4">
               <h2 className="text-sm font-bold text-[#E6EDF3]">
                 {PYTHON_BACKEND_AVAILABLE
                   ? 'تشغيل محاكاة حية عبر Python SimPy Backend'
@@ -1182,7 +1182,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
             </form>
 
             {/* Run History Explorer */}
-            <div className="space-y-2 rounded-md border border-[#262D3B] bg-[#121721] p-4">
+            <div className="space-y-2 glass-card rounded-xl p-4">
               <h2 className="text-sm font-bold text-[#E6EDF3]">سجل التشغيلات السابقة ({runHistory.length})</h2>
               {runHistory.length === 0 ? (
                 <div className="text-xs text-[#8B949E]">لم يتم تشغيل سيناريو مخصص في هذه الجلسة بعد.</div>
@@ -1234,7 +1234,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
               </div>
             </div>
             {valData ? (
-              <div className="overflow-x-auto rounded-md border border-[#262D3B] bg-[#121721]">
+              <div className="overflow-x-auto glass-card rounded-xl">
                 <table className="w-full border-collapse text-xs">
                   <thead className="bg-[#0E1117] text-[#8B949E]">
                     <tr className="border-b border-[#262D3B] text-right">

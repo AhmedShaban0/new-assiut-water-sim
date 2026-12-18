@@ -42,23 +42,56 @@
   font-family: var(--font-ar);
 }
 
-/* Clean Architectural Glass Panels — Crisp Hairline Borders & Subtle Depth */
+/* Unified Dark-Glass Nile-Blue -> Assiut-Desert Gradient System */
 .studio-card {
-  background: rgba(15, 20, 30, 0.88);
-  border: 1px solid rgba(148, 163, 184, 0.16);
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  color: #E6EDF3;
+  background: linear-gradient(145deg, rgba(10, 18, 30, 0.86) 0%, rgba(17, 19, 24, 0.85) 54%, rgba(28, 21, 14, 0.86) 100%);
+  border: 1px solid rgba(217, 155, 82, 0.19);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #F1F5F9;
 }
 
 .studio-card-solid {
-  background: rgba(13, 18, 28, 0.96);
-  border: 1px solid rgba(148, 163, 184, 0.22);
-  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.62), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: linear-gradient(145deg, rgba(8, 15, 26, 0.94) 0%, rgba(16, 18, 23, 0.94) 52%, rgba(27, 20, 13, 0.94) 100%);
+  border: 1px solid rgba(217, 155, 82, 0.24);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #F1F5F9;
+}
+
+.glass-workspace-bg {
+  background:
+    radial-gradient(ellipse 52% 55% at 88% 12%, rgba(14, 165, 233, 0.13) 0%, transparent 68%),
+    radial-gradient(ellipse 52% 58% at 14% 86%, rgba(217, 155, 82, 0.16) 0%, transparent 70%),
+    linear-gradient(248deg, #080E18 0%, #0D1624 38%, #161514 70%, #21180F 100%);
+}
+
+.glass-card {
+  background: linear-gradient(145deg, rgba(11, 19, 32, 0.76) 0%, rgba(17, 19, 25, 0.76) 55%, rgba(28, 21, 14, 0.76) 100%);
+  border: 1px solid rgba(229, 213, 190, 0.12);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.05);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  color: #E6EDF3;
+}
+
+.glass-card:hover {
+  border-color: rgba(56, 189, 248, 0.30);
+}
+
+.glass-topbar {
+  background: linear-gradient(270deg, rgba(8, 14, 24, 0.92) 0%, rgba(13, 21, 33, 0.90) 48%, rgba(27, 20, 13, 0.90) 100%);
+  border-bottom: 1px solid rgba(229, 213, 190, 0.13);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.38);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.glass-sidebar {
+  background: linear-gradient(180deg, rgba(9, 16, 28, 0.88) 0%, rgba(17, 18, 22, 0.88) 58%, rgba(26, 19, 13, 0.88) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
 }
 
 /* Primary Clean Action */

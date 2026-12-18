@@ -424,7 +424,7 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
       </div>
 
       {/* Interactive Replay Controls */}
-      <div className="rounded-lg border border-[#262D3B] bg-[#121824] p-3">
+      <div className="glass-card rounded-xl p-3">
         <div className="flex flex-wrap items-end gap-3 text-xs">
           <div>
             <label className="block text-[0.7rem] text-slate-400">ساعة بداية الكسر (Start Hour)</label>
@@ -570,7 +570,7 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
             الكسر {fmtNum(s.total_unmet_m3, 1)} مقابل الأساس {fmtNum(s.baseline_unmet_m3, 1)} m³
           </div>
         </div>
-        <div className="rounded-lg border border-[#262D3B] bg-[#121824] p-3">
+        <div className="glass-card rounded-xl p-3">
           <div className="text-[0.7rem] text-slate-400">إجمالي منطقة-ساعة عجز</div>
           <div dir="ltr" className="font-mono-num mt-1 text-xl font-bold text-amber-300">
             {fmtInt(s.total_shortage_area_hours)} area·h
@@ -579,7 +579,7 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
             {fmtInt(s.affected_area_count)} منطقة متأثرة (محسوبة من EPANET)
           </div>
         </div>
-        <div className="rounded-lg border border-[#262D3B] bg-[#121824] p-3">
+        <div className="glass-card rounded-xl p-3">
           <div className="text-[0.7rem] text-slate-400">أدنى منسوب خزان الدائري (T-RN)</div>
           <div dir="ltr" className="font-mono-num mt-1 text-xl font-bold text-sky-300">
             {fmtNum(s.trn_min_break_m3, 0)} m³
@@ -588,14 +588,14 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
             الأساس {fmtNum(s.trn_min_baseline_m3, 0)} m³ · هبوط إضافي {fmtNum(s.trn_extra_drawdown_m3, 0)} m³
           </div>
         </div>
-        <div className="rounded-lg border border-[#262D3B] bg-[#121824] p-3">
+        <div className="glass-card rounded-xl p-3">
           <div className="text-[0.7rem] text-slate-400">زمن التعافي الكامل للضغط</div>
           <div dir="ltr" className="font-mono-num mt-1 text-xl font-bold text-emerald-300">
             {fmtInt(s.time_to_full_recovery_h)} h
           </div>
           <div className="mt-0.5 text-[0.68rem] text-slate-400">بعد إعادة فتح M5-01/M5-02 عند ساعة 12</div>
         </div>
-        <div className="rounded-lg border border-[#262D3B] bg-[#121824] p-3">
+        <div className="glass-card rounded-xl p-3">
           <div className="text-[0.7rem] text-slate-400">تخفيف العربات وخزانات المنازل</div>
           <div dir="ltr" className="font-mono-num mt-1 text-xl font-bold text-violet-300">
             {fmtNum(s.agent_hh_buffered_m3 + s.agent_tanker_delivered_m3, 1)} m³
@@ -609,7 +609,7 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
       {/* Dual SVG Charts: Tank Level Traces + Per-Area Pressure/Flow */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Tank Level Trace */}
-        <div className="rounded-lg border border-[#262D3B] bg-[#121824] p-3.5">
+        <div className="glass-card rounded-xl p-3.5">
           <div className="flex items-center justify-between">
             <h3 className="text-sm font-semibold text-slate-100">مناسيب الخزانات خلال 24 ساعة (T-RN الدائري مقابل الأساس)</h3>
             <span dir="ltr" className="font-mono-num text-[0.7rem] text-slate-400">m³ (0–3,000)</span>
@@ -637,7 +637,7 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
         </div>
 
         {/* Selected Affected Area Pressure & Flow Timeline */}
-        <div className="rounded-lg border border-[#262D3B] bg-[#121824] p-3.5">
+        <div className="glass-card rounded-xl p-3.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h3 className="text-sm font-semibold text-slate-100">الضغط والتدفق للمنطقة المتضررة (24 ساعة)</h3>
             <select
@@ -678,7 +678,7 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
 
       {/* Start-Hour Sensitivity Variants Table (02:00 vs 09:00 vs 18:00) */}
       {bundle && (
-        <div className="rounded-lg border border-[#262D3B] bg-[#121824] p-3.5">
+        <div className="glass-card rounded-xl p-3.5">
           <h3 className="text-sm font-semibold text-slate-100">حساسية توقيت بداية الكسر (02:00 مقابل 09:00 الموثّق مقابل 18:00)</h3>
           <div className="mt-2 overflow-x-auto">
             <table className="w-full text-right text-xs">
@@ -712,7 +712,7 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
       )}
 
       {/* Computed Affected Areas Table */}
-      <div className="rounded-lg border border-[#262D3B] bg-[#121824] p-3.5">
+      <div className="glass-card rounded-xl p-3.5">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-semibold text-slate-100">
             المناطق المتضررة المحسوبة من الشبكة ({report.affected_areas.length} منطقة)

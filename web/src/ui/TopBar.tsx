@@ -135,7 +135,7 @@ export const TopBar: React.FC<TopBarProps> = ({ data, onReturnHome }) => {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex h-[3.25rem] items-center justify-between border-b border-white/[0.08] bg-[#0B1019]/92 px-4 text-[#E6EDF3] backdrop-blur-md">
+    <header className="glass-topbar fixed inset-x-0 top-0 z-40 flex h-[3.25rem] items-center justify-between px-4 text-[#F1F5F9]">
       {/* Project Name + Live GIS Coords (click to return to Landing Page) */}
       <button
         type="button"
