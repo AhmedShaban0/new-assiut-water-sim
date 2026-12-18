@@ -159,14 +159,16 @@ export const SelectedInfoCard: React.FC<SelectedInfoCardProps> = ({ data, onClos
           <div className="flex flex-wrap items-center gap-1.5">
             <span
               className={`rounded border px-1.5 py-0.5 text-[0.76rem] font-semibold ${
-                selectedArea.boundary_status === 'no_published_boundary'
+                selectedArea.boundary_status !== 'pdf_traced'
                   ? 'border-amber-500/45 bg-amber-950/50 text-amber-300'
                   : 'border-sky-500/40 bg-sky-950/40 text-sky-300'
               }`}
             >
-              {selectedArea.boundary_status === 'no_published_boundary'
-                ? 'لا توجد حدود منشورة (No published boundary)'
-                : 'حدود متتبعة من مخطط PDF (Traced)'}
+              {selectedArea.boundary_status === 'estimated_from_map'
+                ? 'حدود تقريبية مستنتجة من الخريطة (Estimated from map)'
+                : selectedArea.boundary_status === 'no_published_boundary'
+                  ? 'لا توجد حدود منشورة (No published boundary)'
+                  : 'حدود متتبعة من مخطط PDF (Traced)'}
             </span>
           </div>
 

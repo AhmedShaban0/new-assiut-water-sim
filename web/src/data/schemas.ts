@@ -462,7 +462,7 @@ export const RealAreaSchema = z.object({
   name_ar: z.string(),
   aliases: z.array(z.string()),
   hayy: z.string(),
-  boundary_status: z.enum(['pdf_traced', 'no_published_boundary']),
+  boundary_status: z.enum(['pdf_traced', 'estimated_from_map', 'no_published_boundary']),
   source_note: z.string(),
   design_district_id: z.number().nullable(),
   trunk: z.string().nullable(),

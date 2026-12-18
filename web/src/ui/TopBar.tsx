@@ -211,12 +211,16 @@ export const TopBar: React.FC<TopBarProps> = ({ data }) => {
                   </div>
                   <span
                     className={`shrink-0 rounded px-1.5 py-0.5 text-[0.68rem] font-medium ${
-                      area.boundary_status === 'no_published_boundary'
+                      area.boundary_status !== 'pdf_traced'
                         ? 'bg-amber-500/15 text-amber-300'
                         : 'bg-sky-500/15 text-sky-300'
                     }`}
                   >
-                    {area.boundary_status === 'no_published_boundary' ? 'نقطة فقط' : 'PDF'}
+                    {area.boundary_status === 'estimated_from_map'
+                      ? 'تقريبي'
+                      : area.boundary_status === 'no_published_boundary'
+                        ? 'نقطة فقط'
+                        : 'PDF'}
                   </span>
                 </button>
               ))

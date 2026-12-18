@@ -176,7 +176,7 @@ export function computePackedAreaGeo(
     allCityPoints.push([aEnu.x, aEnu.z]);
 
     let fitsInside = false;
-    if (area.boundary_status === 'pdf_traced' && area.rings.length > 0 && area.rings[0].length >= 3) {
+    if (area.rings.length > 0 && area.rings[0].length >= 3) {
       let minX = Infinity;
       let maxX = -Infinity;
       let minZ = Infinity;
@@ -246,7 +246,7 @@ export function computePackedAreaGeo(
   }
 
   const polys = areas
-    .filter((a) => a.boundary_status === 'pdf_traced' && a.rings.length > 0)
+    .filter((a) => a.rings.length > 0 && a.rings[0].length >= 3)
     .map((a) => ({
       type: 'Feature' as const,
       properties: {

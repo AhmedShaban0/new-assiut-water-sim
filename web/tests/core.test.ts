@@ -94,18 +94,14 @@ test('real_areas.json validates cleanly with 63 non-DMA official areas', () => {
   );
   assert.equal(areas.length, 63);
   const traced = areas.filter((a) => a.boundary_status === 'pdf_traced');
-  const points = areas.filter((a) => a.boundary_status === 'no_published_boundary');
+  const estimated = areas.filter((a) => a.boundary_status === 'estimated_from_map');
   assert.equal(traced.length, 53);
-  assert.equal(points.length, 10);
+  assert.equal(estimated.length, 10);
   for (const area of areas) {
     assert.ok(area.hayy.trim().length > 0, `Area ${area.id} missing hayy`);
     assert.ok(!/dma/i.test(area.name_ar), `Area ${area.id} contains DMA in name_ar`);
     assert.ok(!/dma/i.test(area.source_note), `Area ${area.id} contains DMA in source_note`);
-    if (area.boundary_status === 'pdf_traced') {
-      assert.ok(area.rings.length >= 1 && area.rings[0].length >= 3, `Traced area ${area.id} missing polygon ring`);
-    } else {
-      assert.equal(area.rings.length, 0, `Point-only area ${area.id} must not invent polygon rings`);
-    }
+    assert.ok(area.rings.length >= 1 && area.rings[0].length >= 3, `Area ${area.id} missing polygon ring`);
   }
 });
 
@@ -169,8 +165,8 @@ test('geo worker math packs area projections into Float32Array and projects road
   assert.ok(packed.anchorsF32 instanceof Float32Array);
   assert.equal(packed.anchorsF32.length, 63 * AREA_ANCHOR_STRIDE);
   assert.ok(packed.hullsF32 instanceof Float32Array && packed.hullsF32.length >= 6);
-  assert.equal(packed.polyFC.features.length, 53);
-  assert.equal(packed.ptFC.features.length, 10);
+  assert.equal(packed.polyFC.features.length, 63);
+  assert.equal(packed.ptFC.features.length, 0);
 
   const unpacked = unpackAreaAnchors(packed.areaIds, packed.anchorsF32, origin);
   assert.equal(unpacked.size, 63);
