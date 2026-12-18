@@ -8,6 +8,27 @@ import { fmtInt, fmtNum, fmtPct } from '../lib/format';
 import { LIVE_SIM_AVAILABLE, PYTHON_BACKEND_AVAILABLE, STATIC_MODE_NOTE_AR, runCustomSimulationJob } from '../lib/simApi';
 import { DEFAULT_SIM_PARAMS, useView, type SimulationInputParams } from '../store/useView';
 import { Break13DecPanel } from './Break13DecPanel';
+import {
+  IconActivity,
+  IconAlertTriangle,
+  IconCheckCircle,
+  IconClock,
+  IconDatabase,
+  IconDownload,
+  IconDroplet,
+  IconFlask,
+  IconGauge,
+  IconGitCompare,
+  IconLayoutDashboard,
+  IconMapPin,
+  IconPlay,
+  IconShieldCheck,
+  IconSliders,
+  IconTrendingUp,
+  IconTruck,
+  IconWrench,
+  IconZap,
+} from '../components/ui/Icons';
 
 interface StatBlock {
   n: number;
@@ -150,17 +171,17 @@ type DashSection =
   | 'runner'
   | 'validation';
 
-const NAV_ITEMS: { id: DashSection; label: string }[] = [
-  { id: 'overview', label: 'نظرة عامة (KPIs)' },
-  { id: 'break13dec', label: 'كسر 13 ديسمبر (500 مم)' },
-  { id: 'charts', label: 'منحنيات الشبكة' },
-  { id: 'areas', label: 'الـ 61 منطقة' },
-  { id: 'control', label: 'الخزانات والتحكم' },
-  { id: 'dispatch', label: 'الفرق والتنكات' },
-  { id: 'experiments', label: 'التجارب A–J' },
-  { id: 'compare', label: 'مقارنة السيناريوهات' },
-  { id: 'runner', label: 'تشغيل حي وسجل' },
-  { id: 'validation', label: 'التحقق والتصدير' },
+const NAV_ITEMS: { id: DashSection; label: string; Icon: React.FC<{ size?: number; className?: string }> }[] = [
+  { id: 'overview', label: 'نظرة عامة (KPIs)', Icon: IconLayoutDashboard },
+  { id: 'break13dec', label: 'كسر 13 ديسمبر (500 مم)', Icon: IconAlertTriangle },
+  { id: 'charts', label: 'منحنيات الشبكة', Icon: IconTrendingUp },
+  { id: 'areas', label: 'الـ 61 منطقة', Icon: IconMapPin },
+  { id: 'control', label: 'الخزانات والتحكم', Icon: IconSliders },
+  { id: 'dispatch', label: 'الفرق والتنكات', Icon: IconTruck },
+  { id: 'experiments', label: 'التجارب A–J', Icon: IconFlask },
+  { id: 'compare', label: 'مقارنة السيناريوهات', Icon: IconGitCompare },
+  { id: 'runner', label: 'تشغيل حي وسجل', Icon: IconPlay },
+  { id: 'validation', label: 'التحقق والتصدير', Icon: IconShieldCheck },
 ];
 
 interface DashboardWorkspaceProps {
@@ -406,61 +427,72 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
   return (
     <div className="fixed inset-0 top-[3.25rem] z-30 flex flex-col bg-[#0B0E14] text-[#E6EDF3] md:flex-row">
       {/* Sidebar Navigation */}
-      <aside className="flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-[#262D3B] bg-[#0E1117] p-2 md:w-52 md:flex-col md:overflow-y-auto md:border-b-0 md:border-l">
-        <div className="hidden px-2 py-1.5 text-[0.72rem] font-bold uppercase tracking-wider text-[#8B949E] md:block">
-          لوحة التحليلات الهندسية
+      <aside className="flex shrink-0 flex-row gap-1 overflow-x-auto border-b border-white/[0.08] bg-[#0C111B] p-2.5 md:w-56 md:flex-col md:overflow-y-auto md:border-b-0 md:border-l">
+        <div className="hidden items-center gap-2 px-2.5 py-2 text-[0.74rem] font-bold text-[#94A3B8] md:flex">
+          <IconActivity size={14} className="text-[#38BDF8]" />
+          <span>لوحة التحليلات الهندسية</span>
         </div>
-        {NAV_ITEMS.map((item) => (
-          <button
-            key={item.id}
-            type="button"
-            onClick={() => setSection(item.id)}
-            className={`cursor-pointer whitespace-nowrap rounded px-2.5 py-1.5 text-right text-xs transition ${
-              section === item.id
-                ? 'border border-[#0EA5E9]/50 bg-[#0EA5E9]/15 font-semibold text-[#38BDF8]'
-                : 'text-[#8B949E] hover:bg-[#151A23] hover:text-[#E6EDF3]'
-            }`}
-          >
-            {item.label}
-          </button>
-        ))}
+        {NAV_ITEMS.map(({ id, label, Icon }) => {
+          const active = section === id;
+          return (
+            <button
+              key={id}
+              type="button"
+              onClick={() => setSection(id)}
+              className={`inline-flex cursor-pointer items-center gap-2 whitespace-nowrap rounded-lg px-2.5 py-2 text-right text-xs transition ${
+                active
+                  ? 'border border-[#0EA5E9]/45 bg-[#0EA5E9]/14 font-semibold text-[#38BDF8] shadow-[inset_0_1px_0_rgba(56,189,248,0.12)]'
+                  : 'border border-transparent text-[#94A3B8] hover:bg-white/[0.04] hover:text-[#F1F5F9]'
+              }`}
+            >
+              <Icon size={14} className={active ? 'text-[#38BDF8]' : 'text-[#64748B]'} />
+              <span>{label}</span>
+            </button>
+          );
+        })}
 
-        <div className="mt-auto hidden space-y-1.5 border-t border-[#262D3B] pt-2 md:block">
+        <div className="mt-auto hidden space-y-1.5 border-t border-white/[0.08] pt-3 md:block">
           <button
             type="button"
             onClick={handleExportAreasCsv}
-            className="w-full cursor-pointer rounded border border-[#262D3B] bg-[#151A23] px-2.5 py-1.5 text-[0.74rem] font-medium text-[#C9D1D9] hover:border-[#0EA5E9] hover:text-white"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#131926] px-2.5 py-2 text-[0.74rem] font-medium text-[#CBD5E1] transition hover:border-[#0EA5E9]/50 hover:bg-[#172030] hover:text-white"
           >
-            تصدير CSV للـ 61 منطقة
+            <IconDownload size={13} className="text-[#38BDF8]" />
+            <span>تصدير CSV للـ 61 منطقة</span>
           </button>
           <button
             type="button"
             onClick={handleExportExperimentsCsv}
             disabled={!expsData}
-            className="w-full cursor-pointer rounded border border-[#262D3B] bg-[#151A23] px-2.5 py-1.5 text-[0.74rem] font-medium text-[#C9D1D9] hover:border-[#0EA5E9] hover:text-white disabled:opacity-40"
+            className="inline-flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-white/[0.09] bg-[#131926] px-2.5 py-2 text-[0.74rem] font-medium text-[#CBD5E1] transition hover:border-[#0EA5E9]/50 hover:bg-[#172030] hover:text-white disabled:opacity-40"
           >
-            تصدير CSV للتجارب A–J
+            <IconDownload size={13} className="text-[#38BDF8]" />
+            <span>تصدير CSV للتجارب A–J</span>
           </button>
         </div>
       </aside>
 
       {/* Main Scrollable Content */}
-      <main className="panel-scroll flex-1 overflow-y-auto p-4 md:p-5">
+      <main className="panel-scroll flex-1 overflow-y-auto p-4 md:p-6">
         {/* Top Context Banner */}
-        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#262D3B] bg-[#121721] px-3.5 py-2">
-          <div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className="font-bold text-[#E6EDF3]">New Assiut Water — Engineering Analytics Platform</span>
-            <span dir="ltr" className="font-mono-num rounded bg-[#1E232D] px-1.5 py-0.5 text-[0.72rem] text-[#38BDF8]">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.08] bg-[#111724]/90 px-4 py-2.5 shadow-sm">
+          <div className="flex flex-wrap items-center gap-2.5 text-xs">
+            <span className="inline-flex items-center gap-1.5 font-bold text-[#F1F5F9]">
+              <IconDroplet size={14} className="text-[#38BDF8]" />
+              New Assiut Water — Engineering Analytics
+            </span>
+            <span dir="ltr" className="font-mono-num rounded-md border border-[#38BDF8]/25 bg-[#0EA5E9]/10 px-2 py-0.5 text-[0.72rem] text-[#38BDF8]">
               {customRun ? `Live Run: ${customRun.run_id}` : `Baseline MC (n=${mc.n_reps})`}
             </span>
             {valData && (
               <span
-                className={`rounded px-1.5 py-0.5 text-[0.72rem] font-semibold ${
+                className={`inline-flex items-center gap-1 rounded-md px-2 py-0.5 text-[0.72rem] font-semibold ${
                   valData.failed > 0
-                    ? 'bg-amber-950/70 text-amber-300'
-                    : 'bg-emerald-950/70 text-emerald-300'
+                    ? 'border border-amber-500/30 bg-amber-950/60 text-amber-300'
+                    : 'border border-emerald-500/30 bg-emerald-950/60 text-emerald-300'
                 }`}
               >
+                <IconShieldCheck size={12} />
                 Validation: {valData.passed}/{valData.total_checks} PASS
                 {valData.failed > 0 ? ` · ${valData.failed} FAIL` : ''}
               </span>
@@ -470,7 +502,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
             <button
               type="button"
               onClick={() => setCustomRun(null)}
-              className="cursor-pointer rounded border border-rose-500/40 bg-rose-950/50 px-2 py-0.5 text-[0.74rem] text-rose-200 hover:bg-rose-900/60"
+              className="cursor-pointer rounded-lg border border-rose-500/40 bg-rose-950/50 px-2.5 py-1 text-[0.74rem] text-rose-200 transition hover:bg-rose-900/60"
             >
               العودة للمرجع الأساسي
             </button>
@@ -490,7 +522,9 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   val: `${fmtInt(annualDemandM3)} m³`,
                   sub: '221.28 L/s متوسط · 85,344 نسمة',
                   src: 'design.areas[].q_avg',
-                  accent: 'text-[#E6EDF3]',
+                  accent: 'text-[#F1F5F9]',
+                  Icon: IconDroplet,
+                  iconColor: 'text-[#38BDF8] bg-[#0EA5E9]/12',
                 },
                 {
                   title: 'الإمداد الفعلي السنوي',
@@ -498,6 +532,8 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   sub: `موثوقية حجمية ${volReliabilityPct.toFixed(3)}%`,
                   src: 'annualDemand - mc.shortage_m3.mean',
                   accent: 'text-emerald-400',
+                  Icon: IconCheckCircle,
+                  iconColor: 'text-emerald-400 bg-emerald-500/12',
                 },
                 {
                   title: 'العجز الحجمي السنوي',
@@ -505,6 +541,8 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   sub: baseExp ? `95% CI: ${fmtInt(baseExp.shortage_m3.ci95_low)}–${fmtInt(baseExp.shortage_m3.ci95_high)}` : `SD ±${fmtInt(mc.shortage_m3.sd)}`,
                   src: 'monte_carlo.shortage_m3.mean',
                   accent: 'text-amber-300',
+                  Icon: IconAlertTriangle,
+                  iconColor: 'text-amber-300 bg-amber-500/12',
                 },
                 {
                   title: 'ساعات العجز السنوية',
@@ -512,6 +550,8 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   sub: baseExp ? `95% CI: ${baseExp.shortage_hours.ci95_low.toFixed(1)}–${baseExp.shortage_hours.ci95_high.toFixed(1)} h` : `وسيط ${mc.shortage_hours.median} h`,
                   src: 'monte_carlo.shortage_hours.mean',
                   accent: 'text-rose-400',
+                  Icon: IconClock,
+                  iconColor: 'text-rose-400 bg-rose-500/12',
                 },
                 {
                   title: 'كسور المواسير السنوية',
@@ -519,6 +559,8 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   sub: `إصلاح ${fmtNum(mc.break_hours.mean, 1)} h/yr`,
                   src: 'monte_carlo.breaks.mean',
                   accent: 'text-amber-400',
+                  Icon: IconWrench,
+                  iconColor: 'text-amber-400 bg-amber-500/12',
                 },
                 {
                   title: 'إتاحة الطلمبات (N+1)',
@@ -526,23 +568,32 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   sub: '5 مجموعات طلمبات (P-01..P-05)',
                   src: 'monte_carlo.availability_sim[P-01..P-05]',
                   accent: 'text-[#38BDF8]',
+                  Icon: IconZap,
+                  iconColor: 'text-[#38BDF8] bg-[#0EA5E9]/12',
                 },
                 {
                   title: 'أدنى ضغط تشغيلي',
                   val: worstOpPressure !== null ? `${fmtNum(worstOpPressure, 2)} bar` : 'غير متاح',
                   sub:
                     worstOpPressure !== null && worstOpPressure < 1.5
-                      ? '⚠ أقل من الحد التصميمي (1.50 bar)'
+                      ? 'أقل من الحد التصميمي (1.50 bar)'
                       : 'متوافق مع الحد التصميمي (≥ 1.50 bar)',
                   src: 'experiments.area_reliability_ranking[].min_operating_pressure',
                   accent: worstOpPressure !== null && worstOpPressure < 1.5 ? 'text-rose-400' : 'text-cyan-300',
+                  Icon: IconGauge,
+                  iconColor:
+                    worstOpPressure !== null && worstOpPressure < 1.5
+                      ? 'text-rose-400 bg-rose-500/12'
+                      : 'text-cyan-300 bg-cyan-500/12',
                 },
                 {
                   title: 'المناطق المتأثرة سنوياً',
                   val: areaRows.length > 0 ? `${areaRows.filter((a) => a.short_hours_mean > 0.1).length} / ${areaRows.length}` : 'غير متاح',
                   sub: areaRows.length > 0 ? '61 منطقة حقيقية (تخصيص حسب المنسوب)' : 'تعذر تحميل experiments.json',
                   src: 'experiments.area_reliability_ranking',
-                  accent: 'text-[#E6EDF3]',
+                  accent: 'text-[#F1F5F9]',
+                  Icon: IconMapPin,
+                  iconColor: 'text-[#94A3B8] bg-slate-500/15',
                 },
                 {
                   title: 'التخزين النشط يومياً',
@@ -550,42 +601,60 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   sub: `5 خزانات نشطة من ${fmtInt(storageInstalled)} m³ مركب`,
                   src: 'design.tanks (5 active / 2 isolated)',
                   accent: 'text-[#38BDF8]',
+                  Icon: IconDatabase,
+                  iconColor: 'text-[#38BDF8] bg-[#0EA5E9]/12',
                 },
                 {
                   title: 'استمرارية الخدمة الزمنية',
                   val: `${(100 * (1 - mc.shortage_hours.mean / Math.max(1, mc.hours_per_rep))).toFixed(3)}%`,
                   sub: `من ${fmtInt(mc.hours_per_rep)} ساعة محسوبة`,
-                  src: '1 - shortage_hours / 8760',
+                  src: '1 - shortage_hours / hours_per_rep',
                   accent: 'text-emerald-300',
+                  Icon: IconShieldCheck,
+                  iconColor: 'text-emerald-300 bg-emerald-500/12',
                 },
-              ].map((k) => (
-                <div
-                  key={k.title}
-                  data-src={k.src}
-                  className="rounded-md border border-[#262D3B] bg-[#121721] p-3"
-                >
-                  <div className="text-[0.74rem] font-medium text-[#8B949E]">{k.title}</div>
-                  <div dir="ltr" className={`font-mono-num mt-1 text-right text-lg font-bold ${k.accent}`}>
-                    {k.val}
+              ].map((k) => {
+                const KIcon = k.Icon;
+                return (
+                  <div
+                    key={k.title}
+                    data-src={k.src}
+                    className="rounded-xl border border-white/[0.08] bg-[#111724]/90 p-3.5 shadow-sm transition hover:border-[#0EA5E9]/35 hover:bg-[#141C2B]"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="text-[0.74rem] font-medium text-[#94A3B8]">{k.title}</div>
+                      <div className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg ${k.iconColor}`}>
+                        <KIcon size={14} />
+                      </div>
+                    </div>
+                    <div dir="ltr" className={`font-mono-num mt-2 text-right text-lg font-bold ${k.accent}`}>
+                      {k.val}
+                    </div>
+                    <div className="mt-1 text-[0.7rem] text-[#64748B]">{k.sub}</div>
                   </div>
-                  <div className="mt-1 text-[0.7rem] text-[#6B7686]">{k.sub}</div>
-                </div>
-              ))}
+                );
+              })}
             </div>
 
             {/* Quick Executive Insights Panel */}
-            <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
-              <div className="rounded-md border border-[#262D3B] bg-[#121721] p-4">
-                <h3 className="mb-2 text-sm font-bold text-[#E6EDF3]">ملخص النتائج الهندسية (بيانات فعلية)</h3>
-                <ul className="space-y-1.5 text-xs leading-relaxed text-[#C9D1D9]">
+            <div className="grid grid-cols-1 gap-3.5 lg:grid-cols-2">
+              <div className="rounded-xl border border-white/[0.08] bg-[#111724]/90 p-4">
+                <h3 className="mb-2.5 flex items-center gap-2 text-sm font-bold text-[#F1F5F9]">
+                  <IconActivity size={15} className="text-[#38BDF8]" />
+                  <span>ملخص النتائج الهندسية (بيانات فعلية)</span>
+                </h3>
+                <ul className="space-y-2 text-xs leading-relaxed text-[#CBD5E1]">
                   <li>• <strong>منحدر النمو السكاني</strong>: يبدأ بين 110,000 و135,000 نسمة (محطة 405 L/s مقابل ذروة 517.7 L/s عند 85,344 نسمة).</li>
-                  <li>• <strong>تأثير التحكم الذكي (`demand_aware`)</strong>: يخفض ساعات العجز مقارنة بـ `hysteresis` مع خفض تردد صمام خزان الرحاب بنسبة 44–59% عن النظام القديم.</li>
-                  <li>• <strong>تأثير طبقة الوكلاء (خزانات أسطح + 4 عربيات مياه)</strong>: يخفض الحجم غير المخدوم بنسبة <strong>43.3%</strong> (من 4,288 إلى 2,429 m³/yr).</li>
-                  <li>• <strong>هيدروليكا EPANET 2.2 PDD</strong>: نموذج كامل للـ 61 منطقة يحقق 100.00% إمداد خلال 24 ساعة (19,118.7 m³) ومقترن بكسور SimPy.</li>
+                  <li>• <strong>تأثير التحكم الذكي (`hysteresis` / `demand_aware`)</strong>: يخفض تردد صمام خزان الرحاب بنسبة <strong>40.5%</strong> (`1,822 → 1,084` دورة/سنة) ويفعّل خزان `T-Z1` يومياً.</li>
+                  <li>• <strong>تأثير طبقة الوكلاء (خزانات أسطح + 4 عربيات مياه)</strong>: يخفض الحجم غير المخدوم بنسبة <strong>50.4%</strong> (من `2,001` إلى `992 m³/yr` على 30 بذرة زوجية).</li>
+                  <li>• <strong>هيدروليكا EPANET 2.2 PDD</strong>: نموذج كامل للـ 61 منطقة ومقترن بكسور SimPy (مع رصد شفاف لضغط `AREA-14` البالغ `1.44 bar` مقابل حد `1.50 bar`).</li>
                 </ul>
               </div>
-              <div className="rounded-md border border-[#262D3B] bg-[#121721] p-4">
-                <h3 className="mb-2 text-sm font-bold text-[#E6EDF3]">أعلى 5 مناطق تأثراً بالعجز (من 61 منطقة)</h3>
+              <div className="rounded-xl border border-white/[0.08] bg-[#111724]/90 p-4">
+                <h3 className="mb-2.5 flex items-center gap-2 text-sm font-bold text-[#F1F5F9]">
+                  <IconAlertTriangle size={15} className="text-amber-400" />
+                  <span>أعلى 5 مناطق تأثراً بالعجز (من 61 منطقة)</span>
+                </h3>
                 <div className="space-y-1.5 text-xs">
                   {areaRows.slice(0, 5).map((a) => (
                     <div key={a.id} className="flex items-center justify-between rounded border border-[#1E2532] bg-[#0E1117] px-2.5 py-1.5">

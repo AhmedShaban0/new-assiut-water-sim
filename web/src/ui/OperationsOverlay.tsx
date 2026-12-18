@@ -13,6 +13,7 @@ import {
   type SimIncident,
 } from '../lib/incidents';
 import { LIVE_SIM_AVAILABLE, loadPrecomputedBreak13DecRun, runCustomSimulationJob } from '../lib/simApi';
+import { IconClock, IconDatabase, IconDroplet, IconWrench } from '../components/ui/Icons';
 import { DrawerSkeleton } from '../components/ui/PanelSkeleton';
 import { SelectedInfoCard } from './SelectedInfoCard';
 
@@ -434,10 +435,13 @@ export const OperationsOverlay: React.FC<OperationsOverlayProps> = ({ data }) =>
                     ? `customRun.monte_carlo.shortage_hours (${customRun.elapsed_s}s)`
                     : `results.monte_carlo.shortage_hours`
               }
-              className="studio-card flex flex-col justify-between rounded-md p-2.5"
+              className="studio-card flex flex-col justify-between rounded-xl p-3"
             >
-              <div className="flex items-center justify-between gap-1 text-[0.76rem] text-[#8B949E]">
-                <span className="font-medium">عجز الإمداد</span>
+              <div className="flex items-center justify-between gap-1 text-[0.76rem] text-[#94A3B8]">
+                <span className="inline-flex items-center gap-1 font-medium">
+                  <IconClock size={12} className="text-rose-400" />
+                  <span>عجز الإمداد</span>
+                </span>
                 {hasSimResults && (
                   <span dir="ltr" className="font-mono-num text-[#38BDF8]">
                     {displayShortTag}
@@ -466,10 +470,13 @@ export const OperationsOverlay: React.FC<OperationsOverlayProps> = ({ data }) =>
                   ? 'لم يتم تشغيل محاكاة بعد'
                   : 'results/customRun.monte_carlo.shortage_m3'
               }
-              className="studio-card flex flex-col justify-between rounded-md p-2.5"
+              className="studio-card flex flex-col justify-between rounded-xl p-3"
             >
-              <div className="flex items-center justify-between gap-1 text-[0.76rem] text-[#8B949E]">
-                <span className="font-medium">كمية العجز</span>
+              <div className="flex items-center justify-between gap-1 text-[0.76rem] text-[#94A3B8]">
+                <span className="inline-flex items-center gap-1 font-medium">
+                  <IconDroplet size={12} className="text-amber-300" />
+                  <span>كمية العجز</span>
+                </span>
                 {hasSimResults && (
                   <span className="font-mono-num text-[#8B949E]">
                     {affectedSectors} قطاعات متأثرة
@@ -496,10 +503,13 @@ export const OperationsOverlay: React.FC<OperationsOverlayProps> = ({ data }) =>
                   ? `timeseries.hourly.tanks[h=${replayHour}]`
                   : `design.tanks (${fmtInt(storageInBalance)} m3 balance)`
               }
-              className="studio-card flex flex-col justify-between rounded-md p-2.5"
+              className="studio-card flex flex-col justify-between rounded-xl p-3"
             >
-              <div className="flex items-center justify-between text-[0.76rem] text-[#8B949E]">
-                <span className="font-medium">رصيد الخزانات</span>
+              <div className="flex items-center justify-between text-[0.76rem] text-[#94A3B8]">
+                <span className="inline-flex items-center gap-1 font-medium">
+                  <IconDatabase size={12} className="text-[#38BDF8]" />
+                  <span>رصيد الخزانات</span>
+                </span>
                 <span dir="ltr" className="font-mono-num text-[#38BDF8]">
                   {hasSimResults && ts ? `h${fmtInt(replayHour)}` : 'سعة التوازن'}
                 </span>
@@ -524,10 +534,13 @@ export const OperationsOverlay: React.FC<OperationsOverlayProps> = ({ data }) =>
                   ? 'monte_carlo.break_hours.mean & Erlang C'
                   : 'لم يتم تشغيل محاكاة بعد'
               }
-              className="studio-card flex flex-col justify-between rounded-md p-2.5"
+              className="studio-card flex flex-col justify-between rounded-xl p-3"
             >
-              <div className="flex items-center justify-between text-[0.76rem] text-[#8B949E]">
-                <span className="font-medium">أعطال الشبكة</span>
+              <div className="flex items-center justify-between text-[0.76rem] text-[#94A3B8]">
+                <span className="inline-flex items-center gap-1 font-medium">
+                  <IconWrench size={12} className="text-amber-400" />
+                  <span>أعطال الشبكة</span>
+                </span>
                 <span dir="ltr" className="font-mono-num text-[#8B949E]">
                   {hasSimResults ? `c=${activeCrews}` : `${data.design.pipe_schedule.length} خطوط`}
                 </span>

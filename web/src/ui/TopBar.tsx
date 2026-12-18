@@ -3,6 +3,15 @@ import { useShallow } from 'zustand/react/shallow';
 import type { LoadedDataset } from '../data/types';
 import { useView, type LayerVisibility, type MainTab } from '../store/useView';
 import { PYTHON_BACKEND_AVAILABLE, STATIC_MODE_NOTE_AR } from '../lib/simApi';
+import {
+  IconActivity,
+  IconBarChart,
+  IconDroplet,
+  IconLayoutDashboard,
+  IconMap,
+  IconPlay,
+  IconSearch,
+} from '../components/ui/Icons';
 
 const LiveCoordsReadout: React.FC = React.memo(() => {
   const spanRef = useRef<HTMLDivElement | null>(null);
@@ -32,11 +41,11 @@ interface TopBarProps {
   onReturnHome?: () => void;
 }
 
-const TAB_LABELS: { key: MainTab; label: string }[] = [
-  { key: 'overview', label: 'نظرة عامة' },
-  { key: 'operations', label: 'التشغيل' },
-  { key: 'analytics', label: 'التحليلات' },
-  { key: 'dashboard', label: 'لوحة البيانات' },
+const TAB_LABELS: { key: MainTab; label: string; Icon: React.FC<{ size?: number; className?: string }> }[] = [
+  { key: 'overview', label: 'نظرة عامة', Icon: IconMap },
+  { key: 'operations', label: 'التشغيل', Icon: IconActivity },
+  { key: 'analytics', label: 'التحليلات', Icon: IconBarChart },
+  { key: 'dashboard', label: 'لوحة البيانات', Icon: IconLayoutDashboard },
 ];
 
 const LAYER_ITEMS: { key: keyof LayerVisibility; label: string }[] = [
@@ -126,21 +135,19 @@ export const TopBar: React.FC<TopBarProps> = ({ data, onReturnHome }) => {
   };
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 flex h-[3.25rem] items-center justify-between border-b border-[#262D3B] bg-[#0E1117] px-4 text-[#E6EDF3]">
+    <header className="fixed inset-x-0 top-0 z-40 flex h-[3.25rem] items-center justify-between border-b border-white/[0.08] bg-[#0B1019]/92 px-4 text-[#E6EDF3] backdrop-blur-md">
       {/* Project Name + Live GIS Coords (click to return to Landing Page) */}
       <button
         type="button"
         onClick={onReturnHome}
         title="العودة للصفحة الرئيسية"
-        className="flex cursor-pointer items-center gap-2.5 rounded px-1 py-0.5 text-right transition hover:bg-[#161B24]"
+        className="flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1 text-right transition hover:bg-white/[0.05]"
       >
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#2E3748] bg-[#161B24] text-[#0EA5E9]">
-          <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
-            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
-          </svg>
+        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#0EA5E9]/35 bg-[#0EA5E9]/12 text-[#38BDF8]">
+          <IconDroplet size={15} />
         </div>
         <div className="leading-tight">
-          <div dir="ltr" className="text-right text-[13px] font-bold tracking-tight text-[#E6EDF3]">
+          <div dir="ltr" className="text-right text-[13px] font-bold tracking-tight text-[#F1F5F9]">
             New Assiut Water Twin
           </div>
           <LiveCoordsReadout />
@@ -150,29 +157,34 @@ export const TopBar: React.FC<TopBarProps> = ({ data, onReturnHome }) => {
       {/* Workspace Tabs */}
       <nav
         aria-label="أقسام النظام"
-        className="flex items-center rounded border border-[#262D3B] bg-[#151A23] p-0.5"
+        className="flex items-center gap-0.5 rounded-lg border border-white/[0.08] bg-[#131926]/90 p-0.5"
       >
-        {TAB_LABELS.map((tab) => {
-          const active = activeTab === tab.key;
+        {TAB_LABELS.map(({ key, label, Icon }) => {
+          const active = activeTab === key;
           return (
             <button
-              key={tab.key}
+              key={key}
               type="button"
-              onClick={() => handleTabSwitch(tab.key)}
-              className={`cursor-pointer rounded-sm px-3.5 py-1 text-xs transition ${
+              onClick={() => handleTabSwitch(key)}
+              className={`inline-flex cursor-pointer items-center gap-1.5 rounded-md px-3 py-1 text-xs transition ${
                 active
-                  ? 'bg-[#262D3B] font-semibold text-white'
-                  : 'font-medium text-[#8B949E] hover:text-[#E6EDF3]'
+                  ? 'bg-[#0EA5E9]/18 font-semibold text-[#38BDF8] shadow-[inset_0_0_0_1px_rgba(14,165,233,0.35)]'
+                  : 'font-medium text-[#8B949E] hover:bg-white/[0.04] hover:text-[#E6EDF3]'
               }`}
             >
-              {tab.label}
+              <Icon size={13} className={active ? 'text-[#38BDF8]' : 'text-[#6B7686]'} />
+              <span>{label}</span>
             </button>
           );
         })}
       </nav>
 
       {/* Area Search Box (works across all tabs at 1366px & 1920px) */}
-      <div className="relative mx-2 hidden max-w-[205px] flex-1 sm:block">
+      <div className="relative mx-2 hidden max-w-[215px] flex-1 sm:block">
+        <IconSearch
+          size={13}
+          className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-[#6B7686]"
+        />
         <input
           id="area-search-input"
           name="areaSearch"
@@ -194,7 +206,7 @@ export const TopBar: React.FC<TopBarProps> = ({ data, onReturnHome }) => {
           }}
           placeholder="ابحث عن منطقة أو حي..."
           aria-label="بحث عن منطقة"
-          className="h-7 w-full rounded border border-[#262D3B] bg-[#151A23] px-2.5 text-[0.84rem] text-[#E6EDF3] placeholder-[#6B7686] focus:border-[#0EA5E9] focus:outline-none"
+          className="h-7 w-full rounded-lg border border-white/[0.09] bg-[#131926]/90 pr-7 pl-2.5 text-[0.82rem] text-[#E6EDF3] placeholder-[#6B7686] transition focus:border-[#0EA5E9]/70 focus:bg-[#151D2C] focus:outline-none"
         />
         {searchOpen && trimmedQuery.length > 0 && (
           <div className="studio-card-solid absolute inset-x-0 top-8 z-50 max-h-72 overflow-y-auto rounded-md p-1 shadow-xl">
@@ -390,13 +402,16 @@ export const TopBar: React.FC<TopBarProps> = ({ data, onReturnHome }) => {
           type="button"
           onClick={() => setSimModalOpen(true)}
           title={PYTHON_BACKEND_AVAILABLE ? 'تشغيل محرك Python SimPy المحلي' : STATIC_MODE_NOTE_AR}
-          className="grad-purple-magenta mr-1 cursor-pointer rounded px-3 py-1 text-xs font-semibold transition active:scale-[0.98]"
+          className="grad-purple-magenta mr-1 inline-flex cursor-pointer items-center gap-1.5 rounded-lg px-3 py-1 text-xs font-semibold transition active:scale-[0.98]"
         >
-          {simRunning
-            ? 'جارٍ التشغيل...'
-            : PYTHON_BACKEND_AVAILABLE
-              ? 'تشغيل SimPy'
-              : 'تشغيل محرك المتصفح'}
+          <IconPlay size={12} />
+          <span>
+            {simRunning
+              ? 'جارٍ التشغيل...'
+              : PYTHON_BACKEND_AVAILABLE
+                ? 'تشغيل SimPy'
+                : 'تشغيل محرك المتصفح'}
+          </span>
         </button>
       </div>
     </header>
