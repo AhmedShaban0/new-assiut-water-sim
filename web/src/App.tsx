@@ -3,6 +3,7 @@ import { loadAllData } from './data/loaders';
 import type { DataLoadError, LoadedDataset } from './data/types';
 import { useView } from './store/useView';
 import { TopBar } from './ui/TopBar';
+import { LandingPage } from './ui/LandingPage';
 import { SimPlaybackController } from './ui/SimPlaybackController';
 import { MapViewportSkeleton, OverlaySideSkeleton } from './components/ui/PanelSkeleton';
 
@@ -31,6 +32,7 @@ const XrayHudOverlay = React.lazy(() =>
 export default function App(): React.ReactElement {
   const [data, setData] = useState<LoadedDataset | null>(null);
   const [loadError, setLoadError] = useState<DataLoadError | null>(null);
+  const [showLanding, setShowLanding] = useState(true);
 
   const lang = useView((s) => s.lang);
   const activeTab = useView((s) => s.activeTab);
@@ -108,6 +110,17 @@ export default function App(): React.ReactElement {
     }
   };
 
+  const handleEnterApp = (initialTab?: 'operations' | 'dashboard') => {
+    if (initialTab) {
+      useView.getState().setActiveTab(initialTab);
+    }
+    setShowLanding(false);
+  };
+
+  if (showLanding) {
+    return <LandingPage data={data} onEnterApp={handleEnterApp} />;
+  }
+
   if (loadError) {
     return (
       <div
@@ -169,7 +182,7 @@ export default function App(): React.ReactElement {
       </Suspense>
 
       {/* Top Navigation Bar */}
-      <TopBar data={data} />
+      <TopBar data={data} onReturnHome={() => setShowLanding(true)} />
 
       {/* X-Ray Sub-Surface Mode Telemetry HUD */}
       {mapStyle === 'xray' && (

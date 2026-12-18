@@ -29,6 +29,7 @@ const LiveCoordsReadout: React.FC = React.memo(() => {
 
 interface TopBarProps {
   data: LoadedDataset;
+  onReturnHome?: () => void;
 }
 
 const TAB_LABELS: { key: MainTab; label: string }[] = [
@@ -52,7 +53,7 @@ const LAYER_ITEMS: { key: keyof LayerVisibility; label: string }[] = [
   { key: 'generation', label: 'التوليد الاحتياطي' },
 ];
 
-export const TopBar: React.FC<TopBarProps> = ({ data }) => {
+export const TopBar: React.FC<TopBarProps> = ({ data, onReturnHome }) => {
   const {
     activeTab,
     setActiveTab,
@@ -126,8 +127,13 @@ export const TopBar: React.FC<TopBarProps> = ({ data }) => {
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 flex h-[3.25rem] items-center justify-between border-b border-[#262D3B] bg-[#0E1117] px-4 text-[#E6EDF3]">
-      {/* Project Name + Live GIS Coords */}
-      <div className="flex items-center gap-2.5">
+      {/* Project Name + Live GIS Coords (click to return to Landing Page) */}
+      <button
+        type="button"
+        onClick={onReturnHome}
+        title="العودة للصفحة الرئيسية"
+        className="flex cursor-pointer items-center gap-2.5 rounded px-1 py-0.5 text-right transition hover:bg-[#161B24]"
+      >
         <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded border border-[#2E3748] bg-[#161B24] text-[#0EA5E9]">
           <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.1">
             <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z" />
@@ -139,7 +145,7 @@ export const TopBar: React.FC<TopBarProps> = ({ data }) => {
           </div>
           <LiveCoordsReadout />
         </div>
-      </div>
+      </button>
 
       {/* Workspace Tabs */}
       <nav
