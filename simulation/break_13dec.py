@@ -46,7 +46,11 @@ DECLARED_ASSUMPTIONS = {
     "documented_facts": {
         "event_date": "13 December",
         "node_id": "BREAK-13DEC",
-        "segments_isolated": ["M5-01 (PLANT -> BREAK-13DEC, 3,090 m, DN 500 mm)", "M5-02 (BREAK-13DEC -> T-RN, 5,245 m, DN 500 mm)"],
+        "segments_isolated": [
+            "M5-01 (PLANT -> BREAK-13DEC, 3,090 m, DN 500 mm)",
+            "M5-02 (BREAK-13DEC -> T-RN, 5,245 m, DN 500 mm)",
+            "FEED-06 & FEED-11 (Hayy 3 M500-fed distribution branches, isolated during M500 shutdown to match pre-T-RN field outage)",
+        ],
         "start_hour_default": 9,
         "duration_hours": 5,
         "duration_note": "Documented repair duration ~4-5 h (Implementation Plan p.1174); 12 h extended outage preserved as declared sensitivity.",
@@ -172,9 +176,12 @@ def _build_m500_epanet_network(start_hour=9, init_fracs=None, demand_multiplier=
             link_len = float(dist_by_id[did]["link_m"]) if did in dist_by_id and dist_by_id[did].get("link_m") else 500.0
             wn.add_pipe(stub_name, "BREAK-13DEC", aid, length=link_len, diameter=0.25, roughness=C)
 
-    # Deterministic 12-hour isolation at BREAK-13DEC (close M5-01 and M5-02 at t=0, reopen at t=break_duration_h)
+    # Deterministic isolation at BREAK-13DEC: close M5-01, M5-02, and the downstream M500-fed Hayy 3
+    # feeders (FEED-06: North University / Ibny Beitak 4; FEED-11: Ibny Beitak 2) for the full break
+    # window so Hayy 3 reflects the observed real-world complete outage (pre-T-RN tank buffer),
+    # while FEED-05 (Hayy 2) stays on T-RN drawdown with reduced pressure.
     if isolate_break:
-        for pid in ("M5-01", "M5-02"):
+        for pid in ("M5-01", "M5-02", "FEED-06", "FEED-11"):
             link = wn.get_link(pid)
             link.initial_status = wntr.network.LinkStatus.Closed
             act_open = wntr.network.controls.ControlAction(link, "status", wntr.network.LinkStatus.Open)
