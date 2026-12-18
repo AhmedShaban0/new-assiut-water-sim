@@ -258,3 +258,58 @@ test('break_13dec.json validates cleanly, passes TimeseriesSchema, and resolves 
   assert.equal(ts.hourly.t.length, 24);
   assert.equal(ts.events[0].asset, 'BREAK-13DEC');
 });
+
+test('in-browser dynamic simulation engine runs real parameterized Monte Carlo and captures 135k capacity cliff', async () => {
+  const { runBrowserSimulation } = await import('../src/lib/browserSim.ts');
+  const design = JSON.parse(fs.readFileSync(path.join(repoRoot, 'design', 'design_v27-final.json'), 'utf-8'));
+  const baseRun = await runBrowserSimulation(
+    {
+      population: 85344,
+      break_scale: 1.0,
+      n_repair_crews: 2,
+      break_repair_mean_h: 6.0,
+      n_reps: 1,
+      seed: 1,
+      hours: 720,
+      warmup: 120,
+      lost_pump_group: null,
+      dma01_on_rh: false,
+      power_outage: false,
+      disable: [],
+      control_policy: 'demand_aware',
+      dispatch_policy: 'severity',
+      enable_agents: false,
+      n_tankers: 0,
+    },
+    undefined,
+    design,
+  );
+  const highPopRun = await runBrowserSimulation(
+    {
+      population: 135000,
+      break_scale: 1.0,
+      n_repair_crews: 2,
+      break_repair_mean_h: 6.0,
+      n_reps: 1,
+      seed: 1,
+      hours: 720,
+      warmup: 120,
+      lost_pump_group: null,
+      dma01_on_rh: false,
+      power_outage: false,
+      disable: [],
+      control_policy: 'hysteresis',
+      dispatch_policy: 'fcfs',
+      enable_agents: false,
+      n_tankers: 0,
+    },
+    undefined,
+    design,
+  );
+  assert.equal(baseRun.timeseries.hourly.t.length, 720);
+  assert.ok(
+    highPopRun.monte_carlo.shortage_hours.mean > baseRun.monte_carlo.shortage_hours.mean + 50,
+    `Expected 135k population cliff (${highPopRun.monte_carlo.shortage_hours.mean}h) >> baseline (${baseRun.monte_carlo.shortage_hours.mean}h)`,
+  );
+  assert.ok(highPopRun.monte_carlo.shortage_m3.mean > 5000);
+});
