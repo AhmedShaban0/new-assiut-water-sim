@@ -1785,11 +1785,17 @@ export class TwinThreeScene {
         }
       }
 
-      // Round-robin across ALL affected feeders so EVERY affected area/feeder receives tankers & citizens
+      // Universities (dist 1: New Assiut Univ / Al-Ahleya, dist 2: Sphinx Univ, dist 5: Technological Univ)
+      // maintain private onsite storage tanks and must NOT receive municipal emergency tankers or citizen queues.
+      const PRIVATE_STORAGE_CAMPUS_DISTS = new Set<number>([1, 2, 5]);
+
+      // Round-robin across ALL affected residential feeders so EVERY affected residential area receives tankers & citizens
       const feederQueues: { legacyId: string; dists: number[] }[] = [];
       for (const fTok of affectedFeeders) {
         const legacyId = fTok.startsWith('FEED-') ? fTok.replace(/^FEED-/, 'DMA-') : fTok;
-        const dists = this.dmaDistrictIdsMap.get(legacyId) ?? [];
+        const dists = (this.dmaDistrictIdsMap.get(legacyId) ?? []).filter(
+          (did) => !PRIVATE_STORAGE_CAMPUS_DISTS.has(did),
+        );
         if (dists.length > 0) {
           feederQueues.push({ legacyId, dists: [...dists] });
         }
