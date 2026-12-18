@@ -210,7 +210,7 @@ class TestSimulationModel(unittest.TestCase):
         rep13 = res["break_13dec"]
         self.assertTrue(rep13["epanet_coupled"])
         self.assertEqual(rep13["break_location"]["node_id"], "BREAK-13DEC")
-        self.assertEqual(set(rep13["break_location"]["direct_m500_areas_computed"]), {"AREA-01", "AREA-14", "AREA-28"})
+        self.assertEqual(set(rep13["break_location"]["direct_m500_areas_computed"]), {"AREA-01", "AREA-02", "AREA-14", "AREA-28"})
         s = rep13["summary"]
         self.assertGreater(s["break_cost_unmet_m3"], 1500.0)
         self.assertLess(s["trn_min_break_m3"], s["trn_min_baseline_m3"])
