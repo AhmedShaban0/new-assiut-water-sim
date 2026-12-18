@@ -266,10 +266,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ data, onEnterApp }) =>
               </div>
             </div>
 
-            {/* Left Column (RTL - Warm Assiut Desert Sandstone Zone): Academic Supervision Card */}
+            {/* Left Column (RTL): Academic Supervision Portrait Card */}
             <div className="lg:col-span-5">
-              <aside className="mx-auto max-w-sm overflow-hidden rounded-2xl border border-[#D99B52]/40 bg-gradient-to-b from-[#171B22]/92 via-[#191613]/94 to-[#20170F]/95 shadow-[0_24px_64px_rgba(0,0,0,0.58)] backdrop-blur-xl">
-                <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#171512]">
+              <aside className="mx-auto max-w-sm overflow-hidden rounded-2xl border border-white/[0.11] bg-[#101826]/85 shadow-[0_24px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl">
+                <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#0B1220]">
                   <img
                     src={assetUrl('images/dr-amr-hassanain.jpg')}
                     alt="Dr. Amr A. Hassanain"
@@ -280,39 +280,31 @@ export const LandingPage: React.FC<LandingPageProps> = ({ data, onEnterApp }) =>
                     className="absolute inset-x-0 bottom-0 h-28"
                     style={{
                       background:
-                        'linear-gradient(to top, rgba(25,22,19,1) 0%, rgba(25,22,19,0.68) 55%, transparent 100%)',
+                        'linear-gradient(to top, rgba(16,24,38,1) 0%, rgba(16,24,38,0.65) 55%, transparent 100%)',
                     }}
                   />
                 </div>
 
                 <div className="relative -mt-6 px-6 pb-6 text-center">
-                  <div className="inline-flex items-center gap-1.5 rounded-full border border-[#D99B52]/45 bg-[#12100E]/95 px-3.5 py-1 text-xs font-semibold text-[#E8B26B]">
+                  <div className="inline-flex items-center gap-1.5 rounded-full border border-[#0EA5E9]/35 bg-[#080D16]/90 px-3.5 py-1 text-xs font-medium text-[#38BDF8]">
                     <span>تحت إشراف</span>
                     <span className="text-white/30">·</span>
                     <span dir="ltr">Under Supervision of</span>
                   </div>
 
-                  <h2 dir="ltr" className="mt-3.5 text-xl font-bold tracking-tight text-[#FFFFFF] sm:text-2xl">
+                  <h2 dir="ltr" className="mt-3.5 text-xl font-bold tracking-tight text-[#E8EEF5] sm:text-2xl">
                     Dr. Amr A. Hassanain
                   </h2>
-                  <p className="mt-1 text-sm text-[#CBBBA4]">
+                  <p className="mt-1 text-sm text-[#8E9DB2]">
                     المشرف الأكاديمي على مشروع التوأم الرقمي لشبكة مياه أسيوط الجديدة
                   </p>
 
-                  {/* Hydraulic Elevation Zones Strip (Nile Blue -> Desert Amber -> High Plateau Gold) */}
-                  <div className="mt-5 flex items-center justify-center gap-3.5 border-t border-[#E5D5BE]/15 pt-4 text-xs text-[#CBBBA4]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-[#38BDF8]" />
-                      <span>Z1 · 124m</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-[#F97316]" />
-                      <span>Z2 · 136m</span>
-                    </span>
-                    <span className="inline-flex items-center gap-1.5">
-                      <span className="h-2 w-2 rounded-full bg-[#E8B26B]" />
-                      <span>Z3 · 148m</span>
-                    </span>
+                  <div className="mt-5 flex items-center justify-center gap-4 border-t border-white/[0.08] pt-4 text-xs text-[#8E9DB2]">
+                    <span>EPANET 2.2 PDD</span>
+                    <span className="text-white/20">|</span>
+                    <span>SimPy Monte Carlo</span>
+                    <span className="text-white/20">|</span>
+                    <span>3D GIS Twin</span>
                   </div>
                 </div>
               </aside>
