@@ -154,7 +154,7 @@ const NAV_ITEMS: { id: DashSection; label: string }[] = [
   { id: 'overview', label: 'نظرة عامة (KPIs)' },
   { id: 'break13dec', label: 'كسر 13 ديسمبر (500 مم)' },
   { id: 'charts', label: 'منحنيات الشبكة' },
-  { id: 'areas', label: 'الـ 63 منطقة' },
+  { id: 'areas', label: 'الـ 61 منطقة' },
   { id: 'control', label: 'الخزانات والتحكم' },
   { id: 'dispatch', label: 'الفرق والتنكات' },
   { id: 'experiments', label: 'التجارب A–J' },
@@ -431,7 +431,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
             onClick={handleExportAreasCsv}
             className="w-full cursor-pointer rounded border border-[#262D3B] bg-[#151A23] px-2.5 py-1.5 text-[0.74rem] font-medium text-[#C9D1D9] hover:border-[#0EA5E9] hover:text-white"
           >
-            تصدير CSV للـ 63 منطقة
+            تصدير CSV للـ 61 منطقة
           </button>
           <button
             type="button"
@@ -540,7 +540,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                 {
                   title: 'المناطق المتأثرة سنوياً',
                   val: areaRows.length > 0 ? `${areaRows.filter((a) => a.short_hours_mean > 0.1).length} / ${areaRows.length}` : 'غير متاح',
-                  sub: areaRows.length > 0 ? '63 منطقة حقيقية (تخصيص حسب المنسوب)' : 'تعذر تحميل experiments.json',
+                  sub: areaRows.length > 0 ? '61 منطقة حقيقية (تخصيص حسب المنسوب)' : 'تعذر تحميل experiments.json',
                   src: 'experiments.area_reliability_ranking',
                   accent: 'text-[#E6EDF3]',
                 },
@@ -581,11 +581,11 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   <li>• <strong>منحدر النمو السكاني</strong>: يبدأ بين 110,000 و135,000 نسمة (محطة 405 L/s مقابل ذروة 517.7 L/s عند 85,344 نسمة).</li>
                   <li>• <strong>تأثير التحكم الذكي (`demand_aware`)</strong>: يخفض ساعات العجز مقارنة بـ `hysteresis` مع خفض تردد صمام خزان الرحاب بنسبة 44–59% عن النظام القديم.</li>
                   <li>• <strong>تأثير طبقة الوكلاء (خزانات أسطح + 4 عربيات مياه)</strong>: يخفض الحجم غير المخدوم بنسبة <strong>43.3%</strong> (من 4,288 إلى 2,429 m³/yr).</li>
-                  <li>• <strong>هيدروليكا EPANET 2.2 PDD</strong>: نموذج كامل للـ 63 منطقة يحقق 100.00% إمداد خلال 24 ساعة (19,118.7 m³) ومقترن بكسور SimPy.</li>
+                  <li>• <strong>هيدروليكا EPANET 2.2 PDD</strong>: نموذج كامل للـ 61 منطقة يحقق 100.00% إمداد خلال 24 ساعة (19,118.7 m³) ومقترن بكسور SimPy.</li>
                 </ul>
               </div>
               <div className="rounded-md border border-[#262D3B] bg-[#121721] p-4">
-                <h3 className="mb-2 text-sm font-bold text-[#E6EDF3]">أعلى 5 مناطق تأثراً بالعجز (من 63 منطقة)</h3>
+                <h3 className="mb-2 text-sm font-bold text-[#E6EDF3]">أعلى 5 مناطق تأثراً بالعجز (من 61 منطقة)</h3>
                 <div className="space-y-1.5 text-xs">
                   {areaRows.slice(0, 5).map((a) => (
                     <div key={a.id} className="flex items-center justify-between rounded border border-[#1E2532] bg-[#0E1117] px-2.5 py-1.5">
@@ -721,7 +721,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                   type="search"
                   value={areaQuery}
                   onChange={(e) => setAreaQuery(e.target.value)}
-                  placeholder="ابحث بالاسم أو الحي أو المغذي (63 منطقة)..."
+                  placeholder="ابحث بالاسم أو الحي أو المغذي (61 منطقة)..."
                   className="h-8 flex-1 rounded border border-[#262D3B] bg-[#121721] px-3 text-xs text-[#E6EDF3] placeholder-[#6B7686] focus:border-[#0EA5E9] focus:outline-none"
                 />
                 <select
@@ -752,7 +752,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                     {!loadingExt && areaRows.length === 0 && (
                       <tr>
                         <td colSpan={7} className="p-4 text-center text-rose-300">
-                          تعذر تحميل بيانات الـ 63 منطقة من <span dir="ltr" className="font-mono-num">experiments.json</span>{expsErr ? ` (${expsErr})` : ''}. لا يتم توليد قيم بديلة.
+                          تعذر تحميل بيانات الـ 61 منطقة من <span dir="ltr" className="font-mono-num">experiments.json</span>{expsErr ? ` (${expsErr})` : ''}. لا يتم توليد قيم بديلة.
                         </td>
                       </tr>
                     )}
@@ -1154,7 +1154,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
               <h2 className="text-sm font-bold text-[#E6EDF3]">نتائج التحقق الهيدروليكي والفيزيائي (Phase 1 Validation)</h2>
               <div className="flex gap-2">
                 <button type="button" onClick={handleExportAreasCsv} className="cursor-pointer rounded border border-[#0EA5E9]/50 bg-[#0EA5E9]/15 px-3 py-1 text-xs font-semibold text-[#38BDF8]">
-                  CSV المناطق (63)
+                  CSV المناطق (61)
                 </button>
                 <button type="button" onClick={handleExportExperimentsCsv} disabled={!expsData} className="cursor-pointer rounded border border-[#0EA5E9]/50 bg-[#0EA5E9]/15 px-3 py-1 text-xs font-semibold text-[#38BDF8] disabled:opacity-40">
                   CSV التجارب (A–J)

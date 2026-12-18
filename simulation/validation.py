@@ -43,14 +43,15 @@ def run_validation_suite():
 
     # --- 1. Hydraulic Model Validation (WNTR / EPANET 2.2 PDD) ---
     wn, res = epanet_hydraulics.run_24h_pdd(write_inp=False)
+    n_areas = len(model.AREAS)
     area_juncs = [n for n in wn.junction_name_list if n.startswith("AREA-")]
     record(
         "Hydraulic (WNTR/EPANET)",
-        "63 Service Areas Mapped",
-        "All 63 official areas exist as EPANET junctions",
-        "63 AREA-* junctions",
+        f"{n_areas} Service Areas Mapped",
+        f"All {n_areas} official areas exist as EPANET junctions",
+        f"{n_areas} AREA-* junctions",
         f"{len(area_juncs)} AREA-* junctions",
-        len(area_juncs) == 63,
+        len(area_juncs) == n_areas,
     )
 
     # Connectivity from RES_PLANT
@@ -60,7 +61,7 @@ def run_validation_suite():
     record(
         "Hydraulic (WNTR/EPANET)",
         "Network Connectivity",
-        "All 63 area junctions connected to RES_PLANT",
+        f"All {n_areas} area junctions connected to RES_PLANT",
         "0 disconnected areas",
         f"{len(unreach)} disconnected areas",
         len(unreach) == 0,
@@ -110,7 +111,7 @@ def run_validation_suite():
     record(
         "Hydraulic (WNTR/EPANET)",
         "Minimum Customer Pressure vs Design Floor (24h EPS)",
-        f"Minimum pressure across all 63 areas over 24h PDD vs {p_floor_bar:.1f} bar design floor",
+        f"Minimum pressure across all {n_areas} areas over 24h PDD vs {p_floor_bar:.1f} bar design floor",
         f">= {p_floor_m:.2f} m ({p_floor_bar:.2f} bar)",
         f"{min_area_p_m:.2f} m ({min_area_p_bar:.2f} bar) at {worst_aid}",
         min_area_p_m >= p_floor_m,
@@ -184,7 +185,7 @@ def run_validation_suite():
     record(
         "Physical Consistency (SimPy)",
         "Zero Unexplained Negative Pressures",
-        "Minimum area pressure across all 63 areas over 8,760h",
+        f"Minimum area pressure across all {n_areas} areas over 8,760h",
         ">= 0.00 bar (atmospheric depressurized floor)",
         f"{min_p_sim:.2f} bar",
         min_p_sim >= 0.0,
@@ -194,7 +195,7 @@ def run_validation_suite():
     tot_qavg = sum(a["q_avg"] for a in model.AREAS.values())
     record(
         "Physical Consistency (SimPy)",
-        "63-Area Totals Conservation",
+        f"{n_areas}-Area Totals Conservation",
         "Population and mean demand match design source of truth exactly",
         "85,344 pop; 221.28 L/s",
         f"{tot_pop:,} pop; {tot_qavg:.2f} L/s",

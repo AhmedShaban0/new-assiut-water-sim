@@ -34,7 +34,7 @@ class TestSimulationModel(unittest.TestCase):
         self.assertEqual(r1["run_metadata"]["warmup"], 240)
 
     def test_63_areas_totals_preserved(self):
-        self.assertEqual(len(model.AREAS), 63)
+        self.assertEqual(len(model.AREAS), 61)
         self.assertEqual(sum(a["pop"] for a in model.AREAS.values()), 85344)
         self.assertAlmostEqual(sum(a["q_avg"] for a in model.AREAS.values()), 221.28, places=2)
         self.assertAlmostEqual(sum(a["q_ph"] for a in model.AREAS.values()), 517.77, places=2)
@@ -169,7 +169,7 @@ class TestSimulationModel(unittest.TestCase):
     def test_epanet_24h_pdd_and_coupled_break(self):
         import epanet_hydraulics
         wn, res = epanet_hydraulics.run_24h_pdd(write_inp=False)
-        self.assertEqual(len([n for n in wn.junction_name_list if n.startswith("AREA-")]), 63)
+        self.assertEqual(len([n for n in wn.junction_name_list if n.startswith("AREA-")]), 61)
         # Verify 24h convergence and positive pressures
         self.assertEqual(len(res.node["pressure"]), 25)
         coupled = epanet_hydraulics.run_coupled_break_scenario("FEED-04", break_start_h=6, repair_duration_h=6)

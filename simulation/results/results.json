@@ -1153,34 +1153,6 @@
     "min_operating_pressure_worst": 2.2684368751406283,
     "depressurized_hours_mean": 1.0666666666666667
    },
-   "AREA-NP-MADKHAL": {
-    "name_ar": "\u0645\u062f\u062e\u0644 \u0634\u0645\u0627\u0644 \u0627\u0644\u062c\u0627\u0645\u0639\u0629",
-    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0644\u062b",
-    "feeder": "FEED-06",
-    "zone": 2,
-    "pop": 0,
-    "short_hours_mean": 0,
-    "short_m3_mean": 0.0,
-    "pressure_hours_mean": 1.5,
-    "events_mean": 0,
-    "min_pressure_worst": 0.0,
-    "min_operating_pressure_worst": 1.2877562828095508,
-    "depressurized_hours_mean": 1.0666666666666667
-   },
-   "AREA-NP-NWEXT": {
-    "name_ar": "\u0627\u0644\u062a\u0648\u0633\u0639\u0627\u062a \u0627\u0644\u0634\u0645\u0627\u0644\u064a\u0629 \u0627\u0644\u063a\u0631\u0628\u064a\u0629",
-    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062e\u0627\u0645\u0633",
-    "feeder": "FEED-06",
-    "zone": 2,
-    "pop": 0,
-    "short_hours_mean": 0,
-    "short_m3_mean": 0.0,
-    "pressure_hours_mean": 1.5,
-    "events_mean": 0,
-    "min_pressure_worst": 0.0,
-    "min_operating_pressure_worst": 1.2877562828095508,
-    "depressurized_hours_mean": 1.0666666666666667
-   },
    "AREA-NP-EIMARAT": {
     "name_ar": "\u0639\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a",
     "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",

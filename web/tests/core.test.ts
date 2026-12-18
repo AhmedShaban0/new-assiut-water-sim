@@ -88,15 +88,15 @@ test('real design, results, and timeseries JSON pass Zod schemas and version mat
   assert.ok(dmaRank[0].id.startsWith('FEED-'), `Expected FEED-* feeder id, got ${dmaRank[0].id}`);
 });
 
-test('real_areas.json validates cleanly with 63 non-DMA official areas', () => {
+test('real_areas.json validates cleanly with 61 non-DMA official areas', () => {
   const areas = RealAreasSchema.parse(
     JSON.parse(fs.readFileSync(path.join(webRoot, 'src', 'data', 'real_areas.json'), 'utf-8')),
   );
-  assert.equal(areas.length, 63);
+  assert.equal(areas.length, 61);
   const traced = areas.filter((a) => a.boundary_status === 'pdf_traced');
   const estimated = areas.filter((a) => a.boundary_status === 'estimated_from_map');
   assert.equal(traced.length, 53);
-  assert.equal(estimated.length, 10);
+  assert.equal(estimated.length, 8);
   for (const area of areas) {
     assert.ok(area.hayy.trim().length > 0, `Area ${area.id} missing hayy`);
     assert.ok(!/dma/i.test(area.name_ar), `Area ${area.id} contains DMA in name_ar`);
@@ -161,15 +161,15 @@ test('geo worker math packs area projections into Float32Array and projects road
   const origin = derived.meta.origin;
   const packed = computePackedAreaGeo(areas, derived.nodes, origin);
 
-  assert.equal(packed.areaIds.length, 63);
+  assert.equal(packed.areaIds.length, 61);
   assert.ok(packed.anchorsF32 instanceof Float32Array);
-  assert.equal(packed.anchorsF32.length, 63 * AREA_ANCHOR_STRIDE);
+  assert.equal(packed.anchorsF32.length, 61 * AREA_ANCHOR_STRIDE);
   assert.ok(packed.hullsF32 instanceof Float32Array && packed.hullsF32.length >= 6);
-  assert.equal(packed.polyFC.features.length, 63);
+  assert.equal(packed.polyFC.features.length, 61);
   assert.equal(packed.ptFC.features.length, 0);
 
   const unpacked = unpackAreaAnchors(packed.areaIds, packed.anchorsF32, origin);
-  assert.equal(unpacked.size, 63);
+  assert.equal(unpacked.size, 61);
 
   const roadsText = fs.readFileSync(path.join(webRoot, 'public', 'geo', 'roads.geojson'), 'utf-8');
   const projectedRoads = projectGeoJsonToEnuF32(roadsText, origin);
@@ -233,7 +233,7 @@ test('Phase 1-5 generated analytics datasets are valid and preserve 63 real area
   const ctrl = JSON.parse(fs.readFileSync(path.join(resDir, 'control_comparison.json'), 'utf-8'));
 
   assert.equal(exp.experiments.length, 15, 'Expected 15 experiments (A-J)');
-  assert.equal(exp.area_reliability_ranking.length, 63, 'Expected 63 official service areas in ranking');
+  assert.equal(exp.area_reliability_ranking.length, 61, 'Expected 61 official service areas in ranking');
   assert.equal(val.total_checks, 14);
   assert.equal(val.passed, 13);
   assert.equal(val.failed, 1);
