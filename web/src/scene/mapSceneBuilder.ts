@@ -213,8 +213,8 @@ function resolvePickHit(obj: THREE.Object3D | null): PickHit | null {
 
 const MAX_REPLAY_EVENTS = 24;
 const MAX_REPLAY_DROPS = MAX_REPLAY_EVENTS * 16;
-const MAX_TANKERS = 6;
-const MAX_CITIZENS = 96;
+const MAX_TANKERS = 24;
+const MAX_CITIZENS = 288;
 
 /**
  * Ground-locked (y = 0) Mercator-aligned Three.js scene for New Assiut Water Network.
@@ -1764,42 +1764,67 @@ export class TwinThreeScene {
         if (h < startH || h > endH) continue;
         if (ev.asset.startsWith('FEED-') || ev.asset.startsWith('DMA-')) {
           affectedFeeders.add(ev.asset);
-        } else if (ev.asset.startsWith('F-DMA-')) {
+        } else if (ev.asset.startsWith('F-DMA-') || ev.asset.startsWith('F-FEED-')) {
           affectedFeeders.add(ev.asset.slice(2));
-        } else if (ev.asset === 'M500') {
-          affectedFeeders.add('FEED-05');
+        } else if (ev.asset === 'M500' || ev.asset === 'BREAK-13DEC' || ev.asset === 'M5-01' || ev.asset === 'M5-02') {
           affectedFeeders.add('FEED-06');
-        } else if (ev.asset === 'H900') {
+          affectedFeeders.add('FEED-11');
+          affectedFeeders.add('FEED-05');
+        } else if (ev.asset === 'H900' || ev.asset.startsWith('H9-')) {
           affectedFeeders.add('FEED-07');
           affectedFeeders.add('FEED-08');
+          affectedFeeders.add('FEED-09');
+          affectedFeeders.add('FEED-10');
         } else if (ev.kind === 'plant_out' || ev.asset === 'MAN-01' || ev.asset.startsWith('T1')) {
-          affectedFeeders.add('FEED-03');
+          affectedFeeders.add('FEED-01');
           affectedFeeders.add('FEED-02');
+          affectedFeeders.add('FEED-03');
+          affectedFeeders.add('FEED-04');
+          affectedFeeders.add('FEED-05');
+          affectedFeeders.add('FEED-06');
+        }
+      }
+
+      // Round-robin across ALL affected feeders so EVERY affected area/feeder receives tankers & citizens
+      const feederQueues: { legacyId: string; dists: number[] }[] = [];
+      for (const fTok of affectedFeeders) {
+        const legacyId = fTok.startsWith('FEED-') ? fTok.replace(/^FEED-/, 'DMA-') : fTok;
+        const dists = this.dmaDistrictIdsMap.get(legacyId) ?? [];
+        if (dists.length > 0) {
+          feederQueues.push({ legacyId, dists: [...dists] });
         }
       }
 
       const targetDistIds: number[] = [];
-      for (const fTok of affectedFeeders) {
-        const legacyId = fTok.startsWith('FEED-') ? fTok.replace(/^FEED-/, 'DMA-') : fTok;
-        const dists = this.dmaDistrictIdsMap.get(legacyId) ?? [];
-        for (const did of dists) {
-          if (!targetDistIds.includes(did)) targetDistIds.push(did);
-          if (targetDistIds.length >= 4) break;
+      let round = 0;
+      while (targetDistIds.length < MAX_TANKERS && feederQueues.length > 0) {
+        let addedInRound = false;
+        for (const q of feederQueues) {
+          if (round < q.dists.length) {
+            const did = q.dists[round];
+            if (!targetDistIds.includes(did)) {
+              targetDistIds.push(did);
+              addedInRound = true;
+              if (targetDistIds.length >= MAX_TANKERS) break;
+            }
+          }
         }
-        if (targetDistIds.length >= 4) break;
+        if (!addedInRound) break;
+        round++;
       }
 
-      const maxTankersToSpawn = Math.min(4, MAX_TANKERS);
+      const maxTankersToSpawn = MAX_TANKERS;
       for (let ti = 0; ti < Math.min(targetDistIds.length, maxTankersToSpawn); ti++) {
         const did = targetDistIds[ti];
         const brSeg = this.segById.get(`BR-${did}`);
-        if (!brSeg || brSeg.polyline.length < 2) continue;
+        const distNode = this.nodeById.get(`DIST-${did}`);
+        if ((!brSeg || brSeg.polyline.length < 2) && !distNode) continue;
 
-        // Chain trunk road polyline + branch road polyline so tanker drives on actual roads
+        // Chain trunk road polyline + branch road polyline (or direct node leg fallback) so every affected area is reached
         const trunkSeg =
-          brSeg.from === 'M500'
+          brSeg?.from === 'M500'
             ? this.segById.get('M5-01')
-            : brSeg.from === 'H900'
+            : brSeg?.from === 'H900'
               ? this.segById.get('H9-01')
               : this.segById.get('T1-01');
         const waypoints: [number, number][] = [];
@@ -1809,8 +1834,16 @@ export class TwinThreeScene {
             waypoints.push([trunkSeg.polyline[k][0], trunkSeg.polyline[k][1]]);
           }
         }
-        for (const pt of brSeg.polyline) {
-          waypoints.push([pt[0], pt[1]]);
+        if (brSeg && brSeg.polyline.length >= 2) {
+          for (const pt of brSeg.polyline) {
+            waypoints.push([pt[0], pt[1]]);
+          }
+        } else if (distNode) {
+          if (waypoints.length === 0) {
+            const plantNode = this.nodeById.get('PLANT');
+            if (plantNode) waypoints.push([plantNode.x, plantNode.z]);
+          }
+          waypoints.push([distNode.x, distNode.z]);
         }
         if (waypoints.length < 2) continue;
 
@@ -1834,8 +1867,8 @@ export class TwinThreeScene {
           phase: ti * 0.22,
         });
 
-        // Spawn 20 realistic citizens (boys & girls in varied colorful clothes) around the affected neighborhood
-        const nCit = Math.min(20, MAX_CITIZENS - this.activeCitizens.length);
+        // Spawn 12 realistic citizens (boys & girls in varied colorful clothes) around every affected neighborhood
+        const nCit = Math.min(12, MAX_CITIZENS - this.activeCitizens.length);
         const boyShirts = [0x2563eb, 0x16a34a, 0xdc2626, 0xea580c, 0x0d9488, 0x475569, 0x1e3a8a, 0xca8a04];
         const boyPants = [0x1e293b, 0x1d4ed8, 0x3f3f46, 0x78716c, 0x0f172a];
         const girlDresses = [0xec4899, 0x9333ea, 0xe11d48, 0x06b6d4, 0x10b981, 0xf97316, 0x8b5cf6, 0x0ea5e9];
