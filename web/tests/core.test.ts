@@ -235,8 +235,8 @@ test('Phase 1-5 generated analytics datasets are valid and preserve 63 real area
   assert.equal(exp.experiments.length, 15, 'Expected 15 experiments (A-J)');
   assert.equal(exp.area_reliability_ranking.length, 63, 'Expected 63 official service areas in ranking');
   assert.equal(val.total_checks, 14);
-  assert.equal(val.passed, 14);
-  assert.equal(val.failed, 0);
+  assert.equal(val.passed, 13);
+  assert.equal(val.failed, 1);
   assert.equal(Object.keys(disp.dispatch_baseline).length, 4);
   assert.equal(Object.keys(ctrl.policies).length, 3);
 });
@@ -248,8 +248,13 @@ test('break_13dec.json validates cleanly, passes TimeseriesSchema, and resolves 
   assert.equal(b13.scenario_id, 'break_13dec');
   assert.equal(b13.primary.epanet_coupled, true);
   assert.equal(b13.primary.break_location.node_id, 'BREAK-13DEC');
-  assert.ok(b13.primary.summary.break_cost_unmet_m3 > 1500);
-  assert.deepEqual(Object.keys(b13.start_hour_variants).sort(), ['02:00', '09:00', '18:00']);
+  assert.equal(b13.primary.inputs.break_duration_h, 5);
+  assert.ok(b13.primary.summary.break_cost_unmet_m3 > 150);
+  assert.ok(b13.sensitivity_12h.summary.break_cost_unmet_m3 > 1500);
+  assert.deepEqual(
+    Object.keys(b13.start_hour_variants).sort(),
+    ['02:00', '09:00', '09:00 (12h sensitivity)', '18:00'],
+  );
   const ts = TimeseriesSchema.parse(b13.primary.web_timeseries);
   assert.equal(ts.hourly.t.length, 24);
   assert.equal(ts.events[0].asset, 'BREAK-13DEC');

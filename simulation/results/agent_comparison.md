@@ -16,8 +16,8 @@ Paired Monte Carlo over seeds `1..30` (1 simulated year + 720 h warm-up per repl
 
 | Metric | Agents OFF | Agents ON | Paired Change (ON - OFF) |
 |---|---:|---:|---:|
-| Mean shortage hours / year | 18.53 h/yr | 17.20 h/yr | -1.33 +/- 0.85 h/yr |
-| Mean unserved volume / year | 4,288.3 m3/yr | 2,429.5 m3/yr | -1,858.8 m3/yr |
-| Household rooftop storage buffered | 0.0 m3/yr | 1,264.2 m3/yr | +1,264.2 m3/yr |
-| Post-outage household refill demand | 0.0 m3/yr | 1,056.6 m3/yr | +1,056.6 m3/yr |
-| Emergency water tanker relief | 0.0 m3/yr | 415.2 m3/yr | +415.2 m3/yr |
+| Mean shortage hours / year | 11.50 h/yr | 10.67 h/yr | -0.83 +/- 0.34 h/yr |
+| Mean unserved volume / year | 2,001.1 m3/yr | 992.3 m3/yr | -1,008.8 m3/yr |
+| Household rooftop storage buffered | 0.0 m3/yr | 757.3 m3/yr | +757.3 m3/yr |
+| Post-outage household refill demand | 0.0 m3/yr | 618.3 m3/yr | +618.3 m3/yr |
+| Emergency water tanker relief | 0.0 m3/yr | 236.8 m3/yr | +236.8 m3/yr |

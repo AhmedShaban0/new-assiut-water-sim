@@ -32,6 +32,13 @@ jobs:
         working-directory: web
         run: npm ci
 
+      - name: Verify data contracts, types, and unit tests
+        working-directory: web
+        run: |
+          npm run check-data
+          npm run typecheck
+          npm test
+
       - name: Build static web app for GitHub Pages subpath
         working-directory: web
         env:

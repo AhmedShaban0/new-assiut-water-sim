@@ -83,7 +83,7 @@ const IntakeEdgePill: React.FC<{ hasIntake: boolean }> = React.memo(({ hasIntake
       className="studio-card pointer-events-auto absolute z-10 cursor-pointer rounded-lg px-2 py-1 text-[0.76rem] font-semibold text-slate-200 hover:border-slate-500"
     >
       <span dir="ltr" className="font-mono-num flex items-center gap-1.5 font-medium">
-        <span>INTAKE ↙ {intakeEdgePos.distKm.toFixed(1)} km</span>
+        <span>INTAKE (schematic) · 22 km raw main</span>
       </span>
     </button>
   );

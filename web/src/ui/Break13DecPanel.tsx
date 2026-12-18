@@ -381,7 +381,9 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
               </span>
             </div>
             <h2 className="mt-1.5 text-lg font-bold text-slate-100">{report.name_ar}</h2>
-            <p className="text-xs text-slate-400">{report.name_en} — 12 h isolation + 12 h hydraulic recovery (no random breaks)</p>
+            <p className="text-xs text-slate-400">
+              {report.name_en} — {report.inputs.break_duration_h} h isolation + {report.inputs.recovery_hours} h hydraulic recovery (no random breaks; 12 h extended-outage sensitivity also computed)
+            </p>
           </div>
           <div className="flex flex-wrap gap-2">
             <button
@@ -406,15 +408,15 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
             <div className="font-semibold text-amber-300">حقائق موثقة في سجلات المشروع (Documented Facts):</div>
             <ul className="mt-1 list-disc space-y-0.5 pr-4 text-slate-300">
               <li>التاريخ والخط: 13 ديسمبر — خط ناقل 500 مم (`M5-01` طول 3,090 م و `M5-02` طول 5,245 م) عند `BREAK-13DEC` على الطريق الدائري جنوب الجامعة الأهلية وشرق جامعة سفنكس.</li>
-              <li>البداية والمدة: الساعة 09:00 صباحاً لمدة 12 ساعة متواصلة (إعادة التشغيل 21:00).</li>
+              <li>المدة الموثّقة للإصلاح (خطة المشروع): 4–5 ساعات (مُنمذَجة 5 ساعات من 09:00 إلى 14:00؛ وسيناريو 12 ساعة مُدرَج كاختبار حساسية منفصل).</li>
               <li>الوصلات المباشرة المحسوبة من ملف التصميم: {report.break_location.direct_m500_areas_computed.join(', ')}.</li>
             </ul>
           </div>
           <div>
             <div className="font-semibold text-amber-300">افتراضات مُعلَنة غير منشورة (Declared Assumptions):</div>
             <ul className="mt-1 list-disc space-y-0.5 pr-4 text-slate-300">
-              <li>سبب الكسر: غير منشور في السجلات (لم يتم افتراض سبب).</li>
-              <li>تقسيم الـ 12 ساعة لفرقة الإصلاح (1 فرقة): 1.0 س عزل + 9.0 س حفر وإصلاح + 2.0 س ملء وإعادة ضغط.</li>
+              <li>سبب الكسر وساعة البداية الدقيقة: غير منشورة في السجلات (09:00 افتراض مُعلَن مع اختبار حساسية لـ 02:00 و 18:00 ومدة 12 ساعة).</li>
+              <li>تقسيم مدة الإصلاح ({report.inputs.break_duration_h} س، فرقة واحدة): عزل + حفر وإصلاح + ملء وإعادة ضغط ضمن النافذة المحددة.</li>
               <li>الهيدروليكا: WNTR/EPANET 2.2 PDD (`C=130`, ضغط مطلوب `15 m`, حد أدنى `0 m`).</li>
             </ul>
           </div>
@@ -431,10 +433,10 @@ export const Break13DecPanel: React.FC<{ data: LoadedDataset }> = ({ data }) => 
               onChange={(e) => setStartHour(Number(e.target.value))}
               className="mt-1 rounded border border-slate-700 bg-[#0B1120] px-2.5 py-1.5 text-slate-100"
             >
-              <option value={9}>09:00 — التوقيت الموثّق (09:00 → 21:00)</option>
-              <option value={2}>02:00 — سيناريو حساسية ليلي (02:00 → 14:00)</option>
-              <option value={18}>18:00 — سيناريو حساسية مسائي (18:00 → 06:00)</option>
-              <option value={12}>12:00 — ذروة الظهيرة (12:00 → 00:00)</option>
+              <option value={9}>09:00 — الافتراضي الموثّق (5 ساعات: 09:00 → 14:00)</option>
+              <option value={2}>02:00 — سيناريو حساسية ليلي (5 ساعات: 02:00 → 07:00)</option>
+              <option value={18}>18:00 — سيناريو حساسية مسائي (5 ساعات: 18:00 → 23:00)</option>
+              <option value={12}>12:00 — ذروة الظهيرة (5 ساعات: 12:00 → 17:00)</option>
             </select>
           </div>
           <div>

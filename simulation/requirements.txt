@@ -1,5 +1,5 @@
 simpy>=4.1
 matplotlib>=3.5
 numpy>=1.21
-wntr>=1.0
-six>=1.16
+# Optional EPANET/WNTR hydraulic validation extras (used by epanet_hydraulics.py, validation.py, break_13dec.py):
+# pip install wntr>=1.0 six>=1.16

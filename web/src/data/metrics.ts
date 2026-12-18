@@ -110,28 +110,6 @@ export const METRICS = {
         .sort((a, b) => b.short_hours_mean - a.short_hours_mean);
     },
   } satisfies DerivedMetricEntry<DmaRankItem[]>,
-
-  crew_rho: {
-    id: 'crew_rho',
-    label: 'Crew utilization (rho at c=2)',
-    unit: '%',
-    formula: 'lambda = breaks.mean / hours_per_rep; mu = 1/6; rho = lambda / (c * mu)',
-    compute: (data: LoadedDataset): number => {
-      const lambda =
-        data.results.monte_carlo.breaks.mean / data.results.monte_carlo.hours_per_rep;
-      const mu = 1 / 6;
-      const c = 2;
-      return lambda / (c * mu);
-    },
-  } satisfies DerivedMetricEntry<number>,
-
-  repair_workload_h: {
-    id: 'repair_workload_h',
-    label: 'Annual crew repair workload',
-    unit: 'crew-h/yr',
-    formula: 'monte_carlo.breaks.mean * 6',
-    compute: (data: LoadedDataset): number => data.results.monte_carlo.breaks.mean * 6,
-  } satisfies DerivedMetricEntry<number>,
 };
 
 export type MetricId = keyof typeof METRICS;

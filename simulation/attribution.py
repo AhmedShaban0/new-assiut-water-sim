@@ -16,16 +16,18 @@ for label, dis in (("plant outages switched off", ("plant",)),
     reps = [model.run_rep(s, disable=dis) for s in SEEDS]
     h = [r["shortage_hours"] for r in reps]
     d = [b - x for b, x in zip(base_h, h)]
+    sd_d = st.stdev(d) if len(d) > 1 else 0.0
+    se_d = sd_d / len(d) ** 0.5
     out.append(dict(label=label, n=len(SEEDS),
                     base_mean=st.mean(base_h), scenario_mean=st.mean(h),
-                    diff_mean=st.mean(d), diff_sd=st.pstdev(d),
-                    diff_se=st.pstdev(d) / len(d) ** 0.5,
+                    diff_mean=st.mean(d), diff_sd=sd_d,
+                    diff_se=se_d,
                     reduced_years=sum(1 for x in d if x > 0),
                     same_years=sum(1 for x in d if x == 0),
                     increased_years=sum(1 for x in d if x < 0)))
     print("%-34s base %.1f -> %.1f  paired diff %.1f +/- %.1f  (%d/%d years lower)"
           % (label, st.mean(base_h), st.mean(h), st.mean(d),
-             st.pstdev(d) / len(d) ** 0.5, sum(1 for x in d if x > 0), len(d)))
+             se_d, sum(1 for x in d if x > 0), len(d)))
 
 p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "results", "results.json")
 with open(p, "r", encoding="utf-8") as f:

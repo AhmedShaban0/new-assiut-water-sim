@@ -124,6 +124,11 @@ def run_all(n_reps=15):
             f"| {r['n_tankers']} | {r['shortage_hours_mean']:.2f} | {r['shortage_m3_mean']:,.1f} | {r['tanker_delivered_m3_mean']:,.1f} | {r['hh_buffered_m3_mean']:,.1f} |"
         )
 
+    lines += [
+        "",
+        "## Queueing Interpretation Note (Defect #16)",
+        "- At baseline failure rates (~3.3 pipe breaks/yr + ~22 pump unit repairs/yr across 2 crews), crew utilization is only `~1.5%–2.0%` (`rho << 1`). The crew queue is non-binding (fixed available capacity), so `priority`, `nearest`, and `severity` produce nearly identical outcomes and differ from `fcfs` mainly by explicit travel time.",
+    ]
     md_path = os.path.join(HERE, "results", "dispatch_comparison.md")
     with open(md_path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")

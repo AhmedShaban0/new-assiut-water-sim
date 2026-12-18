@@ -48,20 +48,22 @@ DECLARED_ASSUMPTIONS = {
         "node_id": "BREAK-13DEC",
         "segments_isolated": ["M5-01 (PLANT -> BREAK-13DEC, 3,090 m, DN 500 mm)", "M5-02 (BREAK-13DEC -> T-RN, 5,245 m, DN 500 mm)"],
         "start_hour_default": 9,
-        "duration_hours": 12,
-        "recovery_window_hours": 12,
+        "duration_hours": 5,
+        "duration_note": "Documented repair duration ~4-5 h (Implementation Plan p.1174); 12 h extended outage preserved as declared sensitivity.",
+        "recovery_window_hours": 19,
         "location_note": "Ring Road (الطريق الدائري) carriageway south of Al-Ahleya University & east of Sphinx University",
         "field_impact_record": "Complete outage across all Hayy 3 areas (including North University / شمال الجامعة), low water pressure in Hayy 2 (الحي الثاني); Sphinx University (AREA-02) unaffected due to private onsite storage tanks.",
     },
     "unpublished_or_assumed": {
         "break_cause": "Unpublished in project records (no cause assumed or invented).",
-        "repair_crew_assignment": "1 repair crew assigned for the full 12 h outage window.",
+        "repair_crew_assignment": "1 repair crew assigned for the full 5 h documented repair window (12 h in sensitivity).",
         "repair_phase_split_h": {
-            "isolation_h": 1.0,
-            "excavation_and_repair_h": 9.0,
-            "refill_and_repressurisation_h": 2.0,
-            "total_h": 12.0,
-            "basis": "Declared engineering assumption for a DN 500 mm ductile-iron trunk break.",
+            "isolation_h": 0.5,
+            "excavation_and_repair_h": 3.5,
+            "refill_and_repressurisation_h": 1.0,
+            "total_h": 5.0,
+            "sensitivity_extended_outage_h": 12.0,
+            "basis": "Documented ~5 h repair duration (Implementation Plan); phase split declared as engineering assumption.",
         },
         "hydraulics": {
             "engine": "WNTR / EPANET 2.2 Pressure-Driven Demand (PDD)",
@@ -582,38 +584,47 @@ def run_13dec_replay(
 
 
 def generate_all_variants(seed=1):
-    """Generate the primary 09:00 replay plus 02:00 and 18:00 start-hour sensitivity variants."""
-    primary = run_13dec_replay(start_hour=9, break_duration_h=12, recovery_hours=12, seed=seed, include_web_timeseries=True)
-    var_02 = run_13dec_replay(start_hour=2, break_duration_h=12, recovery_hours=12, seed=seed, include_web_timeseries=False)
-    var_18 = run_13dec_replay(start_hour=18, break_duration_h=12, recovery_hours=12, seed=seed, include_web_timeseries=False)
+    """Generate the documented 5 h repair replay (09:00) plus 02:00, 18:00, and 12 h extended-outage sensitivity."""
+    primary = run_13dec_replay(start_hour=9, break_duration_h=5, recovery_hours=19, seed=seed, include_web_timeseries=True)
+    var_02 = run_13dec_replay(start_hour=2, break_duration_h=5, recovery_hours=19, seed=seed, include_web_timeseries=False)
+    var_18 = run_13dec_replay(start_hour=18, break_duration_h=5, recovery_hours=19, seed=seed, include_web_timeseries=False)
+    var_12h = run_13dec_replay(start_hour=9, break_duration_h=12, recovery_hours=12, seed=seed, include_web_timeseries=False)
 
     bundle = {
         "scenario_id": "break_13dec",
-        "name_ar": primary["name_ar"],
-        "name_en": primary["name_en"],
+        "name_ar": "كسر 13 ديسمبر — خط 500 مم (5 ساعات موثّق + حساسية 12 ساعة)",
+        "name_en": "13 December break — 500 mm main (5 h documented + 12 h sensitivity)",
         "generated_at": primary["generated_at"],
         "primary": primary,
+        "sensitivity_12h": var_12h,
         "start_hour_variants": {
             "02:00": {
                 "start_hour": 2,
-                "window_label": "02:00 -> 14:00 (recovery 14:00 -> 02:00)",
+                "window_label": "02:00 -> 07:00 (5 h repair, recovery 07:00 -> 02:00)",
                 "summary": var_02["summary"],
                 "trn_trace": var_02["timeline"]["tanks"]["T-RN"],
                 "affected_area_count": len(var_02["affected_areas"]),
             },
             "09:00": {
                 "start_hour": 9,
-                "window_label": "09:00 -> 21:00 (recovery 21:00 -> 09:00) [Documented]",
+                "window_label": "09:00 -> 14:00 (5 h documented repair, recovery 14:00 -> 09:00)",
                 "summary": primary["summary"],
                 "trn_trace": primary["timeline"]["tanks"]["T-RN"],
                 "affected_area_count": len(primary["affected_areas"]),
             },
             "18:00": {
                 "start_hour": 18,
-                "window_label": "18:00 -> 06:00 (recovery 06:00 -> 18:00)",
+                "window_label": "18:00 -> 23:00 (5 h repair, recovery 23:00 -> 18:00)",
                 "summary": var_18["summary"],
                 "trn_trace": var_18["timeline"]["tanks"]["T-RN"],
                 "affected_area_count": len(var_18["affected_areas"]),
+            },
+            "09:00 (12h sensitivity)": {
+                "start_hour": 9,
+                "window_label": "09:00 -> 21:00 (12 h extended sensitivity, recovery 21:00 -> 09:00)",
+                "summary": var_12h["summary"],
+                "trn_trace": var_12h["timeline"]["tanks"]["T-RN"],
+                "affected_area_count": len(var_12h["affected_areas"]),
             },
         },
         "assumptions": DECLARED_ASSUMPTIONS,

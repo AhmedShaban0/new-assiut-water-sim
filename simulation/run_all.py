@@ -28,16 +28,20 @@ NREP = 30
 NREP_SENS = 10
 
 
+def _sd(vals):
+    return st.stdev(vals) if len(vals) > 1 else 0.0
+
+
 def summarise(reps):
     keys_int = ["shortage_hours", "hours_counted", "breaks"]
     out = {}
     for k in keys_int:
         vals = [r[k] for r in reps]
-        out[k] = dict(mean=st.mean(vals), sd=st.pstdev(vals), min=min(vals),
+        out[k] = dict(mean=st.mean(vals), sd=_sd(vals), min=min(vals),
                       max=max(vals), median=st.median(vals))
     for k in ["shortage_m3", "plant_out_hours", "break_hours"]:
         vals = [r[k] for r in reps]
-        out[k] = dict(mean=st.mean(vals), sd=st.pstdev(vals), min=min(vals),
+        out[k] = dict(mean=st.mean(vals), sd=_sd(vals), min=min(vals),
                       max=max(vals), median=st.median(vals))
     # per physical feeder (11 feeders) & per real area (63 areas)
     feeders = {}
@@ -49,9 +53,9 @@ def summarise(reps):
         mp = [r["feeder_min_pressure"][fid] for r in reps]
         mop = [r["feeder_min_operating_pressure"][fid] for r in reps]
         dep = [r["feeder_depressurized_hours"][fid] for r in reps]
-        feeders[fid] = dict(short_hours_mean=st.mean(sh), short_hours_sd=st.pstdev(sh),
+        feeders[fid] = dict(short_hours_mean=st.mean(sh), short_hours_sd=_sd(sh),
                             short_hours_max=max(sh), short_m3_mean=st.mean(sm3),
-                            pressure_hours_mean=st.mean(ph), pressure_hours_sd=st.pstdev(ph),
+                            pressure_hours_mean=st.mean(ph), pressure_hours_sd=_sd(ph),
                             pressure_hours_max=max(ph), events_mean=st.mean(ev),
                             min_pressure_mean=st.mean(mp), min_pressure_worst=min(mp),
                             min_operating_pressure_worst=min(mop),
@@ -102,7 +106,7 @@ def summarise(reps):
                      cycle_mean=(st.mean(cyc) if cyc else None),
                      drawdown_mean=(st.mean(dd) if dd else None),
                      start_level_mean=(st.mean(lvl) if lvl else None),
-                     start_level_sd=(st.pstdev(lvl) if len(lvl) > 1 else None),
+                     start_level_sd=(st.stdev(lvl) if len(lvl) > 1 else None),
                      cycles_per_year=(ncyc / len(reps)) if ncyc else 0.0)
     out["qr_sim"] = qr
     # availability
@@ -146,7 +150,7 @@ def run_set(label, n=NREP_SENS, seed0=1, **kw):
     reps = [model.run_rep(seed0 + i, **kw) for i in range(n)]
     return dict(label=label, kw={k: v for k, v in kw.items()}, n=n,
                 shortage_hours_mean=st.mean([r["shortage_hours"] for r in reps]),
-                shortage_hours_sd=st.pstdev([r["shortage_hours"] for r in reps]),
+                shortage_hours_sd=(st.stdev([r["shortage_hours"] for r in reps]) if len(reps) > 1 else 0.0),
                 shortage_m3_mean=st.mean([r["shortage_m3"] for r in reps]),
                 pressure_hours_mean=st.mean([sum(r["feeder_pressure_hours"].values())
                                              for r in reps]),
@@ -285,7 +289,8 @@ def main():
             r["analytic_unavail_h_yr"] = (1.0 - r["analytic"]) * 8760.0
             r["sim_unavail_h_yr"] = (1.0 - s_) * 8760.0 if s_ is not None else None
 
-    out = dict(monte_carlo=mc, sensitivity_break=sens_break, sensitivity_pop=sens_pop,
+    out = dict(design_version=str(model.P.get("version", "v27")),
+               monte_carlo=mc, sensitivity_break=sens_break, sensitivity_pop=sens_pop,
                sensitivity_pump=sens_pump, variant=variant, validation=rows,
                sensitivity_power=sens_power,
                attribution=attr,

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import type { LoadedDataset } from '../data/types';
-import { LIVE_SIM_AVAILABLE, STATIC_MODE_NOTE_AR, runCustomSimulationJob } from '../lib/simApi';
+import { LIVE_SIM_AVAILABLE, PYTHON_BACKEND_AVAILABLE, STATIC_MODE_NOTE_AR, runCustomSimulationJob } from '../lib/simApi';
 import { DEFAULT_SIM_PARAMS, useView, type SimulationInputParams } from '../store/useView';
 
 interface SimulationModalProps {
@@ -133,10 +133,20 @@ export const SimulationModal: React.FC<SimulationModalProps> = ({ data }) => {
         <div className="mb-3 flex items-start justify-between border-b border-[#262D3B] pb-3">
           <div>
             <h2 className="text-base font-bold text-[#E6EDF3]">
-              إعداد مدخلات المحاكاة — SimPy Engine
+              {PYTHON_BACKEND_AVAILABLE
+                ? 'إعداد مدخلات المحاكاة — Python SimPy Engine'
+                : 'إعداد مدخلات المحاكاة — محرك المتصفح (TypeScript Port)'}
             </h2>
             <p className="mt-0.5 text-xs text-[#8B949E]">
-              يتم إرسال المدخلات إلى <code dir="ltr" className="font-mono-num text-[#E6EDF3]">simulation/run_custom.py</code> لتشغيل النموذج وإرجاع النتائج الفعلية.
+              {PYTHON_BACKEND_AVAILABLE ? (
+                <>
+                  يتم إرسال المدخلات إلى <code dir="ltr" className="font-mono-num text-[#E6EDF3]">simulation/run_custom.py</code> لتشغيل نموذج Python/SimPy وإرجاع النتائج الفعلية.
+                </>
+              ) : (
+                <>
+                  يعمل على النسخة المستضافة بمحرك <code dir="ltr" className="font-mono-num text-[#E6EDF3]">browserSim.ts</code> (نسخة TypeScript متوافقة المعايير مع <code dir="ltr">model.py</code>) مباشرة داخل المتصفح.
+                </>
+              )}
             </p>
           </div>
           <button
@@ -413,7 +423,13 @@ export const SimulationModal: React.FC<SimulationModalProps> = ({ data }) => {
             disabled={simRunning || !LIVE_SIM_AVAILABLE}
             className="grad-purple-magenta cursor-pointer rounded px-5 py-1.5 text-xs font-semibold transition disabled:cursor-not-allowed disabled:opacity-45"
           >
-            {simRunning ? 'جارٍ تشغيل SimPy...' : LIVE_SIM_AVAILABLE ? 'تشغيل المحاكاة' : 'متاح في النسخة المحلية فقط'}
+            {simRunning
+              ? PYTHON_BACKEND_AVAILABLE
+                ? 'جارٍ تشغيل SimPy...'
+                : 'جارٍ تشغيل محرك المتصفح...'
+              : PYTHON_BACKEND_AVAILABLE
+                ? 'تشغيل المحاكاة (SimPy)'
+                : 'تشغيل محرك المتصفح (TS)'}
           </button>
         </div>
       </form>

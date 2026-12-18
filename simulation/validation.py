@@ -101,15 +101,19 @@ def run_validation_suite():
         curve_ok,
     )
 
-    # Pressures physically meaningful (no negative pressures in 24h normal EPS)
+    # Minimum customer pressure checked against actual design floor (1.5 bar = 15.30 m head, Defect #18)
     min_area_p_m = float(p_df[area_juncs].min().min())
+    min_area_p_bar = min_area_p_m / model.M_PER_BAR
+    p_floor_bar = float(model.P["criteria"]["p_worst_customer_min_bar"])
+    p_floor_m = p_floor_bar * model.M_PER_BAR
+    worst_aid = str(p_df[area_juncs].min().idxmin())
     record(
         "Hydraulic (WNTR/EPANET)",
-        "No Negative Pressures (24h EPS)",
-        "Minimum pressure across all 63 areas over 24h PDD",
-        ">= 0.0 m head",
-        f"{min_area_p_m:.2f} m ({min_area_p_m / model.M_PER_BAR:.2f} bar)",
-        min_area_p_m >= 0.0,
+        "Minimum Customer Pressure vs Design Floor (24h EPS)",
+        f"Minimum pressure across all 63 areas over 24h PDD vs {p_floor_bar:.1f} bar design floor",
+        f">= {p_floor_m:.2f} m ({p_floor_bar:.2f} bar)",
+        f"{min_area_p_m:.2f} m ({min_area_p_bar:.2f} bar) at {worst_aid}",
+        min_area_p_m >= p_floor_m,
     )
 
     # Single pipe break isolation + recalculation

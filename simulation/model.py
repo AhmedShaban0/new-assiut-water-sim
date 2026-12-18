@@ -12,12 +12,19 @@ design/design_v27-final.json. Everything NOT in that file is declared in
 ASSUMPTIONS below.
 """
 
+import hashlib
 import json
 import math
 import os
 import random
 
 import simpy
+
+
+def _stream_rng(seed, stream_key):
+    """Deterministic independent PRNG stream derived via SHA-256 (process-independent)."""
+    digest = hashlib.sha256(f"{seed}:{stream_key}".encode("utf-8")).digest()
+    return random.Random(int.from_bytes(digest[:8], "big"))
 
 # Single source of truth: $DESIGN_PATH, else ../design/design_v27-final.json
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -123,8 +130,15 @@ def _build_asset_dispatch_meta():
 ASSET_DISPATCH_META = _build_asset_dispatch_meta()
 
 
-def _capacity_ls(dn_mm, v=1.5):
-    return math.pi / 4.0 * (dn_mm / 1000.0) ** 2 * v * 1000.0
+V_MAX_MS = float(P["criteria"]["v_max_ms"])
+HGL_Z1 = float(P["zone_hgl"]["1"])
+HGL_Z2 = float(P["zone_hgl"]["2"])
+HGL_Z3 = float(P["zone_hgl"]["3"])
+
+
+def _capacity_ls(dn_mm, v=None):
+    v_eff = V_MAX_MS if v is None else float(v)
+    return math.pi / 4.0 * (dn_mm / 1000.0) ** 2 * v_eff * 1000.0
 
 
 def build_trunks():
@@ -157,6 +171,7 @@ def build_feeders():
 
 
 TRUNKS = build_trunks()
+TRUNK_DN = {t["id"]: t["dn"] for t in TRUNKS}
 FEEDERS = build_feeders()
 ALL_SEGS = TRUNKS + FEEDERS
 
@@ -168,19 +183,14 @@ def seg_break_rate(seg, rate_scale=1.0):
 
 
 def design_reorder_m3():
-    """Read zone-1 reorder point from params.tank_z1_role if present."""
-    import re
+    """Read zone-1 numeric reorder point directly from params.tank_z1_role.reorder_m3."""
     role = P.get("tank_z1_role")
     if not isinstance(role, dict):
         return None
-    txt = role.get("operating_band", "")
-    m = re.search(r"\u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0637\u0644\u0628[^0-9]{0,40}([0-9][0-9,\.]*)", txt)
-    if not m:
-        return None
-    try:
-        return float(m.group(1).replace(",", ""))
-    except ValueError:
-        return None
+    val = role.get("reorder_m3")
+    if isinstance(val, (int, float)) and val > 0:
+        return float(val)
+    return None
 
 
 def diurnal_profile():
@@ -249,8 +259,10 @@ def _build_tanks():
                      tower=float(by_id["T-E1"]["tower_h"]),
                      active_daily=False),
     }
-    for t in tanks.values():
-        t["dead"] = FIRE_M3 + ASSUMPTIONS["dead_storage_frac"] * t["cap"]
+    # 2% sediment dead storage on every tank; single system fire reserve (108 m3) held once at PLANT clearwell
+    for k, t in tanks.items():
+        t["dead"] = ASSUMPTIONS["dead_storage_frac"] * t["cap"]
+    tanks["PLANT"]["dead"] += FIRE_M3
     return tanks
 
 
@@ -263,17 +275,30 @@ RH_FEEDERS = ["FEED-04", "FEED-07", "FEED-08", "FEED-09", "FEED-10"]
 
 class Replication(object):
     def __init__(self, seed=1, hours=8760, warmup=720, break_scale=1.0,
-                 pop_scale=1.0, lost_pump_group=None, feed01_on_rh=False,
+                 pop_scale=1.0, lost_pump_group=None, lost_duty_group=None,
+                 feed01_on_rh=False,
                  record_trace=False, trace_hours=200, disable=(),
                  plant_outage_hours=None, agent_layer=None,
                  dispatch_policy="fcfs", control_policy="hysteresis"):
-        self.rng = random.Random(seed)
         self.seed = seed
+        # Independent deterministic RNG streams per stochastic process (Defect #1)
+        self.rng = _stream_rng(seed, "demand")
+        self.rng_plant = _stream_rng(seed, "plant")
+        self.rng_pumps = {
+            (g, i): _stream_rng(seed, f"pump:{g}:{i}")
+            for g, spec in PUMP_GROUPS.items()
+            for i in range(spec["units"])
+        }
+        self.rng_pipes = {
+            seg["id"]: _stream_rng(seed, f"pipe:{seg['id']}")
+            for seg in ALL_SEGS
+        }
         self.hours = hours
         self.warmup = warmup
         self.break_scale = break_scale
         self.pop_scale = pop_scale
         self.lost_pump_group = lost_pump_group
+        self.lost_duty_group = lost_duty_group
         self.feed01_on_rh = feed01_on_rh
         self.env = simpy.Environment()
         self.disable = set(disable)
@@ -309,8 +334,11 @@ class Replication(object):
         self.units = {}
         for g, spec in PUMP_GROUPS.items():
             n = spec["units"]
-            if self.lost_pump_group == g:
-                n -= 1
+            if self.lost_duty_group == g:
+                # Remove standby + 1 duty unit so capacity genuinely drops below q_duty (Defect #15)
+                n = max(1, spec["duty"] - 1)
+            elif self.lost_pump_group == g:
+                n = max(1, n - 1)
             self.units[g] = [True] * n
         self.pipe_ok = {s["id"]: True for s in ALL_SEGS}
         self.plant_up = True
@@ -372,6 +400,7 @@ class Replication(object):
                                 cap=cap, tank=tank, pump=pump, q_refill=close_frac * cap - R_op,
                                 source=src)
 
+        n_blocks = max(1, math.ceil(self.hours / 720.0))
         self.m = dict(
             shortage_hours=0, shortage_m3=0.0,
             area_short_hours={k: 0 for k in AREAS},
@@ -399,9 +428,11 @@ class Replication(object):
             areas_in_shortage_hist=[0] * (len(AREAS) + 1),
             feeders_in_shortage_hist=[0] * (len(FEEDER_SPECS) + 1),
             hours_counted=0, hours_total=0,
+            # Strictly counted-period accumulators (Defect #2, #3, #11)
             breaks=0, break_hours=0.0, pump_out_hours=0.0, plant_out_hours=0.0,
             breaks_counted=0, break_hours_counted=0.0,
             pump_out_hours_counted=0.0, plant_out_hours_counted=0.0,
+            pump_failures_counted=0,
             zone_empty_hours={"Z1": 0, "RN": 0, "RH": 0},
             pump_start_events={"RN": 0, "RH": 0, "Z1": 0},
             pump_start_levels={"RN": [], "RH": [], "Z1": []},
@@ -415,8 +446,8 @@ class Replication(object):
             cycles={"RN": 0, "RH": 0, "Z1": 0},
             pump_group_cycles={g: 0 for g in PUMP_GROUPS},
             prv_discrete_cycles={p["id"]: 0 for p in D["prvs"]},
-            block_short=[0.0] * 40, block_level=[0.0] * 40,
-            block_demand=[0.0] * 40, block_hours=[0] * 40,
+            block_short=[0.0] * n_blocks, block_level=[0.0] * n_blocks,
+            block_demand=[0.0] * n_blocks, block_hours=[0] * n_blocks,
             storage_start=None, storage_end=0.0,
             agent_tanker_delivered_m3=0.0,
             agent_hh_buffered_m3=0.0,
@@ -424,6 +455,8 @@ class Replication(object):
             repair_wait_hours=[],
             repair_response_hours=[],
             repair_service_hours=[],
+            pipe_repair_service_hours=[],
+            pump_repair_service_hours=[],
             max_queue_len=0,
             crew_busy_hours=0.0,
             unresolved_failures=0,
@@ -445,8 +478,9 @@ class Replication(object):
 
     def _unit_failures(self, g, i):
         env = self.env
+        rng = self.rng_pumps[(g, i)]
         while True:
-            yield env.timeout(self.rng.expovariate(1.0 / ASSUMPTIONS["pump_mttf_h"]))
+            yield env.timeout(rng.expovariate(1.0 / ASSUMPTIONS["pump_mttf_h"]))
             if not self.units[g][i]:
                 continue
             self.units[g][i] = False
@@ -458,50 +492,53 @@ class Replication(object):
                 yield req
                 wait_h = max(0.0, env.now - t0)
                 travel_h = self._travel_time_h(g)
-                repair_h = self.rng.expovariate(1.0 / ASSUMPTIONS["pump_mttr_h"])
+                repair_h = rng.expovariate(1.0 / ASSUMPTIONS["pump_mttr_h"])
                 if self.agent_layer is not None:
                     repair_h = self.agent_layer.adjust_repair_time(g, repair_h)
                 yield env.timeout(travel_h + repair_h)
             self.units[g][i] = True
-            self.m["pump_out_hours"] += env.now - t0
-            if t0 >= self.warmup:
+            if self.warmup <= t0 < self.warmup + self.hours:
+                self.m["pump_failures_counted"] += 1
                 self.m["repair_wait_hours"].append(wait_h)
                 self.m["repair_response_hours"].append(wait_h + travel_h)
                 self.m["repair_service_hours"].append(repair_h)
+                self.m["pump_repair_service_hours"].append(repair_h)
                 self.m["crew_busy_hours"] += travel_h + repair_h
             overlap = max(0.0, min(env.now, self.warmup + self.hours) - max(t0, self.warmup))
             if overlap > 0:
                 self.m["pump_out_hours_counted"] += overlap
+                self.m["pump_out_hours"] += overlap
 
     def plant_outages(self):
         env = self.env
+        rng = self.rng_plant
         while True:
-            yield env.timeout(self.rng.expovariate(1.0 / ASSUMPTIONS["plant_mtbf_h"]))
+            yield env.timeout(rng.expovariate(1.0 / ASSUMPTIONS["plant_mtbf_h"]))
             self.plant_up = False
             t0 = env.now
             if self.plant_outage_hours:
                 lo, hi = self.plant_outage_hours
-                yield env.timeout(self.rng.uniform(lo, hi))
+                yield env.timeout(rng.uniform(lo, hi))
             else:
-                yield env.timeout(self.rng.expovariate(1.0 / ASSUMPTIONS["plant_mttr_h"]))
+                yield env.timeout(rng.expovariate(1.0 / ASSUMPTIONS["plant_mttr_h"]))
             self.plant_up = True
-            self.m["plant_out_hours"] += env.now - t0
             overlap = max(0.0, min(env.now, self.warmup + self.hours) - max(t0, self.warmup))
             if overlap > 0:
                 self.m["plant_out_hours_counted"] += overlap
+                self.m["plant_out_hours"] += overlap
 
     def pipe_breaks(self, seg):
         env = self.env
+        rng = self.rng_pipes[seg["id"]]
         lam = seg_break_rate(seg, self.break_scale)
         if lam <= 0:
             return
         while True:
-            yield env.timeout(self.rng.expovariate(lam))
+            yield env.timeout(rng.expovariate(lam))
             if not self.pipe_ok[seg["id"]]:
                 continue
             self.pipe_ok[seg["id"]] = False
             t0 = env.now
-            self.m["breaks"] += 1
             prio = self._dispatch_priority(seg["id"])
             with self.crews.request(priority=prio) as req:
                 if len(self.crews.queue) > self.m["max_queue_len"]:
@@ -509,21 +546,23 @@ class Replication(object):
                 yield req
                 wait_h = max(0.0, env.now - t0)
                 travel_h = self._travel_time_h(seg["id"])
-                repair_h = self.rng.expovariate(1.0 / ASSUMPTIONS["break_repair_mean_h"])
+                repair_h = rng.expovariate(1.0 / ASSUMPTIONS["break_repair_mean_h"])
                 if self.agent_layer is not None:
                     repair_h = self.agent_layer.adjust_repair_time(seg["id"], repair_h)
                 yield env.timeout(travel_h + repair_h)
             self.pipe_ok[seg["id"]] = True
-            self.m["break_hours"] += env.now - t0
-            if t0 >= self.warmup:
+            if self.warmup <= t0 < self.warmup + self.hours:
                 self.m["breaks_counted"] += 1
+                self.m["breaks"] += 1
                 self.m["repair_wait_hours"].append(wait_h)
                 self.m["repair_response_hours"].append(wait_h + travel_h)
                 self.m["repair_service_hours"].append(repair_h)
+                self.m["pipe_repair_service_hours"].append(repair_h)
                 self.m["crew_busy_hours"] += travel_h + repair_h
             overlap = max(0.0, min(env.now, self.warmup + self.hours) - max(t0, self.warmup))
             if overlap > 0:
                 self.m["break_hours_counted"] += overlap
+                self.m["break_hours"] += overlap
 
     # ---------------- helpers ----------------
     def group_capacity(self, g):
@@ -540,9 +579,9 @@ class Replication(object):
     def trunk_caps(self):
         if not self.pipe_ok["MAN-01"]:
             return 0.0, 0.0, 0.0
-        t1 = _capacity_ls(600) * sum(1 for s in ("T1-A", "T1-B") if self.pipe_ok[s])
-        m5 = _capacity_ls(500) if self.pipe_ok["M500"] else 0.0
-        h9 = _capacity_ls(900) if self.pipe_ok["H900"] else 0.0
+        t1 = sum(_capacity_ls(TRUNK_DN[s]) for s in ("T1-A", "T1-B") if self.pipe_ok[s])
+        m5 = _capacity_ls(TRUNK_DN["M500"]) if self.pipe_ok["M500"] else 0.0
+        h9 = _capacity_ls(TRUNK_DN["H900"]) if self.pipe_ok["H900"] else 0.0
         return t1, m5, h9
 
     def _adjust(self, tank, delta):
@@ -631,16 +670,18 @@ class Replication(object):
         if tz1_out > 0:
             self._adjust("T-Z1", -tz1_out * 3.6)
         sup_z1 = min(d_z1, direct + tz1_out)
-        surface_tz1 = TANKS["T-Z1"]["elev"] + TANKS["T-Z1"]["tower"] * (lvl["T-Z1"] / TANKS["T-Z1"]["cap"])
-        hgl_t1 = min(124.0, ASSUMPTIONS["plant_outlet_hgl"] - drop_plant) if direct > 0.01 else 0.0
-        hgl_tz1 = min(124.0, surface_tz1 - 1.0) if tz1_out > 0.01 else 0.0
+        # Elevated tower T-Z1: tank floor sits at (elev + tower - depth = 132 m), water surface is 132..136 m (Defect #39)
+        tz1_base = TANKS["T-Z1"]["elev"] + TANKS["T-Z1"]["tower"] - TANKS["T-Z1"]["depth"]
+        surface_tz1 = tz1_base + TANKS["T-Z1"]["depth"] * (lvl["T-Z1"] / TANKS["T-Z1"]["cap"])
+        hgl_t1 = min(HGL_Z1, ASSUMPTIONS["plant_outlet_hgl"] - drop_plant) if direct > 0.01 else 0.0
+        hgl_tz1 = min(HGL_Z1, surface_tz1 - 1.0) if tz1_out > 0.01 else 0.0
         hgl_z1 = max(hgl_t1, hgl_tz1)
 
         # ---- zones 2 and 3 ---------------------------------------------
         zone_out = {}
         for key, feeders, tank, pump, nominal, inflow in (
-                ("RN", RN_FEEDERS, "T-RN", "P-02", 136.0, f_m5),
-                ("RH", rh, "T-RH", "P-03", 148.0, f_h9)):
+                ("RN", RN_FEEDERS, "T-RN", "P-02", HGL_Z2, f_m5),
+                ("RH", rh, "T-RH", "P-03", HGL_Z3, f_h9)):
             spec = PUMP_GROUPS[pump]
             dem_g = sum(dem_feeder[x] for x in feeders)
             cap_g = self.group_capacity(pump)
@@ -686,7 +727,7 @@ class Replication(object):
         for fid in RN_FEEDERS:
             hgl_feeder[fid] = hgl_rn
         if p04_cap > 0 and served_feeder.get("FEED-11", 0.0) > 0:
-            hgl_feeder["FEED-11"] = min(148.0, 148.0 +
+            hgl_feeder["FEED-11"] = min(HGL_Z3, HGL_Z3 +
                                         self.group_head("P-04", served_feeder["FEED-11"]) -
                                         PUMP_GROUPS["P-04"]["head"])
         elif p04_cap <= 0:
@@ -708,17 +749,25 @@ class Replication(object):
         n_feeders_short = 0
         tot_d = tot_s = 0.0
 
-        # Allocate feeder supply proportionally to each of the 63 real areas
+        # Elevation-aware hydraulic allocation per real area (Defect #4):
+        # When a feeder is supply-constrained, lower-elevation areas receive water first under
+        # gravity/head priority while highest elev_max areas lose flow/pressure first; mass balance exact.
         served_area = {}
         unmet_area = {}
-        for aid, area in AREAS.items():
-            fid = area["feeder"]
-            d_a = dem_area[aid]
-            d_f = dem_feeder[fid]
-            s_a = (d_a * (served_feeder[fid] / d_f)) if d_f > 1e-9 else 0.0
-            s_a = min(s_a, d_a)
-            served_area[aid] = s_a
-            unmet_area[aid] = max(0.0, d_a - s_a)
+        for fid, aids in FEEDER_AREAS.items():
+            rem_q = served_feeder[fid]
+            ordered = sorted(aids, key=lambda aid: (AREAS[aid]["elev_max"], aid))
+            for aid in ordered:
+                d_a = dem_area[aid]
+                if d_a <= 1e-12 or rem_q <= 1e-12:
+                    s_a = 0.0
+                elif rem_q >= d_a:
+                    s_a = d_a
+                else:
+                    s_a = rem_q
+                rem_q = max(0.0, rem_q - s_a)
+                served_area[aid] = s_a
+                unmet_area[aid] = max(0.0, d_a - s_a)
 
         # Optional Phase 10 agent layer: household storage buffer + water tanker relief
         if self.agent_layer is not None:
@@ -751,6 +800,7 @@ class Replication(object):
                 if is_short:
                     self.m["area_short_hours"][aid] += 1
                     self.m["area_short_m3"][aid] += u_a * 3.6
+                    self.m["shortage_m3"] += u_a * 3.6
                     if not self._prev_short_area[aid]:
                         self.m["area_short_events"][aid] += 1
                 if p_worst < 1.5:
@@ -761,7 +811,6 @@ class Replication(object):
                     self.m["area_min_operating_pressure"][aid] = p_worst
                 if p_worst < self.m["area_min_pressure"][aid]:
                     self.m["area_min_pressure"][aid] = p_worst
-                self.m["shortage_m3"] += u_a * 3.6
                 # Sync 50 linked design districts for downstream web compatibility
                 did = area.get("design_district_id")
                 if did is not None:
@@ -815,13 +864,22 @@ class Replication(object):
             if is_short_f:
                 n_feeders_short += 1
 
-        blk = h // 720
-        if blk < 40:
-            self.m["block_short"][blk] += (1 if short_any else 0)
-            self.m["block_level"][blk] += sum(self.tanks[k].level for k in TANKS)
-            self.m["block_demand"][blk] += tot_d * 3.6
-            self.m["block_hours"][blk] += 1
+        # Record trace from h=0 so warm-up transients are genuinely captured (Defect #6)
+        if self.record_trace and h < self.trace_hours:
+            self.trace.append(dict(
+                h=h, short=n_areas_short, short_feeders=n_feeders_short,
+                level={k: self.tanks[k].level for k in TANKS},
+                hgl={"z1": hgl_z1, "rn": hgl_rn, "rh": hgl_rh},
+                demand=tot_d, served=tot_s, plant_up=self.plant_up,
+                pumps={g: self.group_capacity(g) for g in PUMP_GROUPS}))
+
         if counted:
+            blk = (h - self.warmup) // 720
+            if blk < len(self.m["block_hours"]):
+                self.m["block_short"][blk] += (1 if short_any else 0)
+                self.m["block_level"][blk] += sum(self.tanks[k].level for k in TANKS)
+                self.m["block_demand"][blk] += tot_d * 3.6
+                self.m["block_hours"][blk] += 1
             self.m["hours_counted"] += 1
             self.m["demand_m3"] += tot_d * 3.6
             self.m["supply_m3"] += tot_s * 3.6
@@ -847,13 +905,6 @@ class Replication(object):
                 if not self.pipe_ok[seg["id"]]:
                     self.m["main_unavail_hours"][seg["id"]] += 1
             self.m["hours_total"] += 1
-            if self.record_trace and h < self.trace_hours:
-                self.trace.append(dict(
-                    h=h, short=n_areas_short, short_feeders=n_feeders_short,
-                    level={k: self.tanks[k].level for k in TANKS},
-                    hgl={"z1": hgl_z1, "rn": hgl_rn, "rh": hgl_rh},
-                    demand=tot_d, served=tot_s, plant_up=self.plant_up,
-                    pumps={g: self.group_capacity(g) for g in PUMP_GROUPS}))
 
         # Track pump group on/off transitions (P-01..P-05)
         pump_flows = {
@@ -903,7 +954,7 @@ class Replication(object):
                 st["inlet_open"] = True
                 st["last_start"] = t
                 if st["last_close"] is not None:
-                    self.m["cycle_times"][key].append(t - st["last_close"])
+                    # Drawdown time = closed interval only (Defect #9)
                     self.m["drawdown_times"][key].append(t - st["last_close"])
                     if counted:
                         self.m["cycles"][key] += 1
@@ -918,6 +969,9 @@ class Replication(object):
                 or lv >= 0.995 * q["cap"]
             ):
                 st["inlet_open"] = False
+                if st["last_close"] is not None:
+                    # Cycle time = full closed + open interval (Defect #9)
+                    self.m["cycle_times"][key].append(t - st["last_close"])
                 st["last_close"] = t
 
     def run(self):

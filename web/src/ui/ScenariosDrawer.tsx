@@ -1,7 +1,7 @@
 import React from 'react';
 import type { LoadedDataset } from '../data/types';
 import { fmtInt, fmtNum } from '../lib/format';
-import { LIVE_SIM_AVAILABLE, STATIC_MODE_NOTE_AR } from '../lib/simApi';
+import { LIVE_SIM_AVAILABLE, PYTHON_BACKEND_AVAILABLE, STATIC_MODE_NOTE_AR } from '../lib/simApi';
 import type { CustomSimulationRun, SensitivitySelection, SimulationInputParams } from '../store/useView';
 
 export interface MeasuredScenarioItem {
@@ -43,7 +43,7 @@ export const ScenariosDrawer: React.FC<ScenariosDrawerProps> = ({
 }) => (
   <aside className="studio-card-solid flex w-[276px] flex-col gap-2 rounded-md p-3 2xl:w-[320px]">
     <div className="flex items-center justify-between text-[0.76rem] font-semibold text-[#8B949E]">
-      <span>{LIVE_SIM_AVAILABLE ? 'تشغيل سيناريو حي على SimPy' : 'سيناريوهات جاهزة (محسوبة مسبقاً)'}</span>
+      <span>{PYTHON_BACKEND_AVAILABLE ? 'تشغيل سيناريو حي على SimPy' : 'محاكاة حية (محرك المتصفح TS)'}</span>
       <span dir="ltr" className="font-mono-num">
         {customRun ? customRun.run_id : data.results.design_version ?? data.design.params.version}
       </span>
@@ -109,7 +109,7 @@ export const ScenariosDrawer: React.FC<ScenariosDrawerProps> = ({
         onClick={onOpenSimModal}
         className="w-full cursor-pointer rounded border border-[#0EA5E9]/50 bg-[#151A23] py-1.5 text-[0.84rem] font-semibold text-[#38BDF8] transition hover:bg-[#0EA5E9]/10"
       >
-        إعداد تشغيل مخصص (SimPy)
+        إعداد تشغيل مخصص ({PYTHON_BACKEND_AVAILABLE ? 'SimPy' : 'محرك المتصفح'})
       </button>
     ) : (
       <div className="rounded border border-amber-500/35 bg-amber-950/25 p-2 text-[0.72rem] leading-relaxed text-amber-200">

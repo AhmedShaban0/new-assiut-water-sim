@@ -1,8 +1,8 @@
 {
   "total_checks": 14,
-  "passed": 14,
-  "failed": 0,
-  "all_passed": true,
+  "passed": 13,
+  "failed": 1,
+  "all_passed": false,
   "checks": [
     {
       "category": "Hydraulic (WNTR/EPANET)",
@@ -42,11 +42,11 @@
     },
     {
       "category": "Hydraulic (WNTR/EPANET)",
-      "name": "No Negative Pressures (24h EPS)",
-      "tested": "Minimum pressure across all 63 areas over 24h PDD",
-      "expected": ">= 0.0 m head",
-      "actual": "14.68 m (1.44 bar)",
-      "status": "PASS",
+      "name": "Minimum Customer Pressure vs Design Floor (24h EPS)",
+      "tested": "Minimum pressure across all 63 areas over 24h PDD vs 1.5 bar design floor",
+      "expected": ">= 15.30 m (1.50 bar)",
+      "actual": "14.68 m (1.44 bar) at AREA-14",
+      "status": "FAIL",
       "notes": ""
     },
     {
@@ -72,7 +72,7 @@
       "name": "System Water Mass Balance (No Failures)",
       "tested": "Total Inflow = Consumption + Storage Change over 720h",
       "expected": "|delta_storage - (prod - supply)| < 0.001 m3",
-      "actual": "err = 0.000000 m3 (prod=587059.4, supply=586586.9, dS=472.5)",
+      "actual": "err = 0.000000 m3 (prod=579364.8, supply=578296.4, dS=1068.5)",
       "status": "PASS",
       "notes": ""
     },
@@ -126,7 +126,7 @@
       "name": "Boundary Condition (24h, 0h warm-up)",
       "tested": "Minimal 24h horizon with zero warm-up completes cleanly",
       "expected": "hours_counted == 24, demand > 0",
-      "actual": "hours_counted=24, demand=22230.7 m3",
+      "actual": "hours_counted=24, demand=18943.7 m3",
       "status": "PASS",
       "notes": ""
     }

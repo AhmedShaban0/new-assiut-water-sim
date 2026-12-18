@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import type { LoadedDataset } from '../data/types';
 import { useView, type LayerVisibility, type MainTab } from '../store/useView';
-import { LIVE_SIM_AVAILABLE, STATIC_MODE_NOTE_AR } from '../lib/simApi';
+import { PYTHON_BACKEND_AVAILABLE, STATIC_MODE_NOTE_AR } from '../lib/simApi';
 
 const LiveCoordsReadout: React.FC = React.memo(() => {
   const spanRef = useRef<HTMLDivElement | null>(null);
@@ -379,23 +379,19 @@ export const TopBar: React.FC<TopBarProps> = ({ data }) => {
           </svg>
         </button>
 
-        {/* Primary Action */}
-        {LIVE_SIM_AVAILABLE ? (
-          <button
-            type="button"
-            onClick={() => setSimModalOpen(true)}
-            className="grad-purple-magenta mr-1 cursor-pointer rounded px-3 py-1 text-xs font-semibold transition active:scale-[0.98]"
-          >
-            {simRunning ? 'جارٍ التشغيل...' : 'تشغيل SimPy'}
-          </button>
-        ) : (
-          <span
-            title={STATIC_MODE_NOTE_AR}
-            className="mr-1 rounded border border-amber-500/40 bg-amber-950/40 px-2.5 py-1 text-[0.7rem] font-semibold text-amber-200"
-          >
-            نسخة ثابتة (محسوبة مسبقاً)
-          </span>
-        )}
+        {/* Primary Action — honest engine label (Defect #30) */}
+        <button
+          type="button"
+          onClick={() => setSimModalOpen(true)}
+          title={PYTHON_BACKEND_AVAILABLE ? 'تشغيل محرك Python SimPy المحلي' : STATIC_MODE_NOTE_AR}
+          className="grad-purple-magenta mr-1 cursor-pointer rounded px-3 py-1 text-xs font-semibold transition active:scale-[0.98]"
+        >
+          {simRunning
+            ? 'جارٍ التشغيل...'
+            : PYTHON_BACKEND_AVAILABLE
+              ? 'تشغيل SimPy'
+              : 'تشغيل محرك المتصفح'}
+        </button>
       </div>
     </header>
   );

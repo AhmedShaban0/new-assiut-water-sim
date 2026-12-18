@@ -94,16 +94,22 @@ def run_experiment(exp_id, group, label, description, n_reps=10,
     rh_cyc = [r["cycles"]["RH"] for r in reps]
     en_mwh = [r["pump_energy_kwh"] / 1000.0 for r in reps]
     waits = [w for r in reps for w in r["repair_wait_hours"]]
-    servs = [w for r in reps for w in r["repair_service_hours"]]
+    pipe_servs = [w for r in reps for w in r.get("pipe_repair_service_hours", [])]
+    pump_servs = [w for r in reps for w in r.get("pump_repair_service_hours", [])]
+    hrs_counted = [max(1.0, float(r["hours_counted"])) for r in reps]
+    mean_hrs = float(np.mean(hrs_counted))
 
-    # Reliability metrics
+    # Reliability metrics (using actual hours_counted and separating pipe vs pump populations, Defects #12 & #13)
     vol_rel = [100.0 * (1.0 - sm / max(1.0, dm)) for sm, dm in zip(short_m3, dem_m3)]
-    time_cont = [100.0 * (1.0 - sh / 8760.0) for sh in short_h]
+    time_cont = [100.0 * (1.0 - sh / hc) for sh, hc in zip(short_h, hrs_counted)]
     mean_breaks = float(np.mean(breaks))
-    mtbf_h = round(8760.0 / mean_breaks, 1) if mean_breaks > 0 else 8760.0
-    mttr_h = round(float(np.mean(servs)), 2) if servs else 0.0
+    mtbf_h = round(mean_hrs / mean_breaks, 1) if mean_breaks > 0 else mean_hrs
+    mttr_h = round(float(np.mean(pipe_servs)), 2) if pipe_servs else 0.0
+    mean_pump_fails = float(np.mean([r.get("pump_failures_counted", 0) for r in reps]))
+    pump_mtbf_h = round(mean_hrs / mean_pump_fails, 1) if mean_pump_fails > 0 else mean_hrs
+    pump_mttr_h = round(float(np.mean(pump_servs)), 2) if pump_servs else 0.0
     avg_wait_h = round(float(np.mean(waits)), 3) if waits else 0.0
-    crew_util = round(100.0 * float(np.mean([r["crew_busy_hours"] for r in reps])) / (n_crews * 8760.0), 3)
+    crew_util = round(100.0 * float(np.mean([r["crew_busy_hours"] / max(1.0, float(r["hours_counted"])) for r in reps])) / max(1, n_crews), 3)
     affected_areas = round(float(np.mean([sum(1 for v in r["area_short_hours"].values() if v > 0) for r in reps])), 1)
 
     return dict(
@@ -130,6 +136,8 @@ def run_experiment(exp_id, group, label, description, n_reps=10,
         pump_energy_mwh=_stats_block(en_mwh),
         mtbf_h=mtbf_h,
         mttr_h=mttr_h,
+        pump_mtbf_h=pump_mtbf_h,
+        pump_mttr_h=pump_mttr_h,
         avg_wait_h=avg_wait_h,
         crew_utilization_pct=crew_util,
         affected_areas_mean=affected_areas,
@@ -210,13 +218,13 @@ def main():
         run_experiment("exp_B_pop_135k", "B — Demand Growth", "Demand Growth: 135,000 (+58%)",
                        "Post-cliff population growth where 405 L/s plant cannot refill tanks.",
                        n_reps=10, pop_scale=135000 / 85344.0),
-        # Exp C — Pump Failure
-        run_experiment("exp_C_pump_p01", "C — Pump Failure", "Pump N-1: P-01 (-1 unit all year)",
-                       "One plant high-lift pump out of service all year.",
-                       n_reps=10, lost_pump_group="P-01"),
-        run_experiment("exp_C_pump_p03", "C — Pump Failure", "Pump N-1: P-03 (-1 unit all year)",
-                       "One Al-Rehab Zone 3 pump out of service all year.",
-                       n_reps=10, lost_pump_group="P-03"),
+        # Exp C — Pump Failure (distinguishing N+1 standby loss vs true duty-unit loss, Defect #15)
+        run_experiment("exp_C_pump_p01", "C — Pump Failure", "Pump Duty Loss: P-01 (2/3 duty active, -33% cap)",
+                       "Standby + 1 duty pump out at P-01 (270 L/s vs 405 L/s duty).",
+                       n_reps=10, lost_duty_group="P-01"),
+        run_experiment("exp_C_pump_p03", "C — Pump Failure", "Pump Duty Loss: P-03 (1/2 duty active, -50% cap)",
+                       "Standby + 1 duty pump out at Al-Rehab P-03 (half Zone-3 duty capacity).",
+                       n_reps=10, lost_duty_group="P-03"),
         # Exp D — Pipe Failure Scenarios
         run_experiment("exp_D_breaks_2x", "D — Pipe Failure", "Elevated Pipe Breaks (2x break rate)",
                        "Doubled pipe break rate across trunks and 11 feeders.",
@@ -266,6 +274,7 @@ def main():
     if os.path.exists(res_json_path):
         with open(res_json_path, encoding="utf-8") as f:
             base_res = json.load(f)
+        base_hrs = max(1.0, float(base_res.get("monte_carlo", {}).get("hours_per_rep", 8760.0)))
         for aid, adata in base_res.get("monte_carlo", {}).get("areas", {}).items():
             sh = float(adata.get("short_hours_mean", 0.0))
             area_reliability.append(dict(
@@ -279,7 +288,7 @@ def main():
                 short_m3_mean=round(float(adata.get("short_m3_mean", 0.0)), 1),
                 pressure_hours_mean=round(float(adata.get("pressure_hours_mean", 0.0)), 2),
                 min_operating_pressure=round(float(adata.get("min_operating_pressure_worst", 0.0)), 2),
-                service_continuity_pct=round(100.0 * (1.0 - sh / 8760.0), 4),
+                service_continuity_pct=round(100.0 * (1.0 - sh / base_hrs), 4),
             ))
         area_reliability.sort(key=lambda x: (-x["short_hours_mean"], -x["short_m3_mean"]))
 

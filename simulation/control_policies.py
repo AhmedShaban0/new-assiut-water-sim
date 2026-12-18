@@ -39,7 +39,7 @@ def evaluate_control_policy(policy, n_reps=30):
         policy=policy,
         n_reps=n_reps,
         shortage_hours_mean=round(st.mean(r["shortage_hours"] for r in reps), 2),
-        shortage_hours_sd=round(st.pstdev(r["shortage_hours"] for r in reps), 2),
+        shortage_hours_sd=round(st.stdev([r["shortage_hours"] for r in reps]), 2) if len(reps) > 1 else 0.0,
         shortage_m3_mean=round(st.mean(r["shortage_m3"] for r in reps), 1),
         pressure_violation_h_mean=round(st.mean(sum(r["feeder_pressure_hours"].values()) for r in reps), 1),
         rh_valve_cycles_yr=round(st.mean(r["cycles"]["RH"] for r in reps), 1),
@@ -80,12 +80,17 @@ def run_all(n_reps=30):
         lines.append(
             f"| `{r['policy']}` | {r['shortage_hours_mean']:.2f} ± {r['shortage_hours_sd']:.1f} | {r['shortage_m3_mean']:,.1f} | {r['pressure_violation_h_mean']:.1f} | {r['rh_valve_cycles_yr']:.1f} | {r['rn_valve_cycles_yr']:.1f} | {r['z1_valve_cycles_yr']:.1f} | {r['p05_starts_yr']:.1f} | {r['prv_discrete_cycles_yr']:.1f} | {r['pump_energy_mwh_yr']:,.2f} |"
         )
+    leg_rh = next((r["rh_valve_cycles_yr"] for r in rows if r["policy"] == "legacy"), 1.0)
+    hys_rh = next((r["rh_valve_cycles_yr"] for r in rows if r["policy"] == "hysteresis"), leg_rh)
+    da_rh = next((r["rh_valve_cycles_yr"] for r in rows if r["policy"] == "demand_aware"), leg_rh)
+    hys_cut = 100.0 * (leg_rh - hys_rh) / max(1.0, leg_rh)
+    da_cut = 100.0 * (leg_rh - da_rh) / max(1.0, leg_rh)
     lines += [
         "",
         "## Engineering Trade-off Assessment",
-        "- **`legacy`**: Minimizes nominal shortage hours slightly by keeping `T-RH` pinned near 90–98%, but causes unsustainable **>2,500 valve cycles/yr** on `T-RH` and leaves `T-Z1` (2,000 m³) idle.",
-        "- **`hysteresis`**: Cuts `T-RH` cycling by ~59% and activates `T-Z1` daily peak-shaving with realistic 4 h valve dwell and 2 h pump min run/stop times.",
-        "- **`demand_aware`**: Pre-fills tanks during low-demand night hours (`00:00–06:00`) while maintaining wide daytime deadband (`28%`), balancing valve longevity with stronger pre-peak reserve margin.",
+        f"- **`legacy`**: Keeps `T-RH` pinned near 90–98%, causing **{leg_rh:,.1f} valve cycles/yr** on `T-RH` and leaving `T-Z1` (2,000 m³) idle.",
+        f"- **`hysteresis`**: Cuts `T-RH` cycling by **{hys_cut:.1f}%** ({leg_rh:,.1f} → {hys_rh:,.1f}/yr) and activates `T-Z1` daily peak-shaving with realistic 4 h valve dwell and 2 h pump min run/stop times.",
+        f"- **`demand_aware`**: Cuts `T-RH` cycling by **{da_cut:.1f}%** ({leg_rh:,.1f} → {da_rh:,.1f}/yr) while pre-filling tanks during off-peak night hours (`00:00–06:00`) with a wide 28% daytime deadband.",
         "",
     ]
     md_path = os.path.join(HERE, "results", "control_comparison.md")

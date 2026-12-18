@@ -25,7 +25,7 @@ import model  # noqa: E402
 def _stat_summary(vals):
     return {
         "mean": float(st.mean(vals)),
-        "sd": float(st.pstdev(vals)) if len(vals) > 1 else 0.0,
+        "sd": float(st.stdev(vals)) if len(vals) > 1 else 0.0,
         "min": float(min(vals)),
         "max": float(max(vals)),
         "median": float(st.median(vals)),
@@ -46,11 +46,11 @@ def _summarise_custom(reps):
         mp = [r["feeder_min_pressure"][fid] for r in reps]
         feeders[fid] = dict(
             short_hours_mean=float(st.mean(sh)),
-            short_hours_sd=float(st.pstdev(sh)) if len(sh) > 1 else 0.0,
+            short_hours_sd=float(st.stdev(sh)) if len(sh) > 1 else 0.0,
             short_hours_max=float(max(sh)),
             short_m3_mean=float(st.mean(sm3)),
             pressure_hours_mean=float(st.mean(ph)),
-            pressure_hours_sd=float(st.pstdev(ph)) if len(ph) > 1 else 0.0,
+            pressure_hours_sd=float(st.stdev(ph)) if len(ph) > 1 else 0.0,
             pressure_hours_max=float(max(ph)),
             events_mean=float(st.mean(ev)),
             min_pressure_mean=float(st.mean(mp)),
@@ -139,10 +139,12 @@ def run_custom_simulation(raw_params):
         enable_agents = bool(raw_params.get("enable_agents", False))
         n_tankers = max(0, min(20, int(raw_params.get("n_tankers", 4))))
         seed = max(1, min(99999, int(raw_params.get("seed", 1))))
+        break_duration_h = max(1, min(18, int(raw_params.get("break_duration_h", 5))))
+        recovery_hours = max(6, 24 - break_duration_h)
         rep13 = break_13dec.run_13dec_replay(
             start_hour=start_hour,
-            break_duration_h=12,
-            recovery_hours=12,
+            break_duration_h=break_duration_h,
+            recovery_hours=recovery_hours,
             demand_multiplier=demand_mult,
             n_repair_crews=n_crews,
             enable_agents=enable_agents,
@@ -199,7 +201,7 @@ def run_custom_simulation(raw_params):
                 "pop_scale": round(demand_mult, 4),
                 "break_scale": 1.0,
                 "n_repair_crews": n_crews,
-                "break_repair_mean_h": 12.0,
+                "break_repair_mean_h": float(break_duration_h),
                 "n_reps": 1,
                 "seed": seed,
                 "hours": 24,
@@ -214,12 +216,12 @@ def run_custom_simulation(raw_params):
                 "n_tankers": n_tankers if enable_agents else 0,
             },
             "monte_carlo": {
-                "shortage_hours": _stat_summary([12.0]),
+                "shortage_hours": _stat_summary([float(break_duration_h)]),
                 "hours_counted": _stat_summary([24.0]),
                 "breaks": _stat_summary([1.0]),
                 "shortage_m3": _stat_summary([float(s["net_unmet_after_agents_m3"])]),
                 "plant_out_hours": _stat_summary([0.0]),
-                "break_hours": _stat_summary([12.0]),
+                "break_hours": _stat_summary([float(break_duration_h)]),
                 "feeders": feeders_mc,
                 "dma": dma_mc,
                 "areas": aff_by_id,

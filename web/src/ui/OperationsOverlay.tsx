@@ -196,9 +196,9 @@ export const OperationsOverlay: React.FC<OperationsOverlayProps> = ({ data }) =>
 
     items.push({
       id: 'break-13dec',
-      label: 'كسر 13 ديسمبر — خط 500 مم (12 ساعة)',
+      label: 'كسر 13 ديسمبر — خط 500 مم (5 ساعات موثّقة)',
       sel: { group: 'break', index: 99 },
-      shortH: 12,
+      shortH: 5,
       params: {
         preset: 'break_13dec',
         start_hour: 9,

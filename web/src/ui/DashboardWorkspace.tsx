@@ -5,7 +5,7 @@ import { METRICS } from '../data/metrics';
 import { assetUrl } from '../lib/baseUrl';
 import { downloadCsvFile } from '../lib/csvExport';
 import { fmtInt, fmtNum, fmtPct } from '../lib/format';
-import { LIVE_SIM_AVAILABLE, STATIC_MODE_NOTE_AR, runCustomSimulationJob } from '../lib/simApi';
+import { LIVE_SIM_AVAILABLE, PYTHON_BACKEND_AVAILABLE, STATIC_MODE_NOTE_AR, runCustomSimulationJob } from '../lib/simApi';
 import { DEFAULT_SIM_PARAMS, useView, type SimulationInputParams } from '../store/useView';
 import { Break13DecPanel } from './Break13DecPanel';
 
@@ -194,6 +194,7 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
   const [dispData, setDispData] = useState<DispatchPayload | null>(null);
   const [ctrlData, setCtrlData] = useState<ControlPayload | null>(null);
   const [loadingExt, setLoadingExt] = useState(true);
+  const [expsErr, setExpsErr] = useState<string | null>(null);
 
   // Interactive controls state
   const [tsWindowH, setTsWindowH] = useState<number>(168);
@@ -227,7 +228,12 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
       fetch(assetUrl('data/control_comparison.json')).then((r) => (r.ok ? r.json() : null)).catch(() => null),
     ]).then(([ex, va, di, ct]) => {
       if (cancelled) return;
-      if (ex) setExpsData(ex as ExperimentsPayload);
+      if (ex) {
+        setExpsData(ex as ExperimentsPayload);
+        setExpsErr(null);
+      } else {
+        setExpsErr('HTTP error or missing data/experiments.json');
+      }
       if (va) setValData(va as ValidationPayload);
       if (di) setDispData(di as DispatchPayload);
       if (ct) setCtrlData(ct as ControlPayload);
@@ -259,23 +265,19 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
   }, [mc.availability_sim]);
 
   const areaRows = useMemo<AreaRelRow[]>(() => {
+    // Defect #37 & #38: never fabricate fake 63-area rows if experiments.json fails to load
     if (expsData?.area_reliability_ranking?.length) {
       return expsData.area_reliability_ranking;
     }
-    return data.areas.map((a) => ({
-      id: a.id,
-      name_ar: a.name_ar,
-      hayy: a.hayy,
-      feeder: a.trunk ?? 'T1',
-      zone: 1,
-      pop: a.pop,
-      short_hours_mean: 0,
-      short_m3_mean: 0,
-      pressure_hours_mean: 0,
-      min_operating_pressure: 2.0,
-      service_continuity_pct: 100,
-    }));
-  }, [expsData, data.areas]);
+    return [];
+  }, [expsData]);
+
+  const worstOpPressure = useMemo<number | null>(() => {
+    const vals = areaRows
+      .filter((a) => a.pop > 0 && typeof a.min_operating_pressure === 'number' && Number.isFinite(a.min_operating_pressure))
+      .map((a) => a.min_operating_pressure);
+    return vals.length > 0 ? Math.min(...vals) : null;
+  }, [areaRows]);
 
   const filteredAreas = useMemo(() => {
     const q = areaQuery.trim().toLowerCase();
@@ -452,8 +454,15 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
               {customRun ? `Live Run: ${customRun.run_id}` : `Baseline MC (n=${mc.n_reps})`}
             </span>
             {valData && (
-              <span className="rounded bg-emerald-950/70 px-1.5 py-0.5 text-[0.72rem] font-semibold text-emerald-300">
+              <span
+                className={`rounded px-1.5 py-0.5 text-[0.72rem] font-semibold ${
+                  valData.failed > 0
+                    ? 'bg-amber-950/70 text-amber-300'
+                    : 'bg-emerald-950/70 text-emerald-300'
+                }`}
+              >
                 Validation: {valData.passed}/{valData.total_checks} PASS
+                {valData.failed > 0 ? ` · ${valData.failed} FAIL` : ''}
               </span>
             )}
           </div>
@@ -520,15 +529,18 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                 },
                 {
                   title: 'أدنى ضغط تشغيلي',
-                  val: `${fmtNum(Math.min(...areaRows.filter((a) => a.pop > 0).map((a) => a.min_operating_pressure || 1.62)), 2)} bar`,
-                  sub: 'صفر ضغط سالب (0.00 bar عند العزل)',
-                  src: 'monte_carlo.areas[].min_operating_pressure',
-                  accent: 'text-cyan-300',
+                  val: worstOpPressure !== null ? `${fmtNum(worstOpPressure, 2)} bar` : 'غير متاح',
+                  sub:
+                    worstOpPressure !== null && worstOpPressure < 1.5
+                      ? '⚠ أقل من الحد التصميمي (1.50 bar)'
+                      : 'متوافق مع الحد التصميمي (≥ 1.50 bar)',
+                  src: 'experiments.area_reliability_ranking[].min_operating_pressure',
+                  accent: worstOpPressure !== null && worstOpPressure < 1.5 ? 'text-rose-400' : 'text-cyan-300',
                 },
                 {
                   title: 'المناطق المتأثرة سنوياً',
-                  val: `${areaRows.filter((a) => a.short_hours_mean > 0.1).length} / 63`,
-                  sub: '63 منطقة حقيقية بدون DMA',
+                  val: areaRows.length > 0 ? `${areaRows.filter((a) => a.short_hours_mean > 0.1).length} / ${areaRows.length}` : 'غير متاح',
+                  sub: areaRows.length > 0 ? '63 منطقة حقيقية (تخصيص حسب المنسوب)' : 'تعذر تحميل experiments.json',
                   src: 'experiments.area_reliability_ranking',
                   accent: 'text-[#E6EDF3]',
                 },
@@ -541,8 +553,8 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                 },
                 {
                   title: 'استمرارية الخدمة الزمنية',
-                  val: `${(100 * (1 - mc.shortage_hours.mean / 8760)).toFixed(3)}%`,
-                  sub: `من 8,760 ساعة/سنة`,
+                  val: `${(100 * (1 - mc.shortage_hours.mean / Math.max(1, mc.hours_per_rep))).toFixed(3)}%`,
+                  sub: `من ${fmtInt(mc.hours_per_rep)} ساعة محسوبة`,
                   src: '1 - shortage_hours / 8760',
                   accent: 'text-emerald-300',
                 },
@@ -737,6 +749,13 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-[#1E232D]">
+                    {!loadingExt && areaRows.length === 0 && (
+                      <tr>
+                        <td colSpan={7} className="p-4 text-center text-rose-300">
+                          تعذر تحميل بيانات الـ 63 منطقة من <span dir="ltr" className="font-mono-num">experiments.json</span>{expsErr ? ` (${expsErr})` : ''}. لا يتم توليد قيم بديلة.
+                        </td>
+                      </tr>
+                    )}
                     {filteredAreas.map((a) => (
                       <tr
                         key={a.id}
@@ -1023,7 +1042,9 @@ export const DashboardWorkspace: React.FC<DashboardWorkspaceProps> = ({ data }) 
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <form onSubmit={handleRunLive} className="space-y-3 rounded-md border border-[#262D3B] bg-[#121721] p-4">
               <h2 className="text-sm font-bold text-[#E6EDF3]">
-                {LIVE_SIM_AVAILABLE ? 'تشغيل محاكاة حية عبر SimPy Backend' : 'التشغيل المخصص الحي (متاح في النسخة المحلية فقط)'}
+                {PYTHON_BACKEND_AVAILABLE
+                  ? 'تشغيل محاكاة حية عبر Python SimPy Backend'
+                  : 'تشغيل محاكاة حية عبر محرك المتصفح (TypeScript Port)'}
               </h2>
               {!LIVE_SIM_AVAILABLE && (
                 <div className="rounded border border-amber-500/40 bg-amber-950/30 px-3 py-2 text-xs leading-relaxed text-amber-200">

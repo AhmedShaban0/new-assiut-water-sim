@@ -44,7 +44,41 @@ class TestSimulationModel(unittest.TestCase):
         self.assertEqual(m["hours_counted"], 8760)
         self.assertGreaterEqual(m["shortage_hours"], 0)
         self.assertGreaterEqual(m["shortage_m3"], 0.0)
-        self.assertEqual(m["breaks"], 4)
+        self.assertEqual(m["breaks"], m["breaks_counted"])
+        self.assertAlmostEqual(m["break_hours"], m["break_hours_counted"], places=6)
+        self.assertAlmostEqual(m["plant_out_hours"], m["plant_out_hours_counted"], places=6)
+        self.assertEqual(sum(m["block_hours"]), m["hours_counted"])
+
+    def test_independent_rng_streams_and_monotone_plant_disable(self):
+        # Defect #1: disabling plant outages must NOT change pipe break sequence
+        for seed in (1, 3, 7):
+            r_base = model.run_rep(seed, hours=2000, warmup=240)
+            r_no_plant = model.run_rep(seed, hours=2000, warmup=240, disable=("plant",))
+            self.assertEqual(r_base["breaks"], r_no_plant["breaks"])
+            self.assertGreaterEqual(r_base["shortage_hours"], r_no_plant["shortage_hours"])
+
+    def test_fire_reserve_allocated_once_on_plant(self):
+        # Defect #7: 108 m3 fire reserve on PLANT only; other tanks 2% sediment
+        self.assertAlmostEqual(model.TANKS["PLANT"]["dead"], 228.0, places=3)
+        self.assertAlmostEqual(model.TANKS["T-RN"]["dead"], 60.0, places=3)
+        self.assertAlmostEqual(model.TANKS["T-RH"]["dead"], 60.0, places=3)
+        self.assertAlmostEqual(model.TANKS["T-Z1"]["dead"], 40.0, places=3)
+
+    def test_warmup_trace_and_distinct_drawdown_vs_cycle_times(self):
+        # Defects #6 & #9: trace records from h=0, and cycle_times > drawdown_times
+        m = model.run_rep(1, hours=720, warmup=720, record_trace=True, trace_hours=1000)
+        self.assertEqual(m["trace"][0]["h"], 0)
+        self.assertGreater(len(m["drawdown_times"]["RH"]), 0)
+        self.assertGreater(len(m["cycle_times"]["RH"]), 0)
+        self.assertGreater(
+            sum(m["cycle_times"]["RH"]) / len(m["cycle_times"]["RH"]),
+            sum(m["drawdown_times"]["RH"]) / len(m["drawdown_times"]["RH"]),
+        )
+
+    def test_lost_duty_group_reduces_capacity(self):
+        # Defect #15: lost_duty_group removes standby + 1 duty unit
+        r_duty = model.Replication(seed=1, hours=48, warmup=0, lost_duty_group="P-01")
+        self.assertLess(r_duty.group_capacity("P-01"), model.PUMP_GROUPS["P-01"]["q_duty"])
 
     def test_valve_and_pump_cycles_realistic(self):
         m = model.run_rep(1)
@@ -150,12 +184,13 @@ class TestSimulationModel(unittest.TestCase):
         self.assertGreaterEqual(r_on["agent_hh_buffered_m3"], 0.0)
         self.assertGreaterEqual(r_on["agent_tanker_delivered_m3"], 0.0)
 
-    def test_validation_suite_passes_all_14_checks(self):
+    def test_validation_suite_reports_honest_pressure_violation(self):
         import validation
         report = validation.run_validation_suite()
         self.assertEqual(report["total_checks"], 14)
-        self.assertEqual(report["passed"], 14)
-        self.assertEqual(report["failed"], 0)
+        # Defect #18 & #39: 13 pass, 1 honest FAIL (AREA-14 at 1.44 bar < 1.50 bar design floor)
+        self.assertEqual(report["passed"], 13)
+        self.assertEqual(report["failed"], 1)
 
     def test_dispatch_policies_deterministic_and_valid(self):
         for pol in ("fcfs", "priority", "nearest", "severity"):
@@ -212,7 +247,9 @@ class TestSimulationModel(unittest.TestCase):
         self.assertEqual(rep13["break_location"]["node_id"], "BREAK-13DEC")
         self.assertEqual(set(rep13["break_location"]["direct_m500_areas_computed"]), {"AREA-01", "AREA-02", "AREA-14", "AREA-28"})
         s = rep13["summary"]
-        self.assertGreater(s["break_cost_unmet_m3"], 1500.0)
+        # Defect #33: primary replay uses documented 5 h repair (~220 m3 unmet)
+        self.assertGreater(s["break_cost_unmet_m3"], 150.0)
+        self.assertEqual(rep13["inputs"]["break_duration_h"], 5)
         self.assertLess(s["trn_min_break_m3"], s["trn_min_baseline_m3"])
         self.assertGreater(s["affected_area_count"], 3)
         # Verify restoration recovers flow on direct M500 tap AREA-28
