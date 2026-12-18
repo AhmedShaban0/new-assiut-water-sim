@@ -1,0 +1,60 @@
+{
+  "n_reps": 30,
+  "energy_basis": "Hydraulic wire-to-water energy = rho*g*Q*H / (1000 * eta=0.75) kWh (declared efficiency assumption).",
+  "policies": [
+    {
+      "policy": "legacy",
+      "n_reps": 30,
+      "shortage_hours_mean": 18.23,
+      "shortage_hours_sd": 20.74,
+      "shortage_m3_mean": 4031.7,
+      "pressure_violation_h_mean": 54.1,
+      "rh_valve_cycles_yr": 1987.9,
+      "rn_valve_cycles_yr": 750.4,
+      "z1_valve_cycles_yr": 1.2,
+      "p05_starts_yr": 1.2,
+      "prv_discrete_cycles_yr": 0.0,
+      "tank_rh_min_mean": 976.4,
+      "tank_z1_min_mean": 1193.8,
+      "pump_energy_mwh_yr": 2558.87,
+      "p01_run_h_yr": 8751.0,
+      "p05_run_h_yr": 5.7
+    },
+    {
+      "policy": "hysteresis",
+      "n_reps": 30,
+      "shortage_hours_mean": 18.53,
+      "shortage_hours_sd": 21.26,
+      "shortage_m3_mean": 4288.3,
+      "pressure_violation_h_mean": 62.5,
+      "rh_valve_cycles_yr": 1085.7,
+      "rn_valve_cycles_yr": 894.0,
+      "z1_valve_cycles_yr": 388,
+      "p05_starts_yr": 518.9,
+      "prv_discrete_cycles_yr": 0.0,
+      "tank_rh_min_mean": 273.5,
+      "tank_z1_min_mean": 148.0,
+      "pump_energy_mwh_yr": 2573.61,
+      "p01_run_h_yr": 8751.2,
+      "p05_run_h_yr": 1756.8
+    },
+    {
+      "policy": "demand_aware",
+      "n_reps": 30,
+      "shortage_hours_mean": 17.77,
+      "shortage_hours_sd": 19.57,
+      "shortage_m3_mean": 4165.4,
+      "pressure_violation_h_mean": 62.3,
+      "rh_valve_cycles_yr": 1110.6,
+      "rn_valve_cycles_yr": 937,
+      "z1_valve_cycles_yr": 393.5,
+      "p05_starts_yr": 488.8,
+      "prv_discrete_cycles_yr": 0.0,
+      "tank_rh_min_mean": 227.6,
+      "tank_z1_min_mean": 148.0,
+      "pump_energy_mwh_yr": 2575.31,
+      "p01_run_h_yr": 8751.4,
+      "p05_run_h_yr": 1750.5
+    }
+  ]
+}

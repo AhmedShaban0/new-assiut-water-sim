@@ -1,3 +1,0 @@
-# Every declared assumption: value + justification + review flag.
-# A value that is not in data/ or in the source list belongs here,
-# never invented silently inside code.

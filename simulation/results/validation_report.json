@@ -1,0 +1,134 @@
+{
+  "total_checks": 14,
+  "passed": 14,
+  "failed": 0,
+  "all_passed": true,
+  "checks": [
+    {
+      "category": "Hydraulic (WNTR/EPANET)",
+      "name": "63 Service Areas Mapped",
+      "tested": "All 63 official areas exist as EPANET junctions",
+      "expected": "63 AREA-* junctions",
+      "actual": "63 AREA-* junctions",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Hydraulic (WNTR/EPANET)",
+      "name": "Network Connectivity",
+      "tested": "All 63 area junctions connected to RES_PLANT",
+      "expected": "0 disconnected areas",
+      "actual": "0 disconnected areas",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Hydraulic (WNTR/EPANET)",
+      "name": "Tank Level Bounds (24h EPS)",
+      "tested": "All active tanks remain within [min_level, max_level=4.0 m]",
+      "expected": "All tanks in [0.22, 4.00 m]",
+      "actual": "T-RN:[3.00..4.00m], T-RH:[3.00..4.00m], T-Z1:[3.00..4.00m]",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Hydraulic (WNTR/EPANET)",
+      "name": "Pump Curves Monotonic",
+      "tested": "All 5 pump head-flow curves strictly decrease with flow",
+      "expected": "5/5 valid decreasing curves",
+      "actual": "5/5 valid",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Hydraulic (WNTR/EPANET)",
+      "name": "No Negative Pressures (24h EPS)",
+      "tested": "Minimum pressure across all 63 areas over 24h PDD",
+      "expected": ">= 0.0 m head",
+      "actual": "14.68 m (1.44 bar)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Hydraulic (WNTR/EPANET)",
+      "name": "Coupled Single Pipe Break (FEED-04, 6h)",
+      "tested": "SimPy closes FEED-04 at h=6 and reopens at h=12 in EPANET PDD",
+      "expected": "Shortage > 500 m3 on AREA-37/38/43",
+      "actual": "642.9 m3 across ['AREA-37', 'AREA-38', 'AREA-43']",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Hydraulic (WNTR/EPANET)",
+      "name": "Simultaneous Dual Break (FEED-04 + FEED-06)",
+      "tested": "Closing two feeders simultaneously produces larger hydraulic shortage than single break",
+      "expected": "> single FEED-04 6h shortage (642.9 m3)",
+      "actual": "4044.4 m3 over 24h",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Mass Balance (SimPy)",
+      "name": "System Water Mass Balance (No Failures)",
+      "tested": "Total Inflow = Consumption + Storage Change over 720h",
+      "expected": "|delta_storage - (prod - supply)| < 0.001 m3",
+      "actual": "err = 0.000000 m3 (prod=587059.4, supply=586586.9, dS=472.5)",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Mass Balance (SimPy)",
+      "name": "Demand-Supply Conservation (Stochastic Year)",
+      "tested": "supply_m3 + shortage_m3 == demand_m3 across 8,760h with breaks/outages",
+      "expected": "Error < 0.001 m3",
+      "actual": "err = 0.000000 m3",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Physical Consistency (SimPy)",
+      "name": "Storage Bounds (Dead <= Level <= Capacity)",
+      "tested": "No tank drops below dead storage or exceeds capacity over 8,760h",
+      "expected": "All 6 tank containers within [dead, cap]",
+      "actual": "All within bounds",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Physical Consistency (SimPy)",
+      "name": "Zero Unexplained Negative Pressures",
+      "tested": "Minimum area pressure across all 63 areas over 8,760h",
+      "expected": ">= 0.00 bar (atmospheric depressurized floor)",
+      "actual": "0.00 bar",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Physical Consistency (SimPy)",
+      "name": "63-Area Totals Conservation",
+      "tested": "Population and mean demand match design source of truth exactly",
+      "expected": "85,344 pop; 221.28 L/s",
+      "actual": "85,344 pop; 221.28 L/s",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Simulation Verification",
+      "name": "Fixed-Seed Determinism & Reproducibility",
+      "tested": "Two independent runs with seed=7 produce identical metrics",
+      "expected": "Exact match (diff = 0)",
+      "actual": "short_h=0 vs 0, m3=0.00 vs 0.00",
+      "status": "PASS",
+      "notes": ""
+    },
+    {
+      "category": "Simulation Verification",
+      "name": "Boundary Condition (24h, 0h warm-up)",
+      "tested": "Minimal 24h horizon with zero warm-up completes cleanly",
+      "expected": "hours_counted == 24, demand > 0",
+      "actual": "hours_counted=24, demand=22230.7 m3",
+      "status": "PASS",
+      "notes": ""
+    }
+  ]
+}

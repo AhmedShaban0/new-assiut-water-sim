@@ -1,0 +1,64 @@
+id,name_ar,hayy,boundary_status,pop,q_avg,q_ph,elev,elev_min,elev_max,feeder,trunk,zone,hgl,allocation_rule
+AREA-01,جامعة أسيوط الجديدة (الجامعة الأهلية),المنطقة الإقليمية,pdf_traced,0,2.81,6.57,83.6,72.0,92.0,FEED-03,M500,1,124,direct_design_district
+AREA-02,جامعة سفنكس,المنطقة الإقليمية,pdf_traced,0,0.27,0.63,73.3,67.0,77.0,FEED-03,T1,1,124,direct_design_district
+AREA-03,القرية الذكية / المنطقة التكنولوجية,المنطقة الإقليمية,pdf_traced,0,1.21,2.83,77.5,68.0,86.0,FEED-03,T1,1,124,direct_design_district
+AREA-04,نادي وادي دجلة,المنطقة الإقليمية,pdf_traced,0,0.37,0.86,72.9,66.0,80.0,FEED-03,T1,1,124,direct_design_district
+AREA-05,جامعة أسيوط التكنولوجية,المرحلة الثانية,pdf_traced,0,0.18,0.41,88.8,84.0,92.0,FEED-01,H900,1,124,direct_design_district
+AREA-06,ابني بيتك 1,الحي الثاني,pdf_traced,1252,2.9,6.78,91.3,87.0,96.0,FEED-05,T1,2,136,direct_design_district
+AREA-07,ابني بيتك 2,الحي الثالث,pdf_traced,7066,16.36,38.27,96.9,85.0,113.0,FEED-11,M500,3,148,direct_design_district
+AREA-08,ابني بيتك 3,الحي الثاني,pdf_traced,545,1.26,2.95,93.5,90.0,98.0,FEED-06,T1,2,136,direct_design_district
+AREA-09,ابني بيتك 4,الحي الثالث,pdf_traced,4078,9.44,22.09,89.9,83.0,97.0,FEED-06,M500,2,136,direct_design_district
+AREA-10,ابني بيتك 5,الحي الأول,pdf_traced,2033,4.71,11.01,92.4,82.0,104.0,FEED-05,T1,2,136,direct_design_district
+AREA-11,شمال الجامعة,الحي الثالث,pdf_traced,6142,14.22,33.27,94.6,79.0,105.0,FEED-06,M500,2,136,direct_design_district
+AREA-12,شمال الحي الثاني (عمارات),الحي الثاني,pdf_traced,638,1.48,3.46,97.9,95.0,102.0,FEED-05,T1,2,136,direct_design_district
+AREA-13,منطقة الفيلات,الحي الثاني,pdf_traced,1004,2.32,5.44,97.8,94.0,102.0,FEED-05,T1,2,136,direct_design_district
+AREA-14,العشر عمارات,الحي الثاني,pdf_traced,124,0.29,0.67,90.4,84.0,94.0,FEED-03,M500,1,124,direct_design_district
+AREA-15,عمارات الإسكان الاجتماعي (شمال),الحي الثالث,pdf_traced,81,0.19,0.44,93.8,93.0,95.0,FEED-06,M500,2,136,direct_design_district
+AREA-16,الإسكان العائلي الأول (بيت العائلة 1),الحي الأول,pdf_traced,1531,3.54,8.29,89.7,84.0,97.0,FEED-05,T1,2,136,direct_design_district
+AREA-17,الإسكان العائلي الثاني (بيت العائلة 2),الحي الأول,pdf_traced,1481,3.43,8.02,93.6,87.0,99.0,FEED-05,T1,2,136,direct_design_district
+AREA-18,الإسكان العائلي الثالث (بيت العائلة 3),الحي الأول,pdf_traced,924,2.14,5.0,93.1,88.0,98.0,FEED-05,T1,2,136,direct_design_district
+AREA-19,حي الزهور,الحي الأول,pdf_traced,539,1.25,2.92,86.3,84.0,89.0,FEED-02,T1,1,124,direct_design_district
+AREA-20,منطقة رجال الأعمال,الحي الثاني,pdf_traced,5709,13.21,30.92,79.6,73.0,90.0,FEED-03,T1,1,124,direct_design_district
+AREA-21,المجاورة 1,الحي الثاني,pdf_traced,2833,6.56,15.34,83.4,79.0,89.0,FEED-03,T1,1,124,direct_design_district
+AREA-22,المجاورة 2,الحي الثاني,pdf_traced,0,0.0,0.0,83.4,79.0,89.0,FEED-03,T1,1,124,zero_invention_folded_into_parent_hayy
+AREA-23,المجاورة 3,الحي الثاني,pdf_traced,0,0.0,0.0,79.6,73.0,90.0,FEED-03,T1,1,124,zero_invention_folded_into_parent_hayy
+AREA-24,المجاورة 4,الحي الثاني,pdf_traced,0,0.0,0.0,79.6,73.0,90.0,FEED-03,T1,1,124,zero_invention_folded_into_parent_hayy
+AREA-25,المرحلة العاجلة,الحي الأول,pdf_traced,2988,6.92,16.18,78.8,73.0,85.0,FEED-03,T1,1,124,direct_design_district
+AREA-26,إسكان الشباب,الحي الأول,pdf_traced,1227,2.84,6.65,83.5,79.0,91.0,FEED-02,T1,1,124,direct_design_district
+AREA-27,إسكان المستقبل,الحي الأول,pdf_traced,1289,2.98,6.98,85.2,79.0,90.0,FEED-02,T1,1,124,direct_design_district
+AREA-28,المنطقة الإقليمية,المنطقة الإقليمية,pdf_traced,0,7.62,17.84,74.9,64.0,91.0,FEED-03,M500,1,124,direct_design_district
+AREA-29,مركز خدمات الحي الثاني,الحي الثاني,pdf_traced,0,1.35,3.17,87.8,83.0,95.0,FEED-05,T1,2,136,direct_design_district
+AREA-30,مركز المدينة,مركز المدينة,pdf_traced,0,1.83,4.28,88.5,76.0,100.0,FEED-05,T1,2,136,direct_design_district
+AREA-31,هايبر بندة,المنطقة الإقليمية,pdf_traced,0,0.09,0.22,73.6,72.0,76.0,FEED-03,T1,1,124,direct_design_district
+AREA-32,مستشفى أسيوط الجديدة المركزي,الحي الأول,pdf_traced,0,0.04,0.09,85.8,84.0,87.0,FEED-02,T1,1,124,direct_design_district
+AREA-33,مركز شباب أسيوط الجديدة,مركز المدينة,pdf_traced,0,0.19,0.45,98.1,97.0,100.0,FEED-05,T1,2,136,direct_design_district
+AREA-34,مركز الشرطة الجديد,الحي الثاني,pdf_traced,0,0.04,0.09,85.6,84.0,87.0,FEED-03,T1,1,124,direct_design_district
+AREA-35,المنطقة الصناعية الأولى,الحي الأول,pdf_traced,0,1.87,4.37,85.1,78.0,93.0,FEED-02,T1,1,124,direct_design_district
+AREA-36,المنطقة الصناعية الثانية,الحي الأول,pdf_traced,0,1.75,4.09,80.1,73.0,89.0,FEED-02,T1,1,124,direct_design_district
+AREA-37,المنطقة الصناعية,المرحلة الثانية,pdf_traced,0,3.79,8.87,96.9,81.0,106.0,FEED-04,H900,2,136,direct_design_district
+AREA-38,إسكان اجتماعي 1,المرحلة الثانية,pdf_traced,3676,8.51,19.91,90.3,83.0,105.0,FEED-04,H900,2,136,direct_design_district
+AREA-39,إسكان اجتماعي 2,المرحلة الثانية,pdf_traced,2740,6.34,14.84,90.5,83.0,107.0,FEED-10,H900,3,148,direct_design_district
+AREA-40,إسكان اجتماعي 3,المرحلة الثانية,pdf_traced,4686,10.85,25.38,99.3,86.0,116.0,FEED-09,H900,3,148,direct_design_district
+AREA-41,إسكان اجتماعي 4,المرحلة الثانية,pdf_traced,2498,5.78,13.53,82.1,77.0,88.0,FEED-01,H900,1,124,direct_design_district
+AREA-42,إسكان اجتماعي 5,المرحلة الثانية,pdf_traced,3143,7.27,17.02,85.4,80.0,94.0,FEED-01,H900,1,124,direct_design_district
+AREA-43,إسكان اجتماعي 6,المرحلة الثانية,pdf_traced,4060,9.4,21.99,99.1,88.0,106.0,FEED-04,H900,2,136,direct_design_district
+AREA-44,التوسعات الجنوبية الشرقية 1,المرحلة الثانية,pdf_traced,669,1.55,3.63,100.9,95.0,112.0,FEED-09,H900,3,148,direct_design_district
+AREA-45,التوسعات الجنوبية الشرقية 2,المرحلة الثانية,pdf_traced,899,2.08,4.87,102.0,95.0,111.0,FEED-09,H900,3,148,direct_design_district
+AREA-46,التوسعات الجنوبية الشرقية 3,المرحلة الثانية,pdf_traced,2684,6.21,14.54,110.0,104.0,116.0,FEED-07,H900,3,148,direct_design_district
+AREA-47,التوسعات الجنوبية الشرقية 4,المرحلة الثانية,pdf_traced,502,1.16,2.72,97.1,86.0,108.0,FEED-09,H900,3,148,direct_design_district
+AREA-48,التوسعات الجنوبية الشرقية 5,المرحلة الثانية,pdf_traced,1023,2.37,5.54,98.1,92.0,110.0,FEED-09,H900,3,148,direct_design_district
+AREA-49,الرحاب,المرحلة الثانية,pdf_traced,6830,15.81,37.0,105.6,100.0,112.0,FEED-08,H900,3,148,direct_design_district
+AREA-50,بيت الوطن,المرحلة الثانية,pdf_traced,2219,5.14,12.02,107.7,101.0,115.0,FEED-07,H900,3,148,direct_design_district
+AREA-51,الإسكان المتميز,المرحلة الثانية,pdf_traced,8231,19.05,44.59,109.2,101.0,118.0,FEED-07,H900,3,148,direct_design_district
+AREA-53,كمبوند القضاة,المرحلة الثانية,pdf_traced,0,0.15,0.36,81.0,79.0,83.0,FEED-01,H900,1,124,direct_design_district
+AREA-54,كمبوند درة أسيوط,المرحلة الثانية,pdf_traced,0,0.16,0.38,84.0,79.0,87.0,FEED-01,H900,1,124,direct_design_district
+AREA-NP-HUR,الإسكان الحر,الحي الأول,no_published_boundary,0,0.0,0.0,85.2,79.0,90.0,FEED-02,T1,1,124,zero_invention_folded_into_parent_hayy
+AREA-NP-MUTAWWAR,الإسكان المطور,الحي الأول,no_published_boundary,0,0.0,0.0,86.3,84.0,89.0,FEED-02,T1,1,124,zero_invention_folded_into_parent_hayy
+AREA-NP-QAWMY,الإسكان القومي,الحي الأول,no_published_boundary,0,0.0,0.0,86.3,84.0,89.0,FEED-02,T1,1,124,zero_invention_folded_into_parent_hayy
+AREA-NP-42EMARA,42 عمارة,الحي الثالث,no_published_boundary,0,0.0,0.0,93.8,93.0,95.0,FEED-06,M500,2,136,zero_invention_folded_into_parent_hayy
+AREA-NP-MADKHAL,مدخل شمال الجامعة,الحي الثالث,no_published_boundary,0,0.0,0.0,94.6,79.0,105.0,FEED-06,M500,2,136,zero_invention_folded_into_parent_hayy
+AREA-NP-NWEXT,التوسعات الشمالية الغربية,الحي الخامس,no_published_boundary,0,0.0,0.0,94.6,79.0,105.0,FEED-06,M500,2,136,zero_invention_folded_into_parent_hayy
+AREA-NP-EIMARAT,عمارات الإسكان الاجتماعي,المرحلة الثانية,no_published_boundary,0,0.0,0.0,105.6,100.0,112.0,FEED-08,H900,3,148,zero_invention_folded_into_parent_hayy
+AREA-NP-QETA,قطع الإسكان الاجتماعي,المرحلة الثانية,no_published_boundary,0,0.0,0.0,97.1,86.0,108.0,FEED-09,H900,3,148,zero_invention_folded_into_parent_hayy
+AREA-NP-MAQABER,المقابر,المرحلة الثانية,no_published_boundary,0,0.0,0.0,99.1,88.0,106.0,FEED-04,H900,2,136,zero_invention_folded_into_parent_hayy
+AREA-NP-KHADAMAT2,مركز الخدمة الرئيسي,المرحلة الثانية,no_published_boundary,0,0.0,0.0,97.1,86.0,108.0,FEED-09,H900,3,148,zero_invention_folded_into_parent_hayy

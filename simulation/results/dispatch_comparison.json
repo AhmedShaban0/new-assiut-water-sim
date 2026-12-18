@@ -1,0 +1,161 @@
+{
+  "n_reps": 15,
+  "dispatch_baseline": [
+    {
+      "policy": "fcfs",
+      "n_reps": 15,
+      "break_scale": 1.0,
+      "n_crews": 2,
+      "shortage_hours_mean": 16.8,
+      "shortage_m3_mean": 4101.6,
+      "avg_wait_h": 0.009,
+      "avg_response_h": 0.009,
+      "avg_repair_h": 7.92,
+      "total_downtime_h_yr": 267.95,
+      "max_queue_len": 1,
+      "crew_utilization_pct": 1.528,
+      "unresolved_mean": 0
+    },
+    {
+      "policy": "priority",
+      "n_reps": 15,
+      "break_scale": 1.0,
+      "n_crews": 2,
+      "shortage_hours_mean": 17.93,
+      "shortage_m3_mean": 4155.3,
+      "avg_wait_h": 0.013,
+      "avg_response_h": 0.363,
+      "avg_repair_h": 7.9,
+      "total_downtime_h_yr": 279.9,
+      "max_queue_len": 1,
+      "crew_utilization_pct": 1.595,
+      "unresolved_mean": 0
+    },
+    {
+      "policy": "nearest",
+      "n_reps": 15,
+      "break_scale": 1.0,
+      "n_crews": 2,
+      "shortage_hours_mean": 17.93,
+      "shortage_m3_mean": 4155.3,
+      "avg_wait_h": 0.013,
+      "avg_response_h": 0.363,
+      "avg_repair_h": 7.9,
+      "total_downtime_h_yr": 279.9,
+      "max_queue_len": 1,
+      "crew_utilization_pct": 1.595,
+      "unresolved_mean": 0
+    },
+    {
+      "policy": "severity",
+      "n_reps": 15,
+      "break_scale": 1.0,
+      "n_crews": 2,
+      "shortage_hours_mean": 17.93,
+      "shortage_m3_mean": 4155.3,
+      "avg_wait_h": 0.013,
+      "avg_response_h": 0.363,
+      "avg_repair_h": 7.9,
+      "total_downtime_h_yr": 279.9,
+      "max_queue_len": 1,
+      "crew_utilization_pct": 1.595,
+      "unresolved_mean": 0
+    }
+  ],
+  "dispatch_stress_3x_1crew": [
+    {
+      "policy": "fcfs",
+      "n_reps": 15,
+      "break_scale": 3.0,
+      "n_crews": 1,
+      "shortage_hours_mean": 32.47,
+      "shortage_m3_mean": 4452.4,
+      "avg_wait_h": 0.26,
+      "avg_response_h": 0.26,
+      "avg_repair_h": 7.35,
+      "total_downtime_h_yr": 291.3,
+      "max_queue_len": 2,
+      "crew_utilization_pct": 3.212,
+      "unresolved_mean": 0.067
+    },
+    {
+      "policy": "priority",
+      "n_reps": 15,
+      "break_scale": 3.0,
+      "n_crews": 1,
+      "shortage_hours_mean": 34.2,
+      "shortage_m3_mean": 4613.6,
+      "avg_wait_h": 0.267,
+      "avg_response_h": 0.623,
+      "avg_repair_h": 7.35,
+      "total_downtime_h_yr": 305.19,
+      "max_queue_len": 2,
+      "crew_utilization_pct": 3.367,
+      "unresolved_mean": 0.067
+    },
+    {
+      "policy": "nearest",
+      "n_reps": 15,
+      "break_scale": 3.0,
+      "n_crews": 1,
+      "shortage_hours_mean": 34.2,
+      "shortage_m3_mean": 4613.6,
+      "avg_wait_h": 0.267,
+      "avg_response_h": 0.623,
+      "avg_repair_h": 7.35,
+      "total_downtime_h_yr": 305.2,
+      "max_queue_len": 2,
+      "crew_utilization_pct": 3.367,
+      "unresolved_mean": 0.067
+    },
+    {
+      "policy": "severity",
+      "n_reps": 15,
+      "break_scale": 3.0,
+      "n_crews": 1,
+      "shortage_hours_mean": 34.2,
+      "shortage_m3_mean": 4613.6,
+      "avg_wait_h": 0.267,
+      "avg_response_h": 0.623,
+      "avg_repair_h": 7.35,
+      "total_downtime_h_yr": 305.19,
+      "max_queue_len": 2,
+      "crew_utilization_pct": 3.367,
+      "unresolved_mean": 0.067
+    }
+  ],
+  "tanker_fleet_comparison": [
+    {
+      "n_tankers": 0,
+      "n_reps": 15,
+      "shortage_hours_mean": 16.8,
+      "shortage_m3_mean": 4101.6,
+      "tanker_delivered_m3_mean": 0.0,
+      "hh_buffered_m3_mean": 0.0
+    },
+    {
+      "n_tankers": 2,
+      "n_reps": 15,
+      "shortage_hours_mean": 15.87,
+      "shortage_m3_mean": 2294.3,
+      "tanker_delivered_m3_mean": 189.5,
+      "hh_buffered_m3_mean": 1404.1
+    },
+    {
+      "n_tankers": 4,
+      "n_reps": 15,
+      "shortage_hours_mean": 15.8,
+      "shortage_m3_mean": 2127.9,
+      "tanker_delivered_m3_mean": 355.9,
+      "hh_buffered_m3_mean": 1404.1
+    },
+    {
+      "n_tankers": 6,
+      "n_reps": 15,
+      "shortage_hours_mean": 15.8,
+      "shortage_m3_mean": 1972.6,
+      "tanker_delivered_m3_mean": 511.2,
+      "hh_buffered_m3_mean": 1404.1
+    }
+  ]
+}

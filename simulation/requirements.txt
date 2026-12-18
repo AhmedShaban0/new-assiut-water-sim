@@ -1,0 +1,5 @@
+simpy>=4.1
+matplotlib>=3.5
+numpy>=1.21
+wntr>=1.0
+six>=1.16

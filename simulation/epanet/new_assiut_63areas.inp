@@ -1,0 +1,409 @@
+[TITLE]
+
+[JUNCTIONS]
+;ID                      Elevation       Demand Pattern                 
+ J_PLANT_SUC             236.22047244               0                            ;
+ J_PLANT_DIS             236.22047244               0                            ;
+ PLANT-OUTLET            236.22047244               0                            ;
+ J-CORE-IN               290.35433071               0                            ;
+ J-CORE                  290.35433071               0                            ;
+ J_RN_DIS                 328.0839895               0                            ;
+ J_RH_DIS                341.20734908               0                            ;
+ J_Z1_IN                 341.20734908               0                            ;
+ J_Z1_OUT                341.20734908               0                            ;
+ J_FEED04_IN             341.20734908               0                            ;
+ J_FEED11_SUC             328.0839895               0                            ;
+ J_FEED11_DIS             328.0839895               0                            ;
+ J_FEED-01                265.7480315               0                            ;
+ J_FEED-02               262.79527559               0                            ;
+ J_FEED-03               239.17322835               0                            ;
+ J_FEED-04               296.25984252               0                            ;
+ J_FEED-05               288.05774278               0                            ;
+ J_FEED-06               294.94750656               0                            ;
+ J_FEED-07               353.34645669               0                            ;
+ J_FEED-08               346.45669291               0                            ;
+ J_FEED-09               318.56955381               0                            ;
+ J_FEED-10                296.9160105               0                            ;
+ J_FEED-11               317.91338583               0                            ;
+ AREA-01                 301.83727034    44.539408028 diurnal                    ;
+ AREA-02                 252.62467192    4.2795872482 diurnal                    ;
+ AREA-03                 282.15223097    19.178891001 diurnal                    ;
+ AREA-04                  262.4671916    5.8646195624 diurnal                    ;
+ AREA-05                 301.83727034    2.8530581655 diurnal                    ;
+ AREA-06                 314.96062992     45.96593711 diurnal                    ;
+ AREA-07                 370.73490814    259.31128659 diurnal                    ;
+ AREA-08                 321.52230971    19.971407158 diurnal                    ;
+ AREA-09                 318.24146982    149.62705046 diurnal                    ;
+ AREA-10                 341.20734908    74.655021996 diurnal                    ;
+ AREA-11                 344.48818898    225.39159507 diurnal                    ;
+ AREA-12                 334.64566929    23.458478249 diurnal                    ;
+ AREA-13                 334.64566929    36.772749688 diurnal                    ;
+ AREA-14                 308.39895013     4.596593711 diurnal                    ;
+ AREA-15                 311.67979003    3.0115613969 diurnal                    ;
+ AREA-16                 318.24146982    56.110143921 diurnal                    ;
+ AREA-17                 324.80314961    54.366608375 diurnal                    ;
+ AREA-18                 321.52230971    33.919691523 diurnal                    ;
+ AREA-19                 291.99475066    19.812903927 diurnal                    ;
+ AREA-20                 295.27559055     209.3827687 diurnal                    ;
+ AREA-21                 291.99475066    103.97811981 diurnal                    ;
+ AREA-22                 291.99475066               0 diurnal                    ;
+ AREA-23                 295.27559055               0 diurnal                    ;
+ AREA-24                 295.27559055               0 diurnal                    ;
+ AREA-25                 278.87139108    109.68423614 diurnal                    ;
+ AREA-26                 298.55643045    45.014917722 diurnal                    ;
+ AREA-27                 295.27559055    47.233962962 diurnal                    ;
+ AREA-28                 298.55643045    120.77946234 diurnal                    ;
+ AREA-29                 311.67979003    21.397936241 diurnal                    ;
+ AREA-30                  328.0839895    29.006091349 diurnal                    ;
+ AREA-31                 249.34383202    1.4265290827 diurnal                    ;
+ AREA-32                 285.43307087   0.63401292566 diurnal                    ;
+ AREA-33                  328.0839895    3.0115613969 diurnal                    ;
+ AREA-34                 285.43307087   0.63401292566 diurnal                    ;
+ AREA-35                 305.11811024    29.640104275 diurnal                    ;
+ AREA-36                 291.99475066    27.738065498 diurnal                    ;
+ AREA-37                 347.76902887    60.072724706 diurnal                    ;
+ AREA-38                 344.48818898    134.88624993 diurnal                    ;
+ AREA-39                 351.04986877    100.49104872 diurnal                    ;
+ AREA-40                 380.57742782    171.97600609 diurnal                    ;
+ AREA-41                 288.71391076    91.614867758 diurnal                    ;
+ AREA-42                 308.39895013    115.23184924 diurnal                    ;
+ AREA-43                 347.76902887    148.99303753 diurnal                    ;
+ AREA-44                 367.45406824    24.568000869 diurnal                    ;
+ AREA-45                 364.17322835    32.968672134 diurnal                    ;
+ AREA-46                 380.57742782    98.430506709 diurnal                    ;
+ AREA-47                 354.33070866    18.386374844 diurnal                    ;
+ AREA-48                 360.89238845    37.565265845 diurnal                    ;
+ AREA-49                 367.45406824    250.59360887 diurnal                    ;
+ AREA-50                 377.29658793    81.470660947 diurnal                    ;
+ AREA-51                 387.13910761    301.94865585 diurnal                    ;
+ AREA-53                 272.30971129    2.3775484712 diurnal                    ;
+ AREA-54                 285.43307087    2.5360517026 diurnal                    ;
+ AREA-NP-HUR             295.27559055               0 diurnal                    ;
+ AREA-NP-MUTAWWAR        291.99475066               0 diurnal                    ;
+ AREA-NP-QAWMY           291.99475066               0 diurnal                    ;
+ AREA-NP-42EMARA         311.67979003               0 diurnal                    ;
+ AREA-NP-MADKHAL         344.48818898               0 diurnal                    ;
+ AREA-NP-NWEXT           344.48818898               0 diurnal                    ;
+ AREA-NP-EIMARAT         367.45406824               0 diurnal                    ;
+ AREA-NP-QETA            354.33070866               0 diurnal                    ;
+ AREA-NP-MAQABER         347.76902887               0 diurnal                    ;
+ AREA-NP-KHADAMAT2       354.33070866               0 diurnal                    ;
+
+[RESERVOIRS]
+;ID                                   Head                  Pattern
+ RES_PLANT               249.34383202                            ;
+
+[TANKS]
+;ID                              Elevation           Init Level            Min Level            Max Level             Diameter           Min Volume Volume Curve         Overflow            
+ T-RN                     328.0839895     9.842519685    0.7217847769     13.12335958    101.38430499               0                                             ;
+ T-RH                    341.20734908     9.842519685    0.7217847769     13.12335958    101.38430499               0                                             ;
+ T-Z1                    433.07086614     9.842519685    0.9842519685     13.12335958    82.779938386               0                                             ;
+
+[PIPES]
+;ID                   Node1                Node2                              Length             Diameter            Roughness           Minor Loss               Status
+ P_PLANT_SUC          RES_PLANT            J_PLANT_SUC             164.04199475     39.37007874             130               0                 Open   ;
+ MAN-01               J_PLANT_DIS          PLANT-OUTLET            1305.7742782     39.37007874             130               0                 Open   ;
+ T1-A                 PLANT-OUTLET         J-CORE-IN               6778.2152231    23.622047244             130               0                 Open   ;
+ T1-B                 PLANT-OUTLET         J-CORE-IN               6778.2152231    23.622047244             130               0                 Open   ;
+ M500                 PLANT-OUTLET         T-RN                    27345.800525     19.68503937             130               0                   CV   ;
+ H900                 PLANT-OUTLET         T-RH                    20367.454068    35.433070866             130               0                   CV   ;
+ P_Z1_RISER           T-Z1                 J_Z1_IN                 114.82939633    13.779527559             130               0                 Open   ;
+ P_RN_TO_P04          J_RN_DIS             J_FEED11_SUC            164.04199475    11.811023622             130               0                 Open   ;
+ FEED-01              J_Z1_OUT             J_FEED-01               7877.2965879    11.811023622             130               0                 Open   ;
+ FEED-02              J-CORE               J_FEED-02               1400.9186352     7.874015748             130               0                 Open   ;
+ FEED-03              J-CORE               J_FEED-03               1814.3044619    11.811023622             130               0                 Open   ;
+ FEED-04              J_FEED04_IN          J_FEED-04               11758.530184    15.748031496             130               0                 Open   ;
+ FEED-05              J_RN_DIS             J_FEED-05               3041.3385827    11.811023622             130               0                 Open   ;
+ FEED-06              J_RN_DIS             J_FEED-06               3877.9527559    11.811023622             130               0                 Open   ;
+ FEED-07              J_RH_DIS             J_FEED-07               1902.8871391    11.811023622             130               0                 Open   ;
+ FEED-08              J_RH_DIS             J_FEED-08               4970.4724409     9.842519685             130               0                 Open   ;
+ FEED-09              J_RH_DIS             J_FEED-09               1220.4724409     9.842519685             130               0                 Open   ;
+ FEED-10              J_RH_DIS             J_FEED-10               12030.839895     9.842519685             130               0                 Open   ;
+ FEED-11              J_FEED11_DIS         J_FEED-11               1381.2335958     7.874015748             130               0                 Open   ;
+ STUB_AREA-01         J_FEED-03            AREA-01                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-02         J_FEED-03            AREA-02                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-03         J_FEED-03            AREA-03                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-04         J_FEED-03            AREA-04                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-05         J_FEED-01            AREA-05                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-06         J_FEED-05            AREA-06                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-07         J_FEED-11            AREA-07                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-08         J_FEED-06            AREA-08                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-09         J_FEED-06            AREA-09                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-10         J_FEED-05            AREA-10                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-11         J_FEED-06            AREA-11                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-12         J_FEED-05            AREA-12                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-13         J_FEED-05            AREA-13                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-14         J_FEED-03            AREA-14                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-15         J_FEED-06            AREA-15                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-16         J_FEED-05            AREA-16                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-17         J_FEED-05            AREA-17                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-18         J_FEED-05            AREA-18                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-19         J_FEED-02            AREA-19                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-20         J_FEED-03            AREA-20                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-21         J_FEED-03            AREA-21                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-22         J_FEED-03            AREA-22                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-23         J_FEED-03            AREA-23                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-24         J_FEED-03            AREA-24                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-25         J_FEED-03            AREA-25                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-26         J_FEED-02            AREA-26                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-27         J_FEED-02            AREA-27                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-28         J_FEED-03            AREA-28                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-29         J_FEED-05            AREA-29                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-30         J_FEED-05            AREA-30                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-31         J_FEED-03            AREA-31                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-32         J_FEED-02            AREA-32                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-33         J_FEED-05            AREA-33                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-34         J_FEED-03            AREA-34                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-35         J_FEED-02            AREA-35                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-36         J_FEED-02            AREA-36                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-37         J_FEED-04            AREA-37                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-38         J_FEED-04            AREA-38                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-39         J_FEED-10            AREA-39                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-40         J_FEED-09            AREA-40                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-41         J_FEED-01            AREA-41                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-42         J_FEED-01            AREA-42                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-43         J_FEED-04            AREA-43                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-44         J_FEED-09            AREA-44                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-45         J_FEED-09            AREA-45                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-46         J_FEED-07            AREA-46                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-47         J_FEED-09            AREA-47                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-48         J_FEED-09            AREA-48                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-49         J_FEED-08            AREA-49                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-50         J_FEED-07            AREA-50                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-51         J_FEED-07            AREA-51                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-53         J_FEED-01            AREA-53                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-54         J_FEED-01            AREA-54                  328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-HUR     J_FEED-02            AREA-NP-HUR              328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-MUTAWWAR J_FEED-02            AREA-NP-MUTAWWAR         328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-QAWMY   J_FEED-02            AREA-NP-QAWMY            328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-42EMARA J_FEED-06            AREA-NP-42EMARA          328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-MADKHAL J_FEED-06            AREA-NP-MADKHAL          328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-NWEXT   J_FEED-06            AREA-NP-NWEXT            328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-EIMARAT J_FEED-08            AREA-NP-EIMARAT          328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-QETA    J_FEED-09            AREA-NP-QETA             328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-MAQABER J_FEED-04            AREA-NP-MAQABER          328.0839895     9.842519685             130               0                 Open   ;
+ STUB_AREA-NP-KHADAMAT2 J_FEED-09            AREA-NP-KHADAMAT2        328.0839895     9.842519685             130               0                 Open   ;
+
+[PUMPS]
+;ID                   Node1                Node2                Properties          
+ P-01                 J_PLANT_SUC          J_PLANT_DIS          HEAD     CURVE_P-01             ;
+ P-02                 T-RN                 J_RN_DIS             HEAD     CURVE_P-02             ;
+ P-03                 T-RH                 J_RH_DIS             HEAD     CURVE_P-03             ;
+ P-04                 J_FEED11_SUC         J_FEED11_DIS         HEAD     CURVE_P-04             ;
+ P-05                 J-CORE-IN            T-Z1                 HEAD     CURVE_P-05             ;
+
+[VALVES]
+;ID                   Node1                Node2                            Diameter Type              Setting           Minor Loss
+ PRV-02               J-CORE-IN            J-CORE                  23.622047244 PRV     50.466371391               0   ;
+ PRV-03               J_RH_DIS             J_FEED04_IN             15.748031496 PRV     45.490813648               0   ;
+ PRV-06               J_Z1_IN              J_Z1_OUT                11.811023622 PRV      28.43175853               0   ;
+
+[TAGS]
+;type      name       tag       
+
+[DEMANDS]
+;ID        Demand     Pattern   
+
+[STATUS]
+;ID        Setting   
+
+[PATTERNS]
+;ID        Multipliers
+
+diurnal 0.494505 0.373626 0.318681 0.296703 0.340659 0.527473
+diurnal 0.901099 1.670330 1.923077 1.560440 1.164835 1.010989
+diurnal 0.945055 0.901099 0.912088 0.967033 1.076923 1.296703
+diurnal 1.604396 1.758242 1.439560 1.120879 0.791209 0.604396
+
+[CURVES]
+;ID         X-Value      Y-Value     
+;PUMP: CURVE_P-01
+ CURVE_P-01     0.000000   255.905512   ;
+ CURVE_P-01  6419.380872   196.850394   ;
+ CURVE_P-01 13363.006899     0.000000   ;
+
+;PUMP: CURVE_P-02
+ CURVE_P-02     0.000000   153.543307   ;
+ CURVE_P-02  2694.554934   118.110236   ;
+ CURVE_P-02  5609.163390     0.000000   ;
+
+;PUMP: CURVE_P-03
+ CURVE_P-03     0.000000   187.664042   ;
+ CURVE_P-03  4279.587248   144.356955   ;
+ CURVE_P-03  8908.671266     0.000000   ;
+
+;PUMP: CURVE_P-04
+ CURVE_P-04     0.000000    51.181102   ;
+ CURVE_P-04  1030.271004    39.370079   ;
+ CURVE_P-04  2144.680120     0.000000   ;
+
+;PUMP: CURVE_P-05
+ CURVE_P-05     0.000000    25.590551   ;
+ CURVE_P-05  1109.522620    19.685039   ;
+ CURVE_P-05  2309.655513     0.000000   ;
+
+
+[CONTROLS]
+
+[RULES]
+
+[ENERGY]
+GLOBAL PRICE           0.0000
+
+[EMITTERS]
+;ID        Flow coefficient
+
+[QUALITY]
+
+[SOURCES]
+;Node      Type       Quality    Pattern   
+
+[REACTIONS]
+;Type           Pipe/Tank               Coefficient
+
+ ORDER BULK 1
+ ORDER TANK 1
+ ORDER WALL 1
+ GLOBAL BULK 0.0000    
+ GLOBAL WALL 0.0000    
+
+[MIXING]
+;Tank ID             Model Fraction
+
+[TIMES]
+DURATION             24:00:00
+HYDRAULIC TIMESTEP   01:00:00
+QUALITY TIMESTEP     00:06:00
+PATTERN TIMESTEP     01:00:00
+PATTERN START        00:00:00
+REPORT TIMESTEP      01:00:00
+REPORT START         00:00:00
+START CLOCKTIME      00:00:00 AM
+RULE TIMESTEP        00:06:00
+STATISTIC            NONE      
+
+[REPORT]
+
+[OPTIONS]
+UNITS                GPM                 
+HEADLOSS             H-W                 
+SPECIFIC GRAVITY     1
+VISCOSITY            1
+TRIALS               200
+ACCURACY             0.001
+CHECKFREQ            2
+MAXCHECK             10
+UNBALANCED           STOP                
+PATTERN              1                   
+DEMAND MULTIPLIER    1
+DEMAND MODEL         PDA
+MINIMUM PRESSURE     0.00
+REQUIRED PRESSURE    21.32
+PRESSURE EXPONENT    0.5
+EMITTER EXPONENT     0.5
+QUALITY              NONE                
+DIFFUSIVITY          1
+TOLERANCE            0.01
+
+[COORDINATES]
+;Node      X-Coord    Y-Coord   
+RES_PLANT           0.000000000          0.000000000
+T-RN                0.000000000          0.000000000
+T-RH                0.000000000          0.000000000
+T-Z1                0.000000000          0.000000000
+J_PLANT_SUC          0.000000000          0.000000000
+J_PLANT_DIS          0.000000000          0.000000000
+PLANT-OUTLET          0.000000000          0.000000000
+J-CORE-IN           0.000000000          0.000000000
+J-CORE              0.000000000          0.000000000
+J_RN_DIS            0.000000000          0.000000000
+J_RH_DIS            0.000000000          0.000000000
+J_Z1_IN             0.000000000          0.000000000
+J_Z1_OUT            0.000000000          0.000000000
+J_FEED04_IN          0.000000000          0.000000000
+J_FEED11_SUC          0.000000000          0.000000000
+J_FEED11_DIS          0.000000000          0.000000000
+J_FEED-01           0.000000000          0.000000000
+J_FEED-02           0.000000000          0.000000000
+J_FEED-03           0.000000000          0.000000000
+J_FEED-04           0.000000000          0.000000000
+J_FEED-05           0.000000000          0.000000000
+J_FEED-06           0.000000000          0.000000000
+J_FEED-07           0.000000000          0.000000000
+J_FEED-08           0.000000000          0.000000000
+J_FEED-09           0.000000000          0.000000000
+J_FEED-10           0.000000000          0.000000000
+J_FEED-11           0.000000000          0.000000000
+AREA-01             0.000000000          0.000000000
+AREA-02             0.000000000          0.000000000
+AREA-03             0.000000000          0.000000000
+AREA-04             0.000000000          0.000000000
+AREA-05             0.000000000          0.000000000
+AREA-06             0.000000000          0.000000000
+AREA-07             0.000000000          0.000000000
+AREA-08             0.000000000          0.000000000
+AREA-09             0.000000000          0.000000000
+AREA-10             0.000000000          0.000000000
+AREA-11             0.000000000          0.000000000
+AREA-12             0.000000000          0.000000000
+AREA-13             0.000000000          0.000000000
+AREA-14             0.000000000          0.000000000
+AREA-15             0.000000000          0.000000000
+AREA-16             0.000000000          0.000000000
+AREA-17             0.000000000          0.000000000
+AREA-18             0.000000000          0.000000000
+AREA-19             0.000000000          0.000000000
+AREA-20             0.000000000          0.000000000
+AREA-21             0.000000000          0.000000000
+AREA-22             0.000000000          0.000000000
+AREA-23             0.000000000          0.000000000
+AREA-24             0.000000000          0.000000000
+AREA-25             0.000000000          0.000000000
+AREA-26             0.000000000          0.000000000
+AREA-27             0.000000000          0.000000000
+AREA-28             0.000000000          0.000000000
+AREA-29             0.000000000          0.000000000
+AREA-30             0.000000000          0.000000000
+AREA-31             0.000000000          0.000000000
+AREA-32             0.000000000          0.000000000
+AREA-33             0.000000000          0.000000000
+AREA-34             0.000000000          0.000000000
+AREA-35             0.000000000          0.000000000
+AREA-36             0.000000000          0.000000000
+AREA-37             0.000000000          0.000000000
+AREA-38             0.000000000          0.000000000
+AREA-39             0.000000000          0.000000000
+AREA-40             0.000000000          0.000000000
+AREA-41             0.000000000          0.000000000
+AREA-42             0.000000000          0.000000000
+AREA-43             0.000000000          0.000000000
+AREA-44             0.000000000          0.000000000
+AREA-45             0.000000000          0.000000000
+AREA-46             0.000000000          0.000000000
+AREA-47             0.000000000          0.000000000
+AREA-48             0.000000000          0.000000000
+AREA-49             0.000000000          0.000000000
+AREA-50             0.000000000          0.000000000
+AREA-51             0.000000000          0.000000000
+AREA-53             0.000000000          0.000000000
+AREA-54             0.000000000          0.000000000
+AREA-NP-HUR          0.000000000          0.000000000
+AREA-NP-MUTAWWAR          0.000000000          0.000000000
+AREA-NP-QAWMY          0.000000000          0.000000000
+AREA-NP-42EMARA          0.000000000          0.000000000
+AREA-NP-MADKHAL          0.000000000          0.000000000
+AREA-NP-NWEXT          0.000000000          0.000000000
+AREA-NP-EIMARAT          0.000000000          0.000000000
+AREA-NP-QETA          0.000000000          0.000000000
+AREA-NP-MAQABER          0.000000000          0.000000000
+AREA-NP-KHADAMAT2          0.000000000          0.000000000
+
+[VERTICES]
+;Link      X-Coord    Y-Coord   
+
+[LABELS]
+
+[BACKDROP]
+UNITS    NONE
+
+[END]

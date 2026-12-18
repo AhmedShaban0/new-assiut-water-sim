@@ -1,0 +1,2131 @@
+{
+ "monte_carlo": {
+  "shortage_hours": {
+   "mean": 18.533333333333335,
+   "sd": 21.264576699812817,
+   "min": 0,
+   "max": 92,
+   "median": 10.0
+  },
+  "hours_counted": {
+   "mean": 8760,
+   "sd": 0.0,
+   "min": 8760,
+   "max": 8760,
+   "median": 8760.0
+  },
+  "breaks": {
+   "mean": 3.5,
+   "sd": 1.7654083569153813,
+   "min": 1,
+   "max": 7,
+   "median": 3.0
+  },
+  "shortage_m3": {
+   "mean": 4288.2849768787355,
+   "sd": 6066.775927537668,
+   "min": 1.8145485114473557e-13,
+   "max": 23573.056060115272,
+   "median": 1301.687336611506
+  },
+  "plant_out_hours": {
+   "mean": 29.42262277431214,
+   "sd": 19.90908064095503,
+   "min": 0.7482834200554294,
+   "max": 76.30622146540952,
+   "median": 27.00576267541603
+  },
+  "break_hours": {
+   "mean": 24.42625525693868,
+   "sd": 18.62346239617981,
+   "min": 2.3169911744807905,
+   "max": 80.84749180740118,
+   "median": 19.58340201762907
+  },
+  "feeders": {
+   "FEED-01": {
+    "short_hours_mean": 8.9,
+    "short_hours_sd": 17.276863141207087,
+    "short_hours_max": 87,
+    "short_m3_mean": 340.09295367676106,
+    "pressure_hours_mean": 9.233333333333333,
+    "pressure_hours_sd": 17.674243658184892,
+    "pressure_hours_max": 90,
+    "events_mean": 1.5,
+    "min_pressure_mean": 0.695459974261314,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.13620618053450606,
+    "depressurized_hours_mean": 6.8
+   },
+   "FEED-02": {
+    "short_hours_mean": 5.266666666666667,
+    "short_hours_sd": 9.219303420300015,
+    "short_hours_max": 39,
+    "short_m3_mean": 138.37860437784207,
+    "pressure_hours_mean": 5.4,
+    "pressure_hours_sd": 9.62150369398325,
+    "pressure_hours_max": 42,
+    "events_mean": 1.1,
+    "min_pressure_mean": 1.1086693056294872,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.23429841344446456,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "FEED-03": {
+    "short_hours_mean": 5.533333333333333,
+    "short_hours_sd": 9.207726224330425,
+    "short_hours_max": 39,
+    "short_m3_mean": 520.9088715861266,
+    "pressure_hours_mean": 7.3,
+    "pressure_hours_sd": 9.757561170702441,
+    "pressure_hours_max": 42,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_mean": 0.9024958492681627,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.13605969964629328,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "FEED-04": {
+    "short_hours_mean": 7.733333333333333,
+    "short_hours_sd": 10.487876598985876,
+    "short_hours_max": 41,
+    "short_m3_mean": 608.290772151176,
+    "pressure_hours_mean": 6.766666666666667,
+    "pressure_hours_sd": 9.397458285207879,
+    "pressure_hours_max": 36,
+    "events_mean": 1.2333333333333334,
+    "min_pressure_mean": 0.9572480153449956,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.7870771241799632,
+    "depressurized_hours_mean": 6.766666666666667
+   },
+   "FEED-05": {
+    "short_hours_mean": 4.933333333333334,
+    "short_hours_sd": 9.916092420348294,
+    "short_hours_max": 49,
+    "short_m3_mean": 377.63376686955155,
+    "pressure_hours_mean": 3.9,
+    "pressure_hours_sd": 9.052992138882408,
+    "pressure_hours_max": 46,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_mean": 0.938432908225303,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.5950135664172866,
+    "depressurized_hours_mean": 3.9
+   },
+   "FEED-06": {
+    "short_hours_mean": 5.7,
+    "short_hours_sd": 10.22464343306569,
+    "short_hours_max": 49,
+    "short_m3_mean": 477.6380552824632,
+    "pressure_hours_mean": 5.066666666666666,
+    "pressure_hours_sd": 9.212069377844601,
+    "pressure_hours_max": 46,
+    "events_mean": 0.8666666666666667,
+    "min_pressure_mean": 0.7141226364649786,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.3393476727412335,
+    "depressurized_hours_mean": 4.666666666666667
+   },
+   "FEED-07": {
+    "short_hours_mean": 6.1,
+    "short_hours_sd": 10.186101642270543,
+    "short_hours_max": 41,
+    "short_m3_mean": 678.1987297442874,
+    "pressure_hours_mean": 5.133333333333334,
+    "pressure_hours_sd": 8.939550075678056,
+    "pressure_hours_max": 36,
+    "events_mean": 0.9333333333333333,
+    "min_pressure_mean": 0.9358103635721882,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.5514511929553976,
+    "depressurized_hours_mean": 5.133333333333334
+   },
+   "FEED-08": {
+    "short_hours_mean": 5.966666666666667,
+    "short_hours_sd": 9.961537141537054,
+    "short_hours_max": 41,
+    "short_m3_mean": 340.24092706844596,
+    "pressure_hours_mean": 5,
+    "pressure_hours_sd": 8.71397345264107,
+    "pressure_hours_max": 36,
+    "events_mean": 0.9,
+    "min_pressure_mean": 1.117083605802885,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.784477146488074,
+    "depressurized_hours_mean": 5
+   },
+   "FEED-09": {
+    "short_hours_mean": 5.966666666666667,
+    "short_hours_sd": 9.961537141537054,
+    "short_hours_max": 41,
+    "short_m3_mean": 391.2311864467614,
+    "pressure_hours_mean": 5,
+    "pressure_hours_sd": 8.71397345264107,
+    "pressure_hours_max": 36,
+    "events_mean": 0.9,
+    "min_pressure_mean": 1.1159575326009517,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.8729810047922624,
+    "depressurized_hours_mean": 5
+   },
+   "FEED-10": {
+    "short_hours_mean": 6.8,
+    "short_hours_sd": 10.473458518241877,
+    "short_hours_max": 41,
+    "short_m3_mean": 154.25673134672147,
+    "pressure_hours_mean": 5.833333333333333,
+    "pressure_hours_sd": 9.29187219503631,
+    "pressure_hours_max": 36,
+    "events_mean": 1,
+    "min_pressure_mean": 1.4727633978698373,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.7008810990113723,
+    "depressurized_hours_mean": 5.833333333333333
+   },
+   "FEED-11": {
+    "short_hours_mean": 4.933333333333334,
+    "short_hours_sd": 9.916092420348294,
+    "short_hours_max": 49,
+    "short_m3_mean": 261.3489698800354,
+    "pressure_hours_mean": 3.9,
+    "pressure_hours_sd": 9.052992138882408,
+    "pressure_hours_max": 46,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_mean": 1.0309946086928778,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.7716206287401768,
+    "depressurized_hours_mean": 3.9
+   }
+  },
+  "dma": {
+   "FEED-01": {
+    "short_hours_mean": 8.9,
+    "short_hours_sd": 17.276863141207087,
+    "short_hours_max": 87,
+    "short_m3_mean": 340.09295367676106,
+    "pressure_hours_mean": 9.233333333333333,
+    "pressure_hours_sd": 17.674243658184892,
+    "pressure_hours_max": 90,
+    "events_mean": 1.5,
+    "min_pressure_mean": 0.695459974261314,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.13620618053450606,
+    "depressurized_hours_mean": 6.8
+   },
+   "FEED-02": {
+    "short_hours_mean": 5.266666666666667,
+    "short_hours_sd": 9.219303420300015,
+    "short_hours_max": 39,
+    "short_m3_mean": 138.37860437784207,
+    "pressure_hours_mean": 5.4,
+    "pressure_hours_sd": 9.62150369398325,
+    "pressure_hours_max": 42,
+    "events_mean": 1.1,
+    "min_pressure_mean": 1.1086693056294872,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.23429841344446456,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "FEED-03": {
+    "short_hours_mean": 5.533333333333333,
+    "short_hours_sd": 9.207726224330425,
+    "short_hours_max": 39,
+    "short_m3_mean": 520.9088715861266,
+    "pressure_hours_mean": 7.3,
+    "pressure_hours_sd": 9.757561170702441,
+    "pressure_hours_max": 42,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_mean": 0.9024958492681627,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.13605969964629328,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "FEED-04": {
+    "short_hours_mean": 7.733333333333333,
+    "short_hours_sd": 10.487876598985876,
+    "short_hours_max": 41,
+    "short_m3_mean": 608.290772151176,
+    "pressure_hours_mean": 6.766666666666667,
+    "pressure_hours_sd": 9.397458285207879,
+    "pressure_hours_max": 36,
+    "events_mean": 1.2333333333333334,
+    "min_pressure_mean": 0.9572480153449956,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.7870771241799632,
+    "depressurized_hours_mean": 6.766666666666667
+   },
+   "FEED-05": {
+    "short_hours_mean": 4.933333333333334,
+    "short_hours_sd": 9.916092420348294,
+    "short_hours_max": 49,
+    "short_m3_mean": 377.63376686955155,
+    "pressure_hours_mean": 3.9,
+    "pressure_hours_sd": 9.052992138882408,
+    "pressure_hours_max": 46,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_mean": 0.938432908225303,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.5950135664172866,
+    "depressurized_hours_mean": 3.9
+   },
+   "FEED-06": {
+    "short_hours_mean": 5.7,
+    "short_hours_sd": 10.22464343306569,
+    "short_hours_max": 49,
+    "short_m3_mean": 477.6380552824632,
+    "pressure_hours_mean": 5.066666666666666,
+    "pressure_hours_sd": 9.212069377844601,
+    "pressure_hours_max": 46,
+    "events_mean": 0.8666666666666667,
+    "min_pressure_mean": 0.7141226364649786,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.3393476727412335,
+    "depressurized_hours_mean": 4.666666666666667
+   },
+   "FEED-07": {
+    "short_hours_mean": 6.1,
+    "short_hours_sd": 10.186101642270543,
+    "short_hours_max": 41,
+    "short_m3_mean": 678.1987297442874,
+    "pressure_hours_mean": 5.133333333333334,
+    "pressure_hours_sd": 8.939550075678056,
+    "pressure_hours_max": 36,
+    "events_mean": 0.9333333333333333,
+    "min_pressure_mean": 0.9358103635721882,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.5514511929553976,
+    "depressurized_hours_mean": 5.133333333333334
+   },
+   "FEED-08": {
+    "short_hours_mean": 5.966666666666667,
+    "short_hours_sd": 9.961537141537054,
+    "short_hours_max": 41,
+    "short_m3_mean": 340.24092706844596,
+    "pressure_hours_mean": 5,
+    "pressure_hours_sd": 8.71397345264107,
+    "pressure_hours_max": 36,
+    "events_mean": 0.9,
+    "min_pressure_mean": 1.117083605802885,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.784477146488074,
+    "depressurized_hours_mean": 5
+   },
+   "FEED-09": {
+    "short_hours_mean": 5.966666666666667,
+    "short_hours_sd": 9.961537141537054,
+    "short_hours_max": 41,
+    "short_m3_mean": 391.2311864467614,
+    "pressure_hours_mean": 5,
+    "pressure_hours_sd": 8.71397345264107,
+    "pressure_hours_max": 36,
+    "events_mean": 0.9,
+    "min_pressure_mean": 1.1159575326009517,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.8729810047922624,
+    "depressurized_hours_mean": 5
+   },
+   "FEED-10": {
+    "short_hours_mean": 6.8,
+    "short_hours_sd": 10.473458518241877,
+    "short_hours_max": 41,
+    "short_m3_mean": 154.25673134672147,
+    "pressure_hours_mean": 5.833333333333333,
+    "pressure_hours_sd": 9.29187219503631,
+    "pressure_hours_max": 36,
+    "events_mean": 1,
+    "min_pressure_mean": 1.4727633978698373,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.7008810990113723,
+    "depressurized_hours_mean": 5.833333333333333
+   },
+   "FEED-11": {
+    "short_hours_mean": 4.933333333333334,
+    "short_hours_sd": 9.916092420348294,
+    "short_hours_max": 49,
+    "short_m3_mean": 261.3489698800354,
+    "pressure_hours_mean": 3.9,
+    "pressure_hours_sd": 9.052992138882408,
+    "pressure_hours_max": 46,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_mean": 1.0309946086928778,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.7716206287401768,
+    "depressurized_hours_mean": 3.9
+   }
+  },
+  "areas": {
+   "AREA-01": {
+    "name_ar": "\u062c\u0627\u0645\u0639\u0629 \u0623\u0633\u064a\u0648\u0637 \u0627\u0644\u062c\u062f\u064a\u062f\u0629 (\u0627\u0644\u062c\u0627\u0645\u0639\u0629 \u0627\u0644\u0623\u0647\u0644\u064a\u0629)",
+    "hayy": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0625\u0642\u0644\u064a\u0645\u064a\u0629",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 37.160546564026795,
+    "pressure_hours_mean": 5.6,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.33219581811250887,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-02": {
+    "name_ar": "\u062c\u0627\u0645\u0639\u0629 \u0633\u0641\u0646\u0643\u0633",
+    "hayy": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0625\u0642\u0644\u064a\u0645\u064a\u0629",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 3.5705863246573792,
+    "pressure_hours_mean": 3.433333333333333,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.8032167066091258,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-03": {
+    "name_ar": "\u0627\u0644\u0642\u0631\u064a\u0629 \u0627\u0644\u0630\u0643\u064a\u0629 / \u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0629",
+    "hayy": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0625\u0642\u0644\u064a\u0645\u064a\u0629",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 16.001516491983068,
+    "pressure_hours_mean": 4.366666666666666,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.9206041735111556,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-04": {
+    "name_ar": "\u0646\u0627\u062f\u064a \u0648\u0627\u062f\u064a \u062f\u062c\u0644\u0629",
+    "hayy": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0625\u0642\u0644\u064a\u0645\u064a\u0629",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 4.893025704160112,
+    "pressure_hours_mean": 3.433333333333333,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.5090125289098024,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-05": {
+    "name_ar": "\u062c\u0627\u0645\u0639\u0629 \u0623\u0633\u064a\u0648\u0637 \u0627\u0644\u062a\u0643\u0646\u0648\u0644\u0648\u062c\u064a\u0629",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-01",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 8.9,
+    "short_m3_mean": 4.521176636766396,
+    "pressure_hours_mean": 8.933333333333334,
+    "events_mean": 1.5,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.33234229900072165,
+    "depressurized_hours_mean": 6.8
+   },
+   "AREA-06": {
+    "name_ar": "\u0627\u0628\u0646\u064a \u0628\u064a\u062a\u0643 1",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 1252,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 45.84085072924653,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.379558040282149,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-07": {
+    "name_ar": "\u0627\u0628\u0646\u064a \u0628\u064a\u062a\u0643 2",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0644\u062b",
+    "feeder": "FEED-11",
+    "zone": 3,
+    "pop": 7066,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 261.3489698800354,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.7716206287401768,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-08": {
+    "name_ar": "\u0627\u0628\u0646\u064a \u0628\u064a\u062a\u0643 3",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-06",
+    "zone": 2,
+    "pop": 545,
+    "short_hours_mean": 5.7,
+    "short_m3_mean": 23.967500981915713,
+    "pressure_hours_mean": 4.666666666666667,
+    "events_mean": 0.8666666666666667,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.025824087372988,
+    "depressurized_hours_mean": 4.666666666666667
+   },
+   "AREA-09": {
+    "name_ar": "\u0627\u0628\u0646\u064a \u0628\u064a\u062a\u0643 4",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0644\u062b",
+    "feeder": "FEED-06",
+    "zone": 2,
+    "pop": 4078,
+    "short_hours_mean": 5.7,
+    "short_m3_mean": 179.5660391026066,
+    "pressure_hours_mean": 4.666666666666667,
+    "events_mean": 0.8666666666666667,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.123892146606096,
+    "depressurized_hours_mean": 4.666666666666667
+   },
+   "AREA-10": {
+    "name_ar": "\u0627\u0628\u0646\u064a \u0628\u064a\u062a\u0643 5",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 2033,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 74.45186446025903,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.5950135664172866,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-11": {
+    "name_ar": "\u0634\u0645\u0627\u0644 \u0627\u0644\u062c\u0627\u0645\u0639\u0629",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0644\u062b",
+    "feeder": "FEED-06",
+    "zone": 2,
+    "pop": 6142,
+    "short_hours_mean": 5.7,
+    "short_m3_mean": 270.4903682244773,
+    "pressure_hours_mean": 5.066666666666666,
+    "events_mean": 0.8666666666666667,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.3393476727412335,
+    "depressurized_hours_mean": 4.666666666666667
+   },
+   "AREA-12": {
+    "name_ar": "\u0634\u0645\u0627\u0644 \u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a (\u0639\u0645\u0627\u0631\u0627\u062a)",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 638,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 23.39464106182237,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.7911496848835022,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-13": {
+    "name_ar": "\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0641\u064a\u0644\u0627\u062a",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 1004,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 36.672680583397224,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.7911496848835022,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-14": {
+    "name_ar": "\u0627\u0644\u0639\u0634\u0631 \u0639\u0645\u0627\u0631\u0627\u062a",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 124,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 3.835074200557925,
+    "pressure_hours_mean": 7.3,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.13605969964629328,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-15": {
+    "name_ar": "\u0639\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a (\u0634\u0645\u0627\u0644)",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0644\u062b",
+    "feeder": "FEED-06",
+    "zone": 2,
+    "pop": 81,
+    "short_hours_mean": 5.7,
+    "short_m3_mean": 3.614146973463481,
+    "pressure_hours_mean": 4.666666666666667,
+    "events_mean": 0.8666666666666667,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.3200282650723114,
+    "depressurized_hours_mean": 4.666666666666667
+   },
+   "AREA-16": {
+    "name_ar": "\u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0639\u0627\u0626\u0644\u064a \u0627\u0644\u0623\u0648\u0644 (\u0628\u064a\u062a \u0627\u0644\u0639\u0627\u0626\u0644\u0629 1)",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 1531,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 55.957452269494034,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.281489981049041,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-17": {
+    "name_ar": "\u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0639\u0627\u0626\u0644\u064a \u0627\u0644\u062b\u0627\u0646\u064a (\u0628\u064a\u062a \u0627\u0644\u0639\u0627\u0626\u0644\u0629 2)",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 1481,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 54.21866137976401,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.0853538625828256,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-18": {
+    "name_ar": "\u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0639\u0627\u0626\u0644\u064a \u0627\u0644\u062b\u0627\u0644\u062b (\u0628\u064a\u062a \u0627\u0644\u0639\u0627\u0626\u0644\u0629 3)",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 924,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 33.82738640020262,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.1834219218159334,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-19": {
+    "name_ar": "\u062d\u064a \u0627\u0644\u0632\u0647\u0648\u0631",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-02",
+    "zone": 1,
+    "pop": 539,
+    "short_hours_mean": 5.266666666666667,
+    "short_m3_mean": 16.12052707104404,
+    "pressure_hours_mean": 4.633333333333334,
+    "events_mean": 1.1,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.6265706503768957,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "AREA-20": {
+    "name_ar": "\u0645\u0646\u0637\u0642\u0629 \u0631\u062c\u0627\u0644 \u0627\u0644\u0623\u0639\u0645\u0627\u0644",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 5709,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 174.69424203231102,
+    "pressure_hours_mean": 5.1,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.5283319365787245,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-21": {
+    "name_ar": "\u0627\u0644\u0645\u062c\u0627\u0648\u0631\u0629 1",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 2833,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 86.75202329537927,
+    "pressure_hours_mean": 4.9,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.6263999958118323,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-22": {
+    "name_ar": "\u0627\u0644\u0645\u062c\u0627\u0648\u0631\u0629 2",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 4.9,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.6263999958118323,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-23": {
+    "name_ar": "\u0627\u0644\u0645\u062c\u0627\u0648\u0631\u0629 3",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 5.1,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.5283319365787245,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-24": {
+    "name_ar": "\u0627\u0644\u0645\u062c\u0627\u0648\u0631\u0629 4",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 5.1,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.5283319365787245,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-25": {
+    "name_ar": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u0639\u0627\u062c\u0644\u0629",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 2988,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 91.51280506158912,
+    "pressure_hours_mean": 4.266666666666667,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.0186722327442634,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-26": {
+    "name_ar": "\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0634\u0628\u0627\u0628",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-02",
+    "zone": 1,
+    "pop": 1227,
+    "short_hours_mean": 5.266666666666667,
+    "short_m3_mean": 36.62583750541206,
+    "pressure_hours_mean": 5.066666666666666,
+    "events_mean": 1.1,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.43043453191068015,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "AREA-27": {
+    "name_ar": "\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0645\u0633\u062a\u0642\u0628\u0644",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-02",
+    "zone": 1,
+    "pop": 1289,
+    "short_hours_mean": 5.266666666666667,
+    "short_m3_mean": 38.431336537369,
+    "pressure_hours_mean": 4.8,
+    "events_mean": 1.1,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.528502591143788,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "AREA-28": {
+    "name_ar": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0625\u0642\u0644\u064a\u0645\u064a\u0629",
+    "hayy": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0625\u0642\u0644\u064a\u0645\u064a\u0629",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 100.76988071810825,
+    "pressure_hours_mean": 5.4,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.43026387734561666,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-29": {
+    "name_ar": "\u0645\u0631\u0643\u0632 \u062e\u062f\u0645\u0627\u062a \u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 0,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 21.339706373959594,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.477626099515257,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-30": {
+    "name_ar": "\u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u062f\u064a\u0646\u0629",
+    "hayy": "\u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u062f\u064a\u0646\u0629",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 0,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 28.927157529145223,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.9872858033497178,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-31": {
+    "name_ar": "\u0647\u0627\u064a\u0628\u0631 \u0628\u0646\u062f\u0629",
+    "hayy": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0625\u0642\u0644\u064a\u0645\u064a\u0629",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 1.1901954415524596,
+    "pressure_hours_mean": 3.433333333333333,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.9012847658422336,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-32": {
+    "name_ar": "\u0645\u0633\u062a\u0634\u0641\u0649 \u0623\u0633\u064a\u0648\u0637 \u0627\u0644\u062c\u062f\u064a\u062f\u0629 \u0627\u0644\u0645\u0631\u0643\u0632\u064a",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-02",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.233333333333333,
+    "short_m3_mean": 0.5146803959566087,
+    "pressure_hours_mean": 4.2,
+    "events_mean": 1.1,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.8227067688431113,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "AREA-33": {
+    "name_ar": "\u0645\u0631\u0643\u0632 \u0634\u0628\u0627\u0628 \u0623\u0633\u064a\u0648\u0637 \u0627\u0644\u062c\u062f\u064a\u062f\u0629",
+    "hayy": "\u0645\u0631\u0643\u0632 \u0627\u0644\u0645\u062f\u064a\u0646\u0629",
+    "feeder": "FEED-05",
+    "zone": 2,
+    "pop": 0,
+    "short_hours_mean": 4.933333333333334,
+    "short_m3_mean": 3.00336608226098,
+    "pressure_hours_mean": 3.9,
+    "events_mean": 0.7333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.9872858033497178,
+    "depressurized_hours_mean": 3.9
+   },
+   "AREA-34": {
+    "name_ar": "\u0645\u0631\u0643\u0632 \u0627\u0644\u0634\u0631\u0637\u0629 \u0627\u0644\u062c\u062f\u064a\u062f",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0646\u064a",
+    "feeder": "FEED-03",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.533333333333333,
+    "short_m3_mean": 0.5289757518010932,
+    "pressure_hours_mean": 4.633333333333334,
+    "events_mean": 1.1333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.8225361142780478,
+    "depressurized_hours_mean": 3.433333333333333
+   },
+   "AREA-35": {
+    "name_ar": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0635\u0646\u0627\u0639\u064a\u0629 \u0627\u0644\u0623\u0648\u0644\u0649",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-02",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.266666666666667,
+    "short_m3_mean": 24.11630849828189,
+    "pressure_hours_mean": 5.4,
+    "events_mean": 1.1,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.23429841344446456,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "AREA-36": {
+    "name_ar": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0635\u0646\u0627\u0639\u064a\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-02",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 5.266666666666667,
+    "short_m3_mean": 22.56873789946166,
+    "pressure_hours_mean": 4.633333333333334,
+    "events_mean": 1.1,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.6265706503768957,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "AREA-37": {
+    "name_ar": "\u0627\u0644\u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0635\u0646\u0627\u0639\u064a\u0629",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-04",
+    "zone": 2,
+    "pop": 0,
+    "short_hours_mean": 7.733333333333333,
+    "short_m3_mean": 106.24064638032063,
+    "pressure_hours_mean": 6.766666666666667,
+    "events_mean": 1.2333333333333334,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.7870771241799632,
+    "depressurized_hours_mean": 6.766666666666667
+   },
+   "AREA-38": {
+    "name_ar": "\u0625\u0633\u0643\u0627\u0646 \u0627\u062c\u062a\u0645\u0627\u0639\u064a 1",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-04",
+    "zone": 2,
+    "pop": 3676,
+    "short_hours_mean": 7.733333333333333,
+    "short_m3_mean": 238.55089728140592,
+    "pressure_hours_mean": 6.766666666666667,
+    "events_mean": 1.2333333333333334,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.885145183413071,
+    "depressurized_hours_mean": 6.766666666666667
+   },
+   "AREA-39": {
+    "name_ar": "\u0625\u0633\u0643\u0627\u0646 \u0627\u062c\u062a\u0645\u0627\u0639\u064a 2",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-10",
+    "zone": 3,
+    "pop": 2740,
+    "short_hours_mean": 6.8,
+    "short_m3_mean": 154.25673134672147,
+    "pressure_hours_mean": 5.833333333333333,
+    "events_mean": 1,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.7008810990113723,
+    "depressurized_hours_mean": 5.833333333333333
+   },
+   "AREA-40": {
+    "name_ar": "\u0625\u0633\u0643\u0627\u0646 \u0627\u062c\u062a\u0645\u0627\u0639\u064a 3",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-09",
+    "zone": 3,
+    "pop": 4686,
+    "short_hours_mean": 5.966666666666667,
+    "short_m3_mean": 235.69452376165248,
+    "pressure_hours_mean": 5,
+    "events_mean": 0.9,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.8729810047922624,
+    "depressurized_hours_mean": 5
+   },
+   "AREA-41": {
+    "name_ar": "\u0625\u0633\u0643\u0627\u0646 \u0627\u062c\u062a\u0645\u0627\u0639\u064a 4",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-01",
+    "zone": 1,
+    "pop": 2498,
+    "short_hours_mean": 8.9,
+    "short_m3_mean": 145.18000533616538,
+    "pressure_hours_mean": 8.166666666666666,
+    "events_mean": 1.5,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.7246145359331528,
+    "depressurized_hours_mean": 6.8
+   },
+   "AREA-42": {
+    "name_ar": "\u0625\u0633\u0643\u0627\u0646 \u0627\u062c\u062a\u0645\u0627\u0639\u064a 5",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-01",
+    "zone": 1,
+    "pop": 3143,
+    "short_hours_mean": 8.9,
+    "short_m3_mean": 182.60530082939832,
+    "pressure_hours_mean": 9.233333333333333,
+    "events_mean": 1.5,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.13620618053450606,
+    "depressurized_hours_mean": 6.8
+   },
+   "AREA-43": {
+    "name_ar": "\u0625\u0633\u0643\u0627\u0646 \u0627\u062c\u062a\u0645\u0627\u0639\u064a 6",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-04",
+    "zone": 2,
+    "pop": 4060,
+    "short_hours_mean": 7.733333333333333,
+    "short_m3_mean": 263.49922848944954,
+    "pressure_hours_mean": 6.766666666666667,
+    "events_mean": 1.2333333333333334,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.7870771241799632,
+    "depressurized_hours_mean": 6.766666666666667
+   },
+   "AREA-44": {
+    "name_ar": "\u0627\u0644\u062a\u0648\u0633\u0639\u0627\u062a \u0627\u0644\u062c\u0646\u0648\u0628\u064a\u0629 \u0627\u0644\u0634\u0631\u0642\u064a\u0629 1",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-09",
+    "zone": 3,
+    "pop": 669,
+    "short_hours_mean": 5.966666666666667,
+    "short_m3_mean": 33.67064625166464,
+    "pressure_hours_mean": 5,
+    "events_mean": 0.9,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.2652532417246936,
+    "depressurized_hours_mean": 5
+   },
+   "AREA-45": {
+    "name_ar": "\u0627\u0644\u062a\u0648\u0633\u0639\u0627\u062a \u0627\u0644\u062c\u0646\u0648\u0628\u064a\u0629 \u0627\u0644\u0634\u0631\u0642\u064a\u0629 2",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-09",
+    "zone": 3,
+    "pop": 899,
+    "short_hours_mean": 5.966666666666667,
+    "short_m3_mean": 45.18383496997578,
+    "pressure_hours_mean": 5,
+    "events_mean": 0.9,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.3633213009578014,
+    "depressurized_hours_mean": 5
+   },
+   "AREA-46": {
+    "name_ar": "\u0627\u0644\u062a\u0648\u0633\u0639\u0627\u062a \u0627\u0644\u062c\u0646\u0648\u0628\u064a\u0629 \u0627\u0644\u0634\u0631\u0642\u064a\u0629 3",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-07",
+    "zone": 3,
+    "pop": 2684,
+    "short_hours_mean": 6.1,
+    "short_m3_mean": 138.53993788526398,
+    "pressure_hours_mean": 5.133333333333334,
+    "events_mean": 0.9333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.7475873114216132,
+    "depressurized_hours_mean": 5.133333333333334
+   },
+   "AREA-47": {
+    "name_ar": "\u0627\u0644\u062a\u0648\u0633\u0639\u0627\u062a \u0627\u0644\u062c\u0646\u0648\u0628\u064a\u0629 \u0627\u0644\u0634\u0631\u0642\u064a\u0629 4",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-09",
+    "zone": 3,
+    "pop": 502,
+    "short_hours_mean": 5.966666666666667,
+    "short_m3_mean": 25.198677194794183,
+    "pressure_hours_mean": 5,
+    "events_mean": 0.9,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.6575254786571247,
+    "depressurized_hours_mean": 5
+   },
+   "AREA-48": {
+    "name_ar": "\u0627\u0644\u062a\u0648\u0633\u0639\u0627\u062a \u0627\u0644\u062c\u0646\u0648\u0628\u064a\u0629 \u0627\u0644\u0634\u0631\u0642\u064a\u0629 5",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-09",
+    "zone": 3,
+    "pop": 1023,
+    "short_hours_mean": 5.966666666666667,
+    "short_m3_mean": 51.48350426867433,
+    "pressure_hours_mean": 5,
+    "events_mean": 0.9,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.461389360190909,
+    "depressurized_hours_mean": 5
+   },
+   "AREA-49": {
+    "name_ar": "\u0627\u0644\u0631\u062d\u0627\u0628",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-08",
+    "zone": 3,
+    "pop": 6830,
+    "short_hours_mean": 5.966666666666667,
+    "short_m3_mean": 340.24092706844596,
+    "pressure_hours_mean": 5,
+    "events_mean": 0.9,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.784477146488074,
+    "depressurized_hours_mean": 5
+   },
+   "AREA-50": {
+    "name_ar": "\u0628\u064a\u062a \u0627\u0644\u0648\u0637\u0646",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-07",
+    "zone": 3,
+    "pop": 2219,
+    "short_hours_mean": 6.1,
+    "short_m3_mean": 114.6691273317644,
+    "pressure_hours_mean": 5.133333333333334,
+    "events_mean": 0.9333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.845655370654721,
+    "depressurized_hours_mean": 5.133333333333334
+   },
+   "AREA-51": {
+    "name_ar": "\u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0645\u062a\u0645\u064a\u0632",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-07",
+    "zone": 3,
+    "pop": 8231,
+    "short_hours_mean": 6.1,
+    "short_m3_mean": 424.98966452725904,
+    "pressure_hours_mean": 5.133333333333334,
+    "events_mean": 0.9333333333333333,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.5514511929553976,
+    "depressurized_hours_mean": 5.133333333333334
+   },
+   "AREA-53": {
+    "name_ar": "\u0643\u0645\u0628\u0648\u0646\u062f \u0627\u0644\u0642\u0636\u0627\u0629",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-01",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 8.9,
+    "short_m3_mean": 3.7676471973053296,
+    "pressure_hours_mean": 7.266666666666667,
+    "events_mean": 1.5,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.2149548320986918,
+    "depressurized_hours_mean": 6.8
+   },
+   "AREA-54": {
+    "name_ar": "\u0643\u0645\u0628\u0648\u0646\u062f \u062f\u0631\u0629 \u0623\u0633\u064a\u0648\u0637",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-01",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 8.9,
+    "short_m3_mean": 4.018823677125685,
+    "pressure_hours_mean": 7.833333333333333,
+    "events_mean": 1.5,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.8226825951662606,
+    "depressurized_hours_mean": 6.8
+   },
+   "AREA-NP-HUR": {
+    "name_ar": "\u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u062d\u0631",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-02",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 4.8,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.528502591143788,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "AREA-NP-MUTAWWAR": {
+    "name_ar": "\u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0645\u0637\u0648\u0631",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-02",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 4.633333333333334,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.6265706503768957,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "AREA-NP-QAWMY": {
+    "name_ar": "\u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0642\u0648\u0645\u064a",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u0623\u0648\u0644",
+    "feeder": "FEED-02",
+    "zone": 1,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 4.633333333333334,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 0.6265706503768957,
+    "depressurized_hours_mean": 3.1666666666666665
+   },
+   "AREA-NP-42EMARA": {
+    "name_ar": "42 \u0639\u0645\u0627\u0631\u0629",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0644\u062b",
+    "feeder": "FEED-06",
+    "zone": 2,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 4.666666666666667,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.3200282650723114,
+    "depressurized_hours_mean": 4.666666666666667
+   },
+   "AREA-NP-MADKHAL": {
+    "name_ar": "\u0645\u062f\u062e\u0644 \u0634\u0645\u0627\u0644 \u0627\u0644\u062c\u0627\u0645\u0639\u0629",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062b\u0627\u0644\u062b",
+    "feeder": "FEED-06",
+    "zone": 2,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 5.066666666666666,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.3393476727412335,
+    "depressurized_hours_mean": 4.666666666666667
+   },
+   "AREA-NP-NWEXT": {
+    "name_ar": "\u0627\u0644\u062a\u0648\u0633\u0639\u0627\u062a \u0627\u0644\u0634\u0645\u0627\u0644\u064a\u0629 \u0627\u0644\u063a\u0631\u0628\u064a\u0629",
+    "hayy": "\u0627\u0644\u062d\u064a \u0627\u0644\u062e\u0627\u0645\u0633",
+    "feeder": "FEED-06",
+    "zone": 2,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 5.066666666666666,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.3393476727412335,
+    "depressurized_hours_mean": 4.666666666666667
+   },
+   "AREA-NP-EIMARAT": {
+    "name_ar": "\u0639\u0645\u0627\u0631\u0627\u062a \u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-08",
+    "zone": 3,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 5,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 1.784477146488074,
+    "depressurized_hours_mean": 5
+   },
+   "AREA-NP-QETA": {
+    "name_ar": "\u0642\u0637\u0639 \u0627\u0644\u0625\u0633\u0643\u0627\u0646 \u0627\u0644\u0627\u062c\u062a\u0645\u0627\u0639\u064a",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-09",
+    "zone": 3,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 5,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.6575254786571247,
+    "depressurized_hours_mean": 5
+   },
+   "AREA-NP-MAQABER": {
+    "name_ar": "\u0627\u0644\u0645\u0642\u0627\u0628\u0631",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-04",
+    "zone": 2,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 6.766666666666667,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.7870771241799632,
+    "depressurized_hours_mean": 6.766666666666667
+   },
+   "AREA-NP-KHADAMAT2": {
+    "name_ar": "\u0645\u0631\u0643\u0632 \u0627\u0644\u062e\u062f\u0645\u0629 \u0627\u0644\u0631\u0626\u064a\u0633\u064a",
+    "hayy": "\u0627\u0644\u0645\u0631\u062d\u0644\u0629 \u0627\u0644\u062b\u0627\u0646\u064a\u0629",
+    "feeder": "FEED-09",
+    "zone": 3,
+    "pop": 0,
+    "short_hours_mean": 0,
+    "short_m3_mean": 0.0,
+    "pressure_hours_mean": 5,
+    "events_mean": 0,
+    "min_pressure_worst": 0.0,
+    "min_operating_pressure_worst": 2.6575254786571247,
+    "depressurized_hours_mean": 5
+   }
+  },
+  "tanks": {
+   "PLANT": {
+    "cap": 6000.0,
+    "dead": 228.0,
+    "min_mean": 568.270717408014,
+    "min_worst": 228.0,
+    "hours_at_dead_mean": 8.733333333333333,
+    "pct_empty_years": 0.8333333333333334
+   },
+   "T-RN": {
+    "cap": 3000.0,
+    "dead": 168.0,
+    "min_mean": 561.463517827686,
+    "min_worst": 168.0,
+    "hours_at_dead_mean": 4.966666666666667,
+    "pct_empty_years": 0.4666666666666667
+   },
+   "T-RH": {
+    "cap": 3000.0,
+    "dead": 168.0,
+    "min_mean": 273.5261311324318,
+    "min_worst": 168.0,
+    "hours_at_dead_mean": 6,
+    "pct_empty_years": 0.43333333333333335
+   },
+   "T-Z1": {
+    "cap": 2000.0,
+    "dead": 148.0,
+    "min_mean": 148.0,
+    "min_worst": 148.0,
+    "hours_at_dead_mean": 29.2,
+    "pct_empty_years": 1.0
+   },
+   "T-RE": {
+    "cap": 750.0,
+    "dead": 123.0,
+    "min_mean": 600.0,
+    "min_worst": 600.0,
+    "hours_at_dead_mean": 0,
+    "pct_empty_years": 0.0
+   },
+   "T-E1": {
+    "cap": 1000.0,
+    "dead": 128.0,
+    "min_mean": 800.0,
+    "min_worst": 800.0,
+    "hours_at_dead_mean": 0,
+    "pct_empty_years": 0.0
+   }
+  },
+  "zone_empty_hours": {
+   "Z1": {
+    "mean": 29.2,
+    "max": 65
+   },
+   "RN": {
+    "mean": 4.966666666666667,
+    "max": 49
+   },
+   "RH": {
+    "mean": 6,
+    "max": 41
+   }
+  },
+  "qr_sim": {
+   "RN": {
+    "cycles_total": 26821,
+    "stockout_cycles": 18,
+    "stockout_frac": 0.0006711159166324894,
+    "cycle_mean": 6.119302117095373,
+    "drawdown_mean": 6.119302117095373,
+    "start_level_mean": 1747.2785793967782,
+    "start_level_sd": 143.61402603080242,
+    "cycles_per_year": 894.0333333333333
+   },
+   "RH": {
+    "cycles_total": 32572,
+    "stockout_cycles": 27,
+    "stockout_frac": 0.0008289328257398993,
+    "cycle_mean": 4.63474874943156,
+    "drawdown_mean": 4.63474874943156,
+    "start_level_mean": 1683.0557341397787,
+    "start_level_sd": 399.16054969617096,
+    "cycles_per_year": 1085.7333333333333
+   },
+   "Z1": {
+    "cycles_total": 11640,
+    "stockout_cycles": 702,
+    "stockout_frac": 0.060309278350515465,
+    "cycle_mean": 12.96091826197474,
+    "drawdown_mean": 12.96091826197474,
+    "start_level_mean": 1393.9548588975424,
+    "start_level_sd": 53.423272425513595,
+    "cycles_per_year": 388.0
+   }
+  },
+  "availability_sim": {
+   "P-01": 0.9999581430745814,
+   "P-02": 0.9999885844748858,
+   "P-03": 1.0,
+   "P-04": 1.0,
+   "P-05": 1.0,
+   "MAN-01": 0.9999885844748858,
+   "T1-A": 0.999855403348554,
+   "T1-B": 0.9997716894977169,
+   "M500": 0.9992770167427701,
+   "H900": 0.9993226788432268,
+   "FEED-01": 0.9995852359208524,
+   "FEED-02": 1.0,
+   "FEED-03": 0.9999695585996956,
+   "FEED-04": 0.9997983257229832,
+   "FEED-05": 1.0,
+   "FEED-06": 0.9999124809741248,
+   "FEED-07": 0.9999847792998477,
+   "FEED-08": 1.0,
+   "FEED-09": 1.0,
+   "FEED-10": 0.9999048706240488,
+   "FEED-11": 1.0
+  },
+  "hours_total": 262800,
+  "cap_bound_hours": {
+   "RN": 0,
+   "RH": 0,
+   "Z1": 0
+  },
+  "pump_group_cycles": {
+   "P-01": 1.7,
+   "P-02": 0.5666666666666667,
+   "P-03": 0.7666666666666667,
+   "P-04": 0.5666666666666667,
+   "P-05": 518.9
+  },
+  "prv_discrete_cycles": {
+   "PRV-02": 0.0,
+   "PRV-03": 0.0,
+   "PRV-04": 0.0,
+   "PRV-05": 0.0,
+   "PRV-06": 0.0
+  },
+  "hist_dmas_short": [
+   262244,
+   222,
+   0,
+   155,
+   0,
+   89,
+   0,
+   0,
+   29,
+   0,
+   0,
+   61
+  ],
+  "blocks": [
+   {
+    "block": 0,
+    "mean_short": 2.066666666666667,
+    "mean_level": 12865.829174996483
+   },
+   {
+    "block": 1,
+    "mean_short": 0.5666666666666667,
+    "mean_level": 12976.673325121546
+   },
+   {
+    "block": 2,
+    "mean_short": 1.3,
+    "mean_level": 12971.403188295253
+   },
+   {
+    "block": 3,
+    "mean_short": 1.1333333333333333,
+    "mean_level": 12968.522645742476
+   },
+   {
+    "block": 4,
+    "mean_short": 1.6333333333333333,
+    "mean_level": 12960.060796206762
+   },
+   {
+    "block": 5,
+    "mean_short": 1.6,
+    "mean_level": 12945.688076858374
+   },
+   {
+    "block": 6,
+    "mean_short": 1.8666666666666667,
+    "mean_level": 12959.2195573495
+   },
+   {
+    "block": 7,
+    "mean_short": 1.3,
+    "mean_level": 12961.132599190645
+   },
+   {
+    "block": 8,
+    "mean_short": 0.5666666666666667,
+    "mean_level": 12947.729374489189
+   },
+   {
+    "block": 9,
+    "mean_short": 1.6666666666666667,
+    "mean_level": 12974.330268348249
+   },
+   {
+    "block": 10,
+    "mean_short": 1.7666666666666666,
+    "mean_level": 12947.476600433281
+   },
+   {
+    "block": 11,
+    "mean_short": 0.4,
+    "mean_level": 12983.006919707936
+   },
+   {
+    "block": 12,
+    "mean_short": 4.433333333333334,
+    "mean_level": 12970.33870228411
+   }
+  ],
+  "n_reps": 30,
+  "hours_per_rep": 8760,
+  "warmup_h": 720
+ },
+ "sensitivity_break": [
+  {
+   "label": "break x1.0",
+   "kw": {
+    "break_scale": 1.0
+   },
+   "n": 10,
+   "shortage_hours_mean": 18.1,
+   "shortage_hours_sd": 15.049584711878264,
+   "shortage_m3_mean": 4678.178983075132,
+   "pressure_hours_mean": 65.7,
+   "shortage_dmas_mean": 6.8,
+   "plant_out_mean": 40.367389039897084,
+   "breaks_mean": 3.9
+  },
+  {
+   "label": "break x2.0",
+   "kw": {
+    "break_scale": 2.0
+   },
+   "n": 10,
+   "shortage_hours_mean": 24.1,
+   "shortage_hours_sd": 16.813387523042465,
+   "shortage_m3_mean": 5097.96493737971,
+   "pressure_hours_mean": 81.2,
+   "shortage_dmas_mean": 8,
+   "plant_out_mean": 36.72394374025573,
+   "breaks_mean": 7.1
+  },
+  {
+   "label": "break x3.0",
+   "kw": {
+    "break_scale": 3.0
+   },
+   "n": 10,
+   "shortage_hours_mean": 32.7,
+   "shortage_hours_sd": 16.73349933516597,
+   "shortage_m3_mean": 3310.095844738163,
+   "pressure_hours_mean": 51.2,
+   "shortage_dmas_mean": 7.5,
+   "plant_out_mean": 26.27031551231424,
+   "breaks_mean": 9.8
+  },
+  {
+   "label": "break x4.0",
+   "kw": {
+    "break_scale": 4.0
+   },
+   "n": 10,
+   "shortage_hours_mean": 29.5,
+   "shortage_hours_sd": 10.947602477255009,
+   "shortage_m3_mean": 4270.511767060547,
+   "pressure_hours_mean": 59.7,
+   "shortage_dmas_mean": 7.8,
+   "plant_out_mean": 25.4589411336909,
+   "breaks_mean": 12.2
+  }
+ ],
+ "sensitivity_pop": [
+  {
+   "label": "pop 85344",
+   "kw": {
+    "pop_scale": 1.0
+   },
+   "n": 10,
+   "shortage_hours_mean": 18.1,
+   "shortage_hours_sd": 15.049584711878264,
+   "shortage_m3_mean": 4678.178983075132,
+   "pressure_hours_mean": 65.7,
+   "shortage_dmas_mean": 6.8,
+   "plant_out_mean": 40.367389039897084,
+   "breaks_mean": 3.9
+  },
+  {
+   "label": "pop 110000",
+   "kw": {
+    "pop_scale": 1.2889013873265842
+   },
+   "n": 10,
+   "shortage_hours_mean": 59.1,
+   "shortage_hours_sd": 21.021179795625173,
+   "shortage_m3_mean": 15680.480855496238,
+   "pressure_hours_mean": 344.6,
+   "shortage_dmas_mean": 10.6,
+   "plant_out_mean": 40.367389039897084,
+   "breaks_mean": 3.9
+  },
+  {
+   "label": "pop 135000",
+   "kw": {
+    "pop_scale": 1.5818335208098988
+   },
+   "n": 10,
+   "shortage_hours_mean": 1291.6,
+   "shortage_hours_sd": 77.8745144447142,
+   "shortage_m3_mean": 272033.897245869,
+   "pressure_hours_mean": 2185.3,
+   "shortage_dmas_mean": 11,
+   "plant_out_mean": 40.367389039897084,
+   "breaks_mean": 3.9
+  },
+  {
+   "label": "pop 155000",
+   "kw": {
+    "pop_scale": 1.8161792275965505
+   },
+   "n": 10,
+   "shortage_hours_mean": 3334.5,
+   "shortage_hours_sd": 101.26623326657312,
+   "shortage_m3_mean": 966077.4743555137,
+   "pressure_hours_mean": 4697.8,
+   "shortage_dmas_mean": 10.8,
+   "plant_out_mean": 40.367389039897084,
+   "breaks_mean": 3.9
+  },
+  {
+   "label": "pop 175000",
+   "kw": {
+    "pop_scale": 2.050524934383202
+   },
+   "n": 10,
+   "shortage_hours_mean": 4707.8,
+   "shortage_hours_sd": 68.16274642354135,
+   "shortage_m3_mean": 1986649.9413845418,
+   "pressure_hours_mean": 7002.9,
+   "shortage_dmas_mean": 11,
+   "plant_out_mean": 40.367389039897084,
+   "breaks_mean": 3.9
+  }
+ ],
+ "sensitivity_pump": [
+  {
+   "label": "unit lost P-01",
+   "kw": {
+    "lost_pump_group": "P-01"
+   },
+   "n": 10,
+   "shortage_hours_mean": 16.8,
+   "shortage_hours_sd": 10.486181383134664,
+   "shortage_m3_mean": 3448.127503626866,
+   "pressure_hours_mean": 51.3,
+   "shortage_dmas_mean": 8.8,
+   "plant_out_mean": 31.788589260295353,
+   "breaks_mean": 1.9
+  },
+  {
+   "label": "unit lost P-02",
+   "kw": {
+    "lost_pump_group": "P-02"
+   },
+   "n": 10,
+   "shortage_hours_mean": 16.8,
+   "shortage_hours_sd": 10.486181383134664,
+   "shortage_m3_mean": 3448.127503626866,
+   "pressure_hours_mean": 51.3,
+   "shortage_dmas_mean": 8.8,
+   "plant_out_mean": 31.788589260295353,
+   "breaks_mean": 1.9
+  },
+  {
+   "label": "unit lost P-03",
+   "kw": {
+    "lost_pump_group": "P-03"
+   },
+   "n": 10,
+   "shortage_hours_mean": 16.8,
+   "shortage_hours_sd": 10.486181383134664,
+   "shortage_m3_mean": 3448.127503626866,
+   "pressure_hours_mean": 51.3,
+   "shortage_dmas_mean": 8.8,
+   "plant_out_mean": 31.788589260295353,
+   "breaks_mean": 1.9
+  }
+ ],
+ "variant": [
+  {
+   "label": "FEED-01 on T-RH",
+   "kw": {
+    "feed01_on_rh": true
+   },
+   "n": 10,
+   "shortage_hours_mean": 25.1,
+   "shortage_hours_sd": 15.820556248122251,
+   "shortage_m3_mean": 6350.891230421497,
+   "pressure_hours_mean": 73.9,
+   "shortage_dmas_mean": 8.7,
+   "plant_out_mean": 40.367389039897084,
+   "breaks_mean": 3.9
+  }
+ ],
+ "validation": [
+  {
+   "item": "Availability, M500 (single main, no redundancy)",
+   "analytic": 0.9994579480892153,
+   "unit": "-",
+   "sim_key": "M500",
+   "note": "MTTF 11063 h (0.79 breaks/yr), MTTR 6 h",
+   "simulated": 0.9992770167427701,
+   "pct_error": -0.018102947381733667,
+   "analytic_unavail_h_yr": 4.748374738474088,
+   "sim_unavail_h_yr": 6.333333333333564
+  },
+  {
+   "item": "Availability, H900 (single main, no redundancy)",
+   "analytic": 0.9995962179003638,
+   "unit": "-",
+   "sim_key": "H900",
+   "note": "MTTF 14853 h (0.59 breaks/yr), MTTR 6 h",
+   "simulated": 0.9993226788432268,
+   "pct_error": -0.02736495519276485,
+   "analytic_unavail_h_yr": 3.5371311928131766,
+   "sim_unavail_h_yr": 5.933333333333355
+  },
+  {
+   "item": "Availability, T1-A (single main, no redundancy)",
+   "analytic": 0.9998655865625516,
+   "unit": "-",
+   "sim_key": "T1-A",
+   "note": "MTTF 44632 h (0.20 breaks/yr), MTTR 6 h",
+   "simulated": 0.999855403348554,
+   "pct_error": -0.001018458294239663,
+   "analytic_unavail_h_yr": 1.1774617120475916,
+   "sim_unavail_h_yr": 1.2666666666665183
+  },
+  {
+   "item": "Availability, T1 (2x600 in parallel, 1 required)",
+   "analytic": 0.9999999819330279,
+   "unit": "-",
+   "sim_key": "T1-PAIR",
+   "note": "2 identical lines, each A=0.999866",
+   "simulated": 0.9999581430745814,
+   "pct_error": -0.004183885920234281,
+   "analytic_unavail_h_yr": 0.00015826667595142396,
+   "sim_unavail_h_yr": 0.3666666666667773
+  },
+  {
+   "item": "Availability, P-01 (4 units, 3 required)",
+   "analytic": 0.999976159282679,
+   "unit": "-",
+   "sim_key": "P-01",
+   "note": "unit A = 0.998004 (MTTF 4000 h, MTTR 8 h)",
+   "simulated": 0.9999581430745814,
+   "pct_error": -0.0018016637627169035,
+   "analytic_unavail_h_yr": 0.20884468373176368,
+   "sim_unavail_h_yr": 0.3666666666667773
+  },
+  {
+   "item": "Availability, P-02 (3 units, 2 required)",
+   "analytic": 0.9999880637607658,
+   "unit": "-",
+   "sim_key": "P-02",
+   "note": "unit A = 0.998004 (MTTF 4000 h, MTTR 8 h)",
+   "simulated": 0.9999885844748858,
+   "pct_error": 5.2072033548722806e-05,
+   "analytic_unavail_h_yr": 0.10456145569188724,
+   "sim_unavail_h_yr": 0.10000000000029541
+  },
+  {
+   "item": "Availability, P-03 (3 units, 2 required)",
+   "analytic": 0.9999880637607658,
+   "unit": "-",
+   "sim_key": "P-03",
+   "note": "unit A = 0.998004 (MTTF 4000 h, MTTR 8 h)",
+   "simulated": 1.0,
+   "pct_error": 0.0011936381709741382,
+   "analytic_unavail_h_yr": 0.10456145569188724,
+   "sim_unavail_h_yr": 0.0
+  },
+  {
+   "item": "Availability, P-04 (2 units, 1 required)",
+   "analytic": 0.9999960159521276,
+   "unit": "-",
+   "sim_key": "P-04",
+   "note": "unit A = 0.998004 (MTTF 4000 h, MTTR 8 h)",
+   "simulated": 1.0,
+   "pct_error": 0.00039840637450858416,
+   "analytic_unavail_h_yr": 0.034900259362093955,
+   "sim_unavail_h_yr": 0.0
+  },
+  {
+   "item": "Availability, P-05 (2 units, 1 required)",
+   "analytic": 0.9999960159521276,
+   "unit": "-",
+   "sim_key": "P-05",
+   "note": "unit A = 0.998004 (MTTF 4000 h, MTTR 8 h)",
+   "simulated": 1.0,
+   "pct_error": 0.00039840637450858416,
+   "analytic_unavail_h_yr": 0.034900259362093955,
+   "sim_unavail_h_yr": 0.0
+  },
+  {
+   "item": "Availability, treatment plant",
+   "analytic": 0.9966777408637874,
+   "unit": "-",
+   "sim_key": "PLANT",
+   "note": "MTBF 1500 h, MTTR 5 h",
+   "simulated": 0.9966412531079553,
+   "pct_error": -0.003660938168486672,
+   "analytic_unavail_h_yr": 29.10299003322278,
+   "sim_unavail_h_yr": 29.422622774311918
+  },
+  {
+   "item": "Drawdown time, T-RN (top to reorder)",
+   "analytic": 4.258634443949828,
+   "unit": "h",
+   "sim_key": "DRAW-RN",
+   "note": "Q=1002 m3 / 235 m3/h",
+   "simulated": 6.119302117095373,
+   "pct_error": 43.69165040190207
+  },
+  {
+   "item": "Cycle length, T-RN (drawdown + refill)",
+   "analytic": 5.473240443065049,
+   "unit": "h",
+   "sim_key": "CYC-RN",
+   "note": "refill at design trunk capacity 295 L/s less mean demand",
+   "simulated": 6.119302117095373,
+   "pct_error": 11.804006799096971
+  },
+  {
+   "item": "Reorder point R, T-RN",
+   "analytic": 1937.9603498763813,
+   "unit": "m3",
+   "sim_key": "R-RN",
+   "note": "dead 168 + d*L + 1.645*sd*sqrt(L), L=6 h",
+   "simulated": 1747.2785793967782,
+   "pct_error": -9.839301949173846
+  },
+  {
+   "item": "Drawdown time, T-RH (top to reorder)",
+   "analytic": 2.2581111351976295,
+   "unit": "h",
+   "sim_key": "DRAW-RH",
+   "note": "Q=750 m3 / 332 m3/h",
+   "simulated": 4.63474874943156,
+   "pct_error": 105.24892141882675
+  },
+  {
+   "item": "Cycle length, T-RH (drawdown + refill)",
+   "analytic": 2.499797482022834,
+   "unit": "h",
+   "sim_key": "CYC-RH",
+   "note": "refill at design trunk capacity 954 L/s less mean demand",
+   "simulated": 4.63474874943156,
+   "pct_error": 85.40496911298288
+  },
+  {
+   "item": "Reorder point R, T-RH",
+   "analytic": 2666.4171034209753,
+   "unit": "m3",
+   "sim_key": "R-RH",
+   "note": "dead 168 + d*L + 1.645*sd*sqrt(L), L=6 h",
+   "simulated": 1683.0557341397787,
+   "pct_error": -36.87950276119808
+  },
+  {
+   "item": "Stock-out risk per inlet cycle, nominal (z=1.645)",
+   "analytic": 0.05,
+   "unit": "-",
+   "sim_key": "STOCKOUT",
+   "note": "normal demand during lead time only",
+   "simulated": 0.0007500243711861944,
+   "pct_error": -98.49995125762761
+  }
+ ],
+ "sensitivity_power": [
+  {
+   "label": "power outage 4-16 h, no standby generation",
+   "kw": {
+    "plant_outage_hours": [
+     4.0,
+     16.0
+    ]
+   },
+   "n": 10,
+   "shortage_hours_mean": 28,
+   "shortage_hours_sd": 20.813457185196313,
+   "shortage_m3_mean": 8125.192582739772,
+   "pressure_hours_mean": 129,
+   "shortage_dmas_mean": 8.9,
+   "plant_out_mean": 72.26986062497159,
+   "breaks_mean": 4
+  }
+ ],
+ "attribution": [
+  {
+   "label": "no plant outages",
+   "kw": {
+    "disable": [
+     "plant"
+    ]
+   },
+   "n": 10,
+   "shortage_hours_mean": 5.5,
+   "shortage_hours_sd": 7.990619500389191,
+   "shortage_m3_mean": 631.7922536421772,
+   "pressure_hours_mean": 9.9,
+   "shortage_dmas_mean": 2.6,
+   "plant_out_mean": 0.0,
+   "breaks_mean": 1.9
+  },
+  {
+   "label": "no pipe breaks",
+   "kw": {
+    "disable": [
+     "breaks"
+    ]
+   },
+   "n": 10,
+   "shortage_hours_mean": 4,
+   "shortage_hours_sd": 6.276941930590087,
+   "shortage_m3_mean": 1672.9803746129987,
+   "pressure_hours_mean": 26.9,
+   "shortage_dmas_mean": 4.1,
+   "plant_out_mean": 30.03966646657576,
+   "breaks_mean": 0
+  },
+  {
+   "label": "no pump unit failures",
+   "kw": {
+    "disable": [
+     "pumps"
+    ]
+   },
+   "n": 10,
+   "shortage_hours_mean": 13.1,
+   "shortage_hours_sd": 9.627564593395363,
+   "shortage_m3_mean": 3573.8528605359743,
+   "pressure_hours_mean": 59.7,
+   "shortage_dmas_mean": 7.5,
+   "plant_out_mean": 35.21143389604315,
+   "breaks_mean": 3.3
+  }
+ ],
+ "assumptions": {
+  "tank_depth_m": {
+   "PLANT": 4.0,
+   "T-RN": 4.0,
+   "T-RH": 4.0,
+   "T-Z1": 4.0,
+   "T-RE": 3.0,
+   "T-E1": 4.0
+  },
+  "break_rate_ductile_per_km_yr": 0.095,
+  "break_rate_pe_per_km_yr": 0.007,
+  "break_repair_mean_h": 6.0,
+  "n_repair_crews": 2,
+  "pump_mttf_h": 4000.0,
+  "pump_mttr_h": 8.0,
+  "plant_mtbf_h": 1500.0,
+  "plant_mttr_h": 5.0,
+  "plant_power_outage_h": null,
+  "day_factor_sd": 0.12,
+  "day_factor_clip": [
+   0.8,
+   1.35
+  ],
+  "hour_noise_sigma": 0.1,
+  "pump_shutoff_factor": 1.3,
+  "dead_storage_frac": 0.02,
+  "tz1_outlet_ls": 68.0,
+  "plant_outlet_hgl": 131.4,
+  "valve_deadband_min_frac": 0.25,
+  "valve_close_frac": 0.98,
+  "valve_min_open_h": 4.0,
+  "valve_min_close_h": 4.0,
+  "pump_min_run_h": 2.0,
+  "pump_min_stop_h": 2.0
+ },
+ "qr_setpoints": {
+  "RN": {
+   "dbar": 65.36,
+   "L_h": 6.0,
+   "L_eff_h": 7.0,
+   "R_reliability": 1937.9603498763813,
+   "R_op": 1937.9603498763813,
+   "cap": 3000.0,
+   "tank": "T-RN",
+   "pump": "P-02",
+   "q_refill": 1002.0396501236187,
+   "source": "M500"
+  },
+  "RH": {
+   "dbar": 92.26,
+   "L_h": 6.0,
+   "L_eff_h": 7.0,
+   "R_reliability": 2666.4171034209753,
+   "R_op": 2190.0,
+   "cap": 3000.0,
+   "tank": "T-RH",
+   "pump": "P-03",
+   "q_refill": 750.0,
+   "source": "H900"
+  },
+  "Z1": {
+   "dbar": 63.660000000000004,
+   "L_h": 8.0,
+   "L_eff_h": 9.0,
+   "R_reliability": 2346.3020272000003,
+   "R_op": 1460.0,
+   "cap": 2000.0,
+   "tank": "T-Z1",
+   "pump": "P-05",
+   "q_refill": 500.0,
+   "source": "P-05"
+  }
+ },
+ "design_p": {
+  "pop": 85344,
+  "lpc": 200,
+  "kmax": 1.3,
+  "kph": 1.8,
+  "plant_m3d": 35000,
+  "plant_ls": 405,
+  "units": 12736,
+  "units_under": 7584,
+  "ppu": 4.2,
+  "zone_hgl": {
+   "1": 124,
+   "2": 136,
+   "3": 148
+  },
+  "nonres": 0.12,
+  "c": 130,
+  "dma_count": 11,
+  "zone_bands": {
+   "1": "\u0623\u0639\u0644\u0649 \u0623\u0631\u0636 \u226494 \u0645",
+   "2": "94\u2013106 \u0645",
+   "3": ">106 \u0645"
+  },
+  "design_criteria": {
+   "v_max": "1.5 \u0645/\u062b",
+   "hf_max": "5 \u0645 \u0639\u0646\u062f C=130",
+   "p_min_high": "2.5 \u0628\u0627\u0631 \u0639\u0646\u062f \u0623\u0639\u0644\u0649 \u0623\u0631\u0636",
+   "p_max_low": "6.0 \u0628\u0627\u0631 \u0639\u0646\u062f \u0623\u0648\u0637\u0649 \u0623\u0631\u0636"
+  },
+  "pressure_basis": "\u0627\u0644\u0636\u063a\u0648\u0637 \u0627\u0644\u0645\u0639\u0631\u0648\u0636\u0629 \u0639\u0646\u062f \u0645\u062f\u062e\u0644 \u0645\u0646\u0637\u0642\u0629 \u0627\u0644\u0639\u0632\u0644. \u0623\u0633\u0648\u0623 \u0639\u0645\u064a\u0644 = \u0645\u062f\u062e\u0644 \u2212 1.0 \u0628\u0627\u0631 (\u0641\u0642\u062f \u0627\u0644\u0634\u0628\u0643\u0629 \u0627\u0644\u062f\u0627\u062e\u0644\u064a\u0629 + \u0627\u0644\u0639\u062f\u0627\u062f)\u060c \u0648\u0627\u0644\u062d\u062f 1.5 \u0628\u0627\u0631.",
+  "storage_note": "\u0627\u0644\u062a\u062e\u0632\u064a\u0646: 6,000 \u0645\u00b3 \u0623\u0631\u0636\u064a + 1,000 \u0645\u00b3 \u0639\u0627\u0644\u064a \u0628\u0627\u0644\u0645\u062d\u0637\u0629\u060c 3,000 \u0645\u00b3 \u0627\u0644\u062f\u0627\u0626\u0631\u064a\u060c 3,000 \u0645\u00b3 \u0627\u0644\u0631\u062d\u0627\u0628\u060c 750 \u0645\u00b3 \u0627\u0644\u062f\u0648\u0627\u0631 \u0627\u0644\u0634\u0631\u0642\u064a (\u0637\u0648\u0627\u0631\u0626)\u060c \u06482,000 \u0645\u00b3 \u062e\u0632\u0627\u0646 \u0645\u0631\u062a\u0641\u0639 \u062c\u062f\u064a\u062f \u0644\u0644\u0645\u0646\u0637\u0642\u0629 1 = 15,750 \u0645\u00b3 = 0.82 \u064a\u0648\u0645 \u0645\u0646 \u0627\u0644\u0637\u0644\u0628 \u0627\u0644\u0645\u062a\u0648\u0633\u0637 (19,119 \u0645\u00b3/\u064a\u0648\u0645).",
+  "production_note": "\u0625\u0646\u062a\u0627\u062c \u0627\u0644\u0645\u062d\u0637\u0629 35,000 \u0645\u00b3/\u064a\u0648\u0645 (405 \u0644\u062a\u0631/\u062b) \u0645\u0642\u0627\u0628\u0644 \u0645\u062a\u0648\u0633\u0637 \u0637\u0644\u0628 19,119 \u0645\u00b3/\u064a\u0648\u0645 (221.3 \u0644\u062a\u0631/\u062b) \u0648\u0630\u0631\u0648\u0629 \u0633\u0627\u0639\u064a\u0629 517.7 \u0644\u062a\u0631/\u062b \u0644\u064085,344 \u0646\u0633\u0645\u0629. \u0627\u0644\u0645\u062d\u0627\u0643\u0627\u0629 \u062a\u062b\u0628\u062a \u0623\u0646 \u0645\u0646\u062d\u062f\u0631 \u0627\u0644\u0639\u062c\u0632 \u064a\u0628\u062f\u0623 \u0628\u064a\u0646 110,000 \u0648135,000 \u0646\u0633\u0645\u0629 (16.3 \u0633\u0627\u0639\u0629/\u0633\u0646\u0629 \u0639\u0646\u062f 85,344\u060c \u064839.2 \u0639\u0646\u062f 110,000\u060c \u0648615.4 \u0639\u0646\u062f 135,000\u060c \u06482,243.2 \u0639\u0646\u062f 155,000\u060c \u06484,058.1 \u0633\u0627\u0639\u0629/\u0633\u0646\u0629 \u0639\u0646\u062f 175,000)\u061b \u0644\u0630\u0627 \u0644\u0627 \u062a\u0648\u062c\u062f \u0642\u062f\u0631\u0629 \u0627\u0633\u062a\u064a\u0639\u0627\u0628\u064a\u0629 \u0644\u0644\u0646\u0645\u0648 \u0628\u0639\u062f \u062d\u062f\u0648\u062f 110,000 \u0646\u0633\u0645\u0629 \u0628\u062f\u0648\u0646 \u062a\u0648\u0633\u0639\u0629 \u0627\u0644\u0645\u062d\u0637\u0629.",
+  "drawing_checks": {
+   "prv_count": 5,
+   "dma_count": 11,
+   "legend_must_match": "v19"
+  },
+  "version": "v27",
+  "plant_outlet": {
+   "lines": "2\u00d7600 \u0645\u0645 (T1)\u060c 500 \u0645\u0645 (M500)\u060c 900 \u0645\u0645 (H900)",
+   "manifold_m": 398,
+   "note": "\u0648\u0635\u0644\u0629 \u0645\u0634\u062a\u0631\u0643\u0629 \u0648\u0627\u062d\u062f\u0629\u061b \u0644\u0627 \u062a\u064f\u0636\u0627\u0641 \u0625\u0644\u0649 \u0637\u0648\u0644 \u0623\u064a \u062e\u0637 \u0646\u0627\u0642\u0644"
+  },
+  "pump_groups": {
+   "T-RH": 266.0,
+   "T-RN": 162.5,
+   "plant": 89.2
+  },
+  "low_ground": {
+   "DMA-09": 6.02,
+   "DMA-10": 6.1,
+   "DMA-11": 5.82,
+   "note": "PRV-04 \u064805 \u064a\u062e\u062f\u0645\u0627\u0646 \u0627\u0644\u0623\u062c\u0632\u0627\u0621 \u0627\u0644\u0623\u0648\u0637\u0649 \u0645\u0646 95 \u0645 \u0641\u0642\u0637. DMA-11 \u0633\u0644\u064a\u0645 \u0639\u0646\u062f 148\u061b \u0644\u0648 \u0627\u0644\u0628\u0648\u0633\u062a\u0631 \u0637\u0644\u0639 150 \u064a\u0648\u0635\u0644 6.01 \u0641\u0644\u0627\u0632\u0645 10 \u0645 \u0628\u0627\u0644\u0636\u0628\u0637"
+  },
+  "intake": {
+   "ref": "top-level intake",
+   "note": "\u0645\u0623\u062e\u0630 \u0627\u0644\u0645\u064a\u0627\u0647 \u0627\u0644\u0639\u0643\u0631\u0629 \u0639\u0644\u0649 \u0627\u0644\u0636\u0641\u0629 \u0627\u0644\u0634\u0631\u0642\u064a\u0629 \u0644\u0644\u0646\u064a\u0644 \u0634\u0645\u0627\u0644 \u0627\u0644\u0643\u0648\u0628\u0631\u064a \u0627\u0644\u062e\u0631\u0633\u0627\u0646\u064a \u2014 \u062e\u0637 \u0639\u0643\u0631 800 \u0645\u0645 \u0628\u0637\u0648\u0644 22 \u0643\u0645 \u062d\u062a\u0649 \u0627\u0644\u0645\u062d\u0637\u0629 (Chemonics/USAID, January 2013). \u0627\u0644\u0625\u062d\u062f\u0627\u062b\u064a\u0627\u062a \u0627\u0644\u062f\u0642\u064a\u0642\u0629 \u063a\u064a\u0631 \u0645\u0646\u0634\u0648\u0631\u0629\u061b \u0627\u0644\u0646\u0642\u0637\u0629 \u0641\u064a \u0627\u0644\u062d\u0642\u0644 \u0627\u0644\u0639\u0644\u0648\u064a intake \u062a\u062e\u0637\u064a\u0637\u064a\u0629 \u0641\u0642\u0637.",
+   "published_length_km": 22,
+   "source": "Chemonics/USAID, January 2013"
+  },
+  "length_basis": "\u0623\u0637\u0648\u0627\u0644 \u0627\u0644\u0645\u0633\u0627\u0631\u0627\u062a \u0645\u0642\u0627\u0633\u0629 \u0639\u0644\u0649 \u0634\u0628\u0643\u0629 \u0634\u0648\u0627\u0631\u0639 OSM (\u0642\u064a\u0627\u0633\u060c \u0648\u0644\u064a\u0633\u062a \u0645\u0646\u0634\u0648\u0631\u0629) \u0628\u0639\u062f \u062a\u0648\u0633\u064a\u0639 \u0646\u0637\u0627\u0642 \u0627\u0644\u0631\u0633\u0645",
+  "prv_note": "PRV-01 \u0623\u064f\u0644\u063a\u064a: \u0644\u0627 \u064a\u0648\u062c\u062f \u062e\u0637 \u0645\u0646 \u062e\u0632\u0627\u0646 \u0627\u0644\u0631\u062d\u0627\u0628 \u0625\u0644\u0649 \u0645\u0646\u0637\u0642\u0629 2\u061b \u0645\u0646\u0633\u0648\u0628 \u0645\u0646\u0637\u0642\u0629 2 \u064a\u0623\u062a\u064a \u0645\u0646 P-02 \u0639\u0646\u062f \u062e\u0632\u0627\u0646 \u0627\u0644\u062f\u0627\u0626\u0631\u064a (100+36=136).",
+  "criteria": {
+   "p_inlet_min_bar": 2.5,
+   "p_worst_customer_min_bar": 1.5,
+   "internal_allowance_bar": 1.0,
+   "fire_flow_ls": 15.0,
+   "fire_duration_h": 2,
+   "fire_residual_min_bar": 1.5,
+   "fire_volume_m3": 108,
+   "v_max_ms": 1.5,
+   "hf_max_m": 5.0,
+   "C": 130
+  },
+  "fire_note": "\u062a\u062f\u0641\u0642 \u062d\u0631\u064a\u0642 15 \u0644\u062a\u0631/\u062b \u0644\u0645\u062f\u0629 \u0633\u0627\u0639\u062a\u064a\u0646 (108 \u0645\u00b3). \u0627\u0644\u0636\u063a\u0637 \u0639\u0646\u062f \u0645\u062f\u062e\u0644 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 2.53\u20133.36 \u0628\u0627\u0631\u060c \u0648\u0639\u0646\u062f \u0623\u0633\u0648\u0623 \u0639\u0645\u064a\u0644 \u0628\u0639\u062f \u0628\u062f\u0644 \u0627\u0644\u0634\u0628\u0643\u0629 \u0627\u0644\u062f\u0627\u062e\u0644\u064a\u0629 1.53\u20132.36 \u0628\u0627\u0631 \u2014 \u0643\u0644\u0647 \u0641\u0648\u0642 1.5.",
+  "epanet_note": "\u0645\u062d\u0627\u0643\u0627\u0629 24 \u0633\u0627\u0639\u0629 \u0628\u062a\u0648\u0627\u0632\u0646 \u0633\u0627\u0639\u064a: \u0623\u062f\u0646\u0649 \u0645\u0633\u062a\u0648\u0649 \u0627\u0644\u062f\u0627\u0626\u0631\u064a 2,718 \u0645\u0646 3,000 \u0645\u00b3\u060c \u0627\u0644\u0631\u062d\u0627\u0628 2,614 \u0645\u0646 3,000\u060c \u0627\u0644\u0645\u0646\u0637\u0642\u0629 1 1,791 \u0645\u0646 2,000 \u2014 \u0645\u0641\u064a\u0634 \u0639\u062c\u0632. \u062a\u0634\u063a\u064a\u0644 EPANET \u0646\u0641\u0633\u0647 \u0644\u0633\u0647 \u0645\u0641\u062a\u0648\u062d.",
+  "subzone_note": "\u0643\u0644 \u0645\u0646\u0637\u0642\u0629 \u0639\u0632\u0644 \u062a\u062a\u0642\u0633\u0645 \u0644\u0645\u0646\u0627\u0637\u0642 \u0641\u0631\u0639\u064a\u0629 \u0628\u0639\u062f\u0627\u062f \u0639\u0644\u0649 \u0627\u0644\u0645\u062f\u062e\u0644 (300\u2013800 \u0648\u062d\u062f\u0629)\u060c \u0625\u062c\u0645\u0627\u0644\u064a 36 \u0645\u0646\u0637\u0642\u0629 \u0641\u0631\u0639\u064a\u0629 \u0644\u064020318 \u0648\u062d\u062f\u0629.",
+  "low_ground_note": "DMA-10: \u0627\u0644\u0636\u063a\u0637 \u0642\u0628\u0644 \u0627\u0644\u0645\u062d\u0628\u0633 \u0627\u0644\u062f\u0627\u062e\u0644\u064a 6.17 \u0628\u0627\u0631 \u0639\u0646\u062f \u0623\u0648\u0637\u0649 \u0623\u0631\u0636\u060c \u0648\u0628\u0639\u062f PRV-05 (\u062e\u0631\u0648\u062c 142 \u0645) = 5.58 \u0628\u0627\u0631 \u2014 \u0623\u064a \u0623\u0646 \u0627\u0644\u0633\u0642\u0641 6.0 \u0645\u062d\u0642\u0642 \u0641\u0639\u0644\u064a\u064b\u0627.",
+  "zone2_storage": "\u062a\u062e\u0632\u064a\u0646 \u0645\u0646\u0637\u0642\u0629 2 \u0627\u0644\u0645\u062d\u0633\u0648\u0628 \u0641\u064a \u0627\u0644\u062a\u0648\u0627\u0632\u0646 = 3,000 \u0645\u00b3 (\u062e\u0632\u0627\u0646 \u0627\u0644\u062f\u0627\u0626\u0631\u064a). \u0627\u0644\u062f\u0648\u0627\u0631 \u0627\u0644\u0634\u0631\u0642\u064a 750 \u0645\u00b3 \u0627\u062d\u062a\u064a\u0627\u0637\u064a \u0637\u0648\u0627\u0631\u0626 \u064a\u062d\u062a\u0627\u062c \u0628\u0648\u0633\u062a\u0631 \u0648\u0644\u0627 \u064a\u062f\u062e\u0644 \u0641\u064a \u0627\u0644\u0631\u0635\u064a\u062f \u0627\u0644\u064a\u0648\u0645\u064a.",
+  "pipe_note": "\u0627\u0644\u0645\u0648\u0627\u0633\u064a\u0631: \u062d\u062f\u064a\u062f \u0645\u0637\u064a\u0644 PN10 \u0644\u0642\u0637\u0631 300 \u0645\u0645 \u0648\u0623\u0643\u0628\u0631\u060c \u0648\u0628\u0648\u0644\u064a \u0625\u064a\u062b\u064a\u0644\u064a\u0646 PE100 PN16 \u0644\u0644\u0623\u0642\u0637\u0627\u0631 250 \u0645\u0645 \u0648\u0623\u0635\u063a\u0631. \u0627\u0644\u0634\u0628\u0643\u0629 \u0627\u0644\u062f\u0627\u062e\u0644\u064a\u0629 \u062c\u0648\u0647 \u0643\u0644 DMA \u0644\u0633\u0647 \u0645\u0634 \u0645\u0635\u0645\u0645\u0629 (\u062a\u0627\u0633\u0643 5 \u06486).",
+  "pipe_totals_m": {
+   "200": 3482,
+   "250": 5554,
+   "300": 5643,
+   "400": 3584,
+   "500": 8335,
+   "600": 4132,
+   "900": 6208,
+   "1000": 398
+  },
+  "plant_storage_note": "\u062a\u062e\u0632\u064a\u0646 \u0627\u0644\u0645\u062d\u0637\u0629 6,000 \u0645\u00b3 = 7.53 \u0633\u0627\u0639\u0629 \u0639\u0644\u0649 \u0645\u062a\u0648\u0633\u0637 \u0627\u0644\u0637\u0644\u0628\u060c \u0648\u0627\u0644\u0627\u0646\u0642\u0637\u0627\u0639 \u0627\u0644\u0645\u0639\u0644\u0646 4\u201316 \u0633\u0627\u0639\u0629 (\u0645\u062a\u0648\u0633\u0637 10) \u064a\u0639\u0646\u064a \u0627\u062d\u062a\u064a\u0627\u062c 7,967 \u0645\u00b3 \u2014 \u0639\u062c\u0632 \u062d\u0648\u0627\u0644\u064a 2,000 \u0645\u00b3 \u0644\u0645 \u064a\u064f\u0639\u062a\u0645\u062f \u0628\u0639\u062f.",
+  "tank_z1_scope": {
+   "serves": [
+    "DMA-01",
+    "DMA-02",
+    "DMA-03"
+   ],
+   "avg_ls": 52.7,
+   "peak_ls": 123.4
+  },
+  "tank_z1_role": {
+   "normal_supply": "DMA-01 \u0648DMA-02 \u0648DMA-03 \u062a\u062a\u063a\u0630\u0649 \u0639\u0627\u062f\u064a\u064b\u0627 \u0645\u0646 \u062e\u0637 T1 \u0639\u0646\u062f \u0627\u0644\u0642\u0644\u0628 (plant:J-CORE) \u2014 \u062f\u0647 \u0645\u0633\u0627\u0631 \u0627\u0644\u062a\u063a\u0630\u064a\u0629 \u0627\u0644\u0623\u0633\u0627\u0633\u064a",
+   "tank_role": "T-Z1 \u062a\u062e\u0632\u064a\u0646 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 1: \u064a\u062a\u0639\u0628\u0623 \u0645\u0646 T1 \u0639\u0628\u0631 P-05 (2\u00d770) \u0648\u064a\u0636\u062e \u0644\u0644\u0634\u0628\u0643\u0629 \u0639\u0646\u062f PRV-06 \u0623\u062b\u0646\u0627\u0621 \u0627\u0644\u0627\u0646\u0642\u0637\u0627\u0639\u0627\u062a \u0648\u0627\u0644\u0630\u0631\u0648\u0627\u062a\u061b \u0645\u0634 \u0628\u062f\u064a\u0644 \u0639\u0646 \u0645\u0633\u0627\u0631 T1",
+   "operating_band": "\u0627\u0644\u0634\u0631\u064a\u0637 \u0627\u0644\u062a\u0634\u063a\u064a\u0644\u064a 312 \u0645\u00b3 = 15.6% \u0645\u0646 \u0627\u0644\u062e\u0632\u0627\u0646\u060c \u0648\u0646\u0642\u0637\u0629 \u0625\u0639\u0627\u062f\u0629 \u0627\u0644\u0637\u0644\u0628 \u0639\u0646\u062f 1,588 \u0645\u00b3 (79.4%). \u0645\u0646 R \u0644\u0623\u0631\u0636\u064a\u0629 \u0627\u0644\u0623\u0645\u0627\u0646 950 \u0645\u00b3 = 2.14 \u0633\u0627\u0639\u0629 \u0639\u0646\u062f \u0630\u0631\u0648\u0629 123.4 \u0644\u062a\u0631/\u062b",
+   "sensitivity": "\u0639\u0644\u0649 60 \u0644\u062a\u0631/\u062b \u0627\u0644\u0634\u0631\u064a\u0637 \u064a\u0646\u0632\u0644 \u0644\u0640154 \u0645\u00b3\u060c \u0648\u0639\u0644\u0649 55 \u0644\u062a\u0631/\u062b \u0645\u0641\u064a\u0634 \u062f\u0648\u0631\u0629 \u062e\u0627\u0644\u0635 \u2014 \u0623\u064a \u0646\u0645\u0648 \u0641\u064a \u0637\u0644\u0628 \u0627\u0644\u0645\u0646\u0637\u0642\u0629 1 \u0628\u064a\u0627\u0643\u0644 \u0627\u0644\u0634\u0631\u064a\u0637 \u0627\u0644\u0623\u0648\u0644"
+  },
+  "feeder_kind_note": "\u062d\u0642\u0644 from \u0641\u064a feeders \u0628\u064a\u0633\u062c\u0644 \u0627\u0644\u0648\u0635\u0644\u0629 \u0627\u0644\u0647\u064a\u062f\u0631\u0648\u0644\u064a\u0643\u064a\u0629\u061b \u0627\u0644\u062a\u063a\u0630\u064a\u0629 \u0627\u0644\u0623\u0633\u0627\u0633\u064a\u0629 \u0644\u0643\u0644 \u0645\u0646\u0637\u0642\u0629 \u0645\u0630\u0643\u0648\u0631\u0629 \u0641\u064a tank_z1_role \u0648feed_note.",
+  "generation_note": "\u062d\u0632\u0645\u0629 Package A: N+1 \u0643\u0647\u0631\u0628\u0627\u0626\u064a \u0644\u0643\u0644 \u0645\u062c\u0645\u0648\u0639\u0629 \u0637\u0644\u0645\u0628\u0627\u062a\u060c \u0648\u0642\u0648\u062f 24 \u0633\u0627\u0639\u0629\u060c ATS \u0648VFD. \u0627\u0644\u062a\u0643\u0644\u0641\u0629 \u0627\u0644\u0625\u062c\u0645\u0627\u0644\u064a\u0629 \u0627\u0644\u062a\u0642\u062f\u064a\u0631\u064a\u0629 30\u201343 \u0645\u0644\u064a\u0648\u0646 \u062c\u0646\u064a\u0647 (14\u201320 \u0623\u0644\u0641/\u0643VA). \u0627\u0644\u0623\u0633\u0627\u0633: \u0627\u0644\u0627\u0646\u0642\u0637\u0627\u0639 \u0627\u0644\u0645\u0633\u062c\u0644 \u0643\u0627\u0646 \u0642\u0637\u0639 \u0643\u0647\u0631\u0628\u0627\u0621\u060c \u0648\u0645\u0646 \u063a\u064a\u0631 \u062a\u0648\u0644\u064a\u062f \u0627\u062d\u062a\u064a\u0627\u0637\u064a \u0643\u0644 \u0627\u0644\u062a\u062e\u0632\u064a\u0646 \u0645\u062d\u0628\u0648\u0633 \u0648\u0631\u0627 \u0637\u0644\u0645\u0628\u0627\u062a \u0645\u064a\u062a\u0629.",
+  "outage_matrix": {
+   "power_only": "\u0645\u0648\u0644\u062f\u0627\u062a \u062a\u063a\u0637\u064a \u0643\u0644 \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0627\u062a + \u0627\u0644\u062a\u062e\u0632\u064a\u0646\u061b \u0627\u0644\u0645\u062f\u0629 \u0627\u0644\u0645\u063a\u0637\u0627\u0629 = \u0627\u0644\u0648\u0642\u0648\u062f 24 \u0633\u0627\u0639\u0629",
+   "source_only": "\u0627\u0644\u062a\u062e\u0632\u064a\u0646 \u0627\u0644\u0623\u0631\u0636\u064a 6,000 \u0645\u00b3 = 7.53 \u0633\u0627\u0639\u0629 \u0645\u062a\u0648\u0633\u0637 / 5.79 \u0623\u0642\u0635\u0649 \u064a\u0648\u0645\u061b \u0627\u0644\u0637\u0644\u0645\u0628\u0627\u062a \u0634\u063a\u0627\u0644\u0629",
+   "both": "\u0627\u0644\u0623\u0636\u0639\u0641 \u0645\u0646 \u0627\u0644\u0627\u062b\u0646\u064a\u0646\u061b \u0627\u0644\u062a\u062e\u0632\u064a\u0646 \u064a\u063a\u0637\u064a 7.5 \u0633\u0627\u0639\u0629 \u0648\u0627\u0644\u0648\u0642\u0648\u062f 24 \u0633\u0627\u0639\u0629\u060c \u0648\u0627\u0644\u0642\u064a\u062f \u0647\u0648 \u0627\u0644\u062a\u062e\u0632\u064a\u0646"
+  },
+  "design_revision_note": "v27 base hydraulics with T-Z1 lat/lon (Al-Rehab site, 120 m NE of T-RH) and single schematic east-bank Nile intake north of the Assiut concrete bridge (exact coordinates unpublished; 800 mm, 22 km raw main per Chemonics/USAID, January 2013)."
+ },
+ "runtime_s": 437.3235251903534,
+ "attribution_paired": [
+  {
+   "label": "plant outages switched off",
+   "n": 30,
+   "base_mean": 18.533333333333335,
+   "scenario_mean": 9.166666666666666,
+   "diff_mean": 9.366666666666667,
+   "diff_sd": 23.1408489232545,
+   "diff_se": 4.224921651695208,
+   "reduced_years": 16,
+   "same_years": 4,
+   "increased_years": 10
+  },
+  {
+   "label": "pipe breaks switched off",
+   "n": 30,
+   "base_mean": 18.533333333333335,
+   "scenario_mean": 5.133333333333334,
+   "diff_mean": 13.4,
+   "diff_sd": 21.584871245079658,
+   "diff_se": 3.9408402939249165,
+   "reduced_years": 22,
+   "same_years": 1,
+   "increased_years": 7
+  },
+  {
+   "label": "pump unit failures switched off",
+   "n": 30,
+   "base_mean": 18.533333333333335,
+   "scenario_mean": 19.033333333333335,
+   "diff_mean": -0.5,
+   "diff_sd": 24.074537032585557,
+   "diff_se": 4.395388998080198,
+   "reduced_years": 12,
+   "same_years": 0,
+   "increased_years": 18
+  }
+ ],
+ "design_version": "v27",
+ "generated_at": "2026-12-18T00:17:24.343512+00:00",
+ "simulation_seed_count": 30,
+ "horizon_hours": 8760,
+ "schema_version": "1.0"
+}

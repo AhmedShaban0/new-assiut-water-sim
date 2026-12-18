@@ -1,13 +1,22 @@
-# Run artefacts are never committed; share large run folders through Drive.
-outputs/runs/
+# Node / Vite build & dependency artifacts
+node_modules/
+web/node_modules/
+web/dist/
+web/.vite/
+*.tsbuildinfo
 
-# DEM tiles are not committed.
-data/raw/*.tif
-data/raw/*.tiff
-
-# Python
+# Python cache & virtual environments
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
 .venv/
 venv/
-.ipynb_checkpoints/
+
+# OS, editor & temporary logs
+.DS_Store
+Thumbs.db
+*.log
+*.tmp
+.env
+.env.*
+بلا عنوان (1).md

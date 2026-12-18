@@ -1,7 +1,0 @@
-{
- "type": "FeatureCollection",
- "name": "osm_water_features",
- "features": [],
- "note": "Checked OSM API 0.6 map call for man_made=water_tower|water_works|pumping_station|reservoir_covered, amenity=water_tower, landuse=reservoir and man_made=pipeline inside bbox 31.245,27.245,31.325,27.315 on 2026-12-16: zero features returned. OSM holds no water network geometry for New Assiut City; do not draw pipes or tanks from OSM.",
- "attribution": "© OpenStreetMap contributors, ODbL 1.0"
-}
