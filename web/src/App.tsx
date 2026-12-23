@@ -6,6 +6,7 @@ import { TopBar } from './ui/TopBar';
 import { LandingPage } from './ui/LandingPage';
 import { SimPlaybackController } from './ui/SimPlaybackController';
 import { MapViewportSkeleton, OverlaySideSkeleton } from './components/ui/PanelSkeleton';
+import { LoadingScreen } from './components/ui/LoadingScreen';
 
 const TwinCanvas = React.lazy(() =>
   import('./scene/TwinCanvas').then((m) => ({ default: m.TwinCanvas })),
@@ -33,6 +34,9 @@ export default function App(): React.ReactElement {
   const [data, setData] = useState<LoadedDataset | null>(null);
   const [loadError, setLoadError] = useState<DataLoadError | null>(null);
   const [showLanding, setShowLanding] = useState(true);
+  const [bootStage, setBootStage] = useState<'visible' | 'fading' | 'done'>('visible');
+  const [mapLoadStage, setMapLoadStage] = useState<'idle' | 'visible' | 'fading'>('idle');
+  const mapTimersRef = useRef<number[]>([]);
 
   const lang = useView((s) => s.lang);
   const activeTab = useView((s) => s.activeTab);
@@ -110,15 +114,44 @@ export default function App(): React.ReactElement {
     }
   };
 
+  // Initial boot Loading Screen with Animated Draw-In Logo when first opening the website
+  useEffect(() => {
+    const tFade = window.setTimeout(() => setBootStage('fading'), 2100);
+    const tDone = window.setTimeout(() => setBootStage('done'), 2600);
+    return () => {
+      window.clearTimeout(tFade);
+      window.clearTimeout(tDone);
+    };
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      mapTimersRef.current.forEach((id) => window.clearTimeout(id));
+    };
+  }, []);
+
   const handleEnterApp = (initialTab?: 'operations' | 'dashboard') => {
+    mapTimersRef.current.forEach((id) => window.clearTimeout(id));
+    mapTimersRef.current = [];
     if (initialTab) {
       useView.getState().setActiveTab(initialTab);
     }
+    setMapLoadStage('visible');
     setShowLanding(false);
+    const tFade = window.setTimeout(() => setMapLoadStage('fading'), 2000);
+    const tDone = window.setTimeout(() => setMapLoadStage('idle'), 2500);
+    mapTimersRef.current = [tFade, tDone];
   };
 
   if (showLanding) {
-    return <LandingPage data={data} onEnterApp={handleEnterApp} />;
+    return (
+      <>
+        <LandingPage data={data} onEnterApp={handleEnterApp} />
+        {bootStage !== 'done' && (
+          <LoadingScreen mode="initial" fadingOut={bootStage === 'fading'} />
+        )}
+      </>
+    );
   }
 
   if (loadError) {
@@ -157,14 +190,7 @@ export default function App(): React.ReactElement {
   }
 
   if (!data) {
-    return (
-      <div
-        dir="rtl"
-        className="flex h-screen w-screen items-center justify-center bg-[#0B1120] text-sm font-medium text-slate-300"
-      >
-        جارٍ تحميل بيانات التصميم الهندسي ونتائج محاكاة SimPy...
-      </div>
-    );
+    return <LoadingScreen mode="map" />;
   }
 
   return (
@@ -217,6 +243,11 @@ export default function App(): React.ReactElement {
         className="font-mono-num pointer-events-none fixed left-0 top-0 z-50 max-w-xs truncate rounded-md border border-slate-700 bg-slate-950 px-2.5 py-1 text-[10px] font-medium text-slate-100 shadow-lg transition-opacity duration-100"
         style={{ opacity: 0 }}
       />
+
+      {/* Transition Loading Screen when entering the 3D/2D Map */}
+      {mapLoadStage !== 'idle' && (
+        <LoadingScreen mode="map" fadingOut={mapLoadStage === 'fading'} />
+      )}
     </div>
   );
 }

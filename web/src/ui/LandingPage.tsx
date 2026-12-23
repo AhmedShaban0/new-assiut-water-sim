@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import type { LoadedDataset } from '../data/types';
 import { assetUrl } from '../lib/baseUrl';
 import { fmtInt } from '../lib/format';
+import { BrandLogo } from '../components/ui/BrandLogo';
 
 interface LandingPageProps {
   data: LoadedDataset | null;
@@ -28,10 +29,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ data, onEnterApp }) =>
   const triggerEnter = (target: 'operations' | 'dashboard') => {
     if (enteringMode) return;
     setEnteringMode(target);
-    const delayMs = target === 'operations' ? 760 : 280;
-    timerRef.current = window.setTimeout(() => {
-      onEnterApp(target);
-    }, delayMs);
+    onEnterApp(target);
   };
 
   const isZoomingMap = enteringMode === 'operations';
@@ -284,19 +282,10 @@ export const LandingPage: React.FC<LandingPageProps> = ({ data, onEnterApp }) =>
           className="lp-anim-up flex flex-wrap items-center justify-between gap-4 border-b border-white/[0.10] pb-5"
           style={{ animationDelay: '0.04s' }}
         >
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#38BDF8]/40 bg-[#0B1929]/90 text-[#38BDF8] shadow-sm">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9">
-                <path d="M12 2.7C12 2.7 5.5 10.1 5.5 14.6a6.5 6.5 0 1 0 13 0C18.5 10.1 12 2.7 12 2.7z" />
-              </svg>
-            </div>
-            <div>
-              <div className="text-sm font-bold tracking-tight text-[#F5F2EC]">
-                New Assiut Water Digital Twin
-              </div>
-              <div className="text-xs text-[#A8B8CC]">
-                منصة التوأم الرقمي والمحاكاة الهيدروليكية — مدينة أسيوط الجديدة
-              </div>
+          <div className="flex items-center gap-3.5">
+            <BrandLogo variant="full" animationMode="reveal" className="h-11 sm:h-12" />
+            <div className="hidden border-r border-white/15 pr-3.5 text-xs text-[#A8B8CC] md:block">
+              منصة التوأم الرقمي والمحاكاة الهيدروليكية — مدينة أسيوط الجديدة
             </div>
           </div>
 

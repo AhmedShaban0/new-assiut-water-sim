@@ -1,0 +1,3152 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التوأم الرقمي لشبكة مياه الشرب بمدينة أسيوط الجديدة | Digital Twin v27</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <style>
+    /* =========================================================================
+       DESIGN SYSTEM — "Nile Indigo <-> Desert Sand"
+       Fixed 1920x1080 16:9 stage scaled cleanly to any viewport.
+    ========================================================================= */
+    :root {
+      --bg-abyss: #050B1F;
+      --bg-deep: #0B1E4A;
+      --bg-mid: #10285E;
+      --cyan: #22D3EE;
+      --sky: #38BDF8;
+      --sand: #E9C98B;
+      --gold: #D4A857;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rose: #F43F5E;
+      --text-main: #F1F5F9;
+      --text-muted: #94A3B8;
+      --text-soft: #CBD5E1;
+
+      --glass-bg: rgba(11, 30, 74, 0.48);
+      --glass-bg-strong: rgba(8, 22, 56, 0.72);
+      --glass-border: rgba(233, 201, 139, 0.18);
+      --glass-border-cyan: rgba(34, 211, 238, 0.28);
+      --shadow-card: 0 24px 60px rgba(2, 6, 23, 0.55);
+      --glow-cyan: 0 0 32px rgba(34, 211, 238, 0.22);
+      --glow-sand: 0 0 28px rgba(233, 201, 139, 0.18);
+
+      --font-ar: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      --font-en: 'Space Grotesk', 'Inter', system-ui, -apple-system, sans-serif;
+
+      --stage-w: 1920;
+      --stage-h: 1080;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: radial-gradient(circle at 20% 20%, #0D2558 0%, #050B1F 68%);
+      color: var(--text-main);
+      font-family: var(--font-ar);
+      -webkit-font-smoothing: antialiased;
+      user-select: none;
+    }
+
+    html[lang="en"] body { font-family: var(--font-en); }
+    .num, .en { font-family: var(--font-en); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
+
+    /* Background animated water canvas */
+    #bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.72;
+    }
+
+    /* Viewport letterbox container */
+    #viewport {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    /* 16:9 Stage */
+    #stage {
+      position: relative;
+      width: 1920px;
+      height: 1080px;
+      transform-origin: center center;
+      overflow: hidden;
+      background: linear-gradient(135deg, rgba(5, 11, 31, 0.78) 0%, rgba(11, 30, 74, 0.62) 55%, rgba(5, 11, 31, 0.86) 100%);
+      box-shadow: 0 0 120px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(56, 189, 248, 0.12);
+    }
+
+    /* Subtle architectural grid overlay inside stage */
+    #stage::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(56, 189, 248, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(56, 189, 248, 0.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Slides */
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 68px 88px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .slide.active {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      z-index: 3;
+    }
+
+    /* Slide Header */
+    .slide-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 32px;
+      margin-bottom: 24px;
+      flex-shrink: 0;
+    }
+
+    .slide-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--sand);
+      margin-bottom: 8px;
+      letter-spacing: 0.01em;
+    }
+
+    .slide-kicker .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 12px var(--cyan);
+    }
+
+    .slide-title {
+      font-size: 54px;
+      font-weight: 800;
+      line-height: 1.18;
+      color: #FFFFFF;
+      letter-spacing: -0.01em;
+    }
+
+    .slide-subtitle {
+      font-size: 27px;
+      font-weight: 400;
+      color: var(--text-soft);
+      margin-top: 8px;
+      line-height: 1.45;
+      max-width: 1220px;
+    }
+
+    .slide-badge {
+      padding: 10px 22px;
+      border-radius: 999px;
+      background: rgba(34, 211, 238, 0.1);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      font-size: 21px;
+      font-weight: 600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Slide Main Content Area */
+    .slide-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 0;
+      position: relative;
+    }
+
+    /* Plain-words "ببساطة:" Bar */
+    .plain-bar {
+      margin-top: 22px;
+      padding: 16px 26px;
+      border-radius: 16px;
+      background: linear-gradient(90deg, rgba(233, 201, 139, 0.13), rgba(34, 211, 238, 0.08));
+      border: 1px solid rgba(233, 201, 139, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      font-size: 26px;
+      line-height: 1.4;
+      color: var(--text-main);
+      flex-shrink: 0;
+    }
+
+    .plain-bar strong {
+      color: var(--sand);
+      font-weight: 800;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Glass Cards */
+    .glass {
+      background: var(--glass-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .glass-cyan {
+      background: rgba(11, 30, 74, 0.56);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--glass-border-cyan);
+      border-radius: 24px;
+      box-shadow: var(--shadow-card), var(--glow-cyan);
+    }
+
+    /* Grids */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+    .grid-5 { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; }
+    .split-60-40 { display: grid; grid-template-columns: 1.35fr 1fr; gap: 36px; align-items: center; }
+    .split-45-55 { display: grid; grid-template-columns: 1fr 1.25fr; gap: 36px; align-items: center; }
+
+    /* Fragments (step-by-step reveals) */
+    .fragment {
+      opacity: 0.14;
+      transform: translateY(14px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .fragment.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Typography helpers */
+    .kpi-value {
+      font-family: var(--font-en);
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--cyan);
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      display: inline-block;
+    }
+    .kpi-unit { font-size: 26px; font-weight: 500; color: var(--sand); margin-inline-start: 6px; }
+    .kpi-label { font-size: 25px; font-weight: 600; color: var(--text-soft); margin-top: 8px; }
+    .kpi-sub { font-size: 20px; color: var(--text-muted); margin-top: 4px; }
+
+    .text-cyan { color: var(--cyan); }
+    .text-sand { color: var(--sand); }
+    .text-emerald { color: var(--emerald); }
+    .text-amber { color: var(--amber); }
+    .text-rose { color: var(--rose); }
+
+    /* Chips / Pills */
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 21px;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      color: var(--text-main);
+    }
+    .chip.sand { background: rgba(233, 201, 139, 0.14); border-color: rgba(233, 201, 139, 0.35); color: var(--sand); }
+    .chip.emerald { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: #6EE7B7; }
+    .chip.amber { background: rgba(245, 158, 11, 0.15); border-color: rgba(245, 158, 11, 0.4); color: #FCD34D; }
+    .chip.rose { background: rgba(244, 63, 94, 0.15); border-color: rgba(244, 63, 94, 0.4); color: #FDA4AF; }
+
+    /* =========================================================================
+       SLIDE-SPECIFIC LAYOUTS
+    ========================================================================= */
+    /* Slide 1: Hero */
+    .hero-wrap {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-title-ar {
+      font-size: 76px;
+      font-weight: 900;
+      line-height: 1.18;
+      background: linear-gradient(135deg, #FFFFFF 15%, #BAE6FD 60%, #E9C98B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      max-width: 1320px;
+      margin-bottom: 18px;
+    }
+    .hero-title-en {
+      font-family: var(--font-en);
+      font-size: 31px;
+      font-weight: 500;
+      color: var(--sky);
+      letter-spacing: 0.01em;
+      margin-bottom: 44px;
+      direction: ltr;
+      text-align: start;
+    }
+    .hero-meta-row {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+      align-items: stretch;
+    }
+    .hero-card {
+      padding: 22px 32px;
+      min-width: 310px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+    .hero-card-label { font-size: 20px; color: var(--sand); font-weight: 600; }
+    .hero-card-val { font-size: 29px; font-weight: 800; color: #fff; margin-top: 2px; }
+    .hero-visual {
+      position: absolute;
+      inset-inline-end: -20px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 600px;
+      height: 600px;
+      pointer-events: none;
+      opacity: 0.92;
+    }
+
+    /* Slide 2: Problem cards */
+    .problem-card {
+      padding: 34px 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 211, 238, 0.12);
+      border: 1px solid rgba(34, 211, 238, 0.3);
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+    .icon-box.sand { background: rgba(233, 201, 139, 0.12); border-color: rgba(233, 201, 139, 0.35); color: var(--sand); }
+    .icon-box.rose { background: rgba(244, 63, 94, 0.14); border-color: rgba(244, 63, 94, 0.35); color: var(--rose); }
+    .icon-box.emerald { background: rgba(16, 185, 129, 0.14); border-color: rgba(16, 185, 129, 0.35); color: var(--emerald); }
+    .icon-box.amber { background: rgba(245, 158, 11, 0.14); border-color: rgba(245, 158, 11, 0.35); color: var(--amber); }
+
+    .card-h { font-size: 32px; font-weight: 800; color: #fff; }
+    .card-p { font-size: 25px; color: var(--text-soft); line-height: 1.5; }
+
+    /* Slide 4: KPI Grid */
+    .kpi-card {
+      padding: 30px 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+    .kpi-card::after {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      top: 0;
+      bottom: 0;
+      width: 5px;
+      background: linear-gradient(180deg, var(--cyan), var(--sand));
+    }
+
+    /* Slide 7: Architecture layers */
+    .arch-flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 20px;
+      align-items: stretch;
+      position: relative;
+    }
+    .arch-card {
+      padding: 28px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      position: relative;
+    }
+    .arch-step {
+      font-family: var(--font-en);
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--sand);
+    }
+    .arch-title { font-size: 26px; font-weight: 800; color: #fff; line-height: 1.25; }
+    .arch-tech { font-family: var(--font-en); font-size: 20px; color: var(--cyan); font-weight: 600; direction: ltr; text-align: start; }
+    .arch-desc { font-size: 22px; color: var(--text-soft); line-height: 1.45; }
+
+    /* Horizontal Bar Charts (Slides 12, 14) */
+    .bar-list { display: flex; flex-direction: column; gap: 16px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 380px 1fr 180px;
+      align-items: center;
+      gap: 20px;
+    }
+    .bar-row.compact { grid-template-columns: 410px 1fr 220px; gap: 16px; }
+    .bar-label { font-size: 24px; font-weight: 700; color: var(--text-main); }
+    .bar-track {
+      height: 36px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.14);
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+    }
+    .bar-row.compact .bar-track { height: 28px; }
+    .bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sky), var(--cyan));
+      position: relative;
+    }
+    .bar-fill.sand { background: linear-gradient(90deg, var(--gold), var(--sand)); }
+    .bar-fill.emerald { background: linear-gradient(90deg, #059669, #34D399); }
+    .bar-fill.amber { background: linear-gradient(90deg, #D97706, #FBBF24); }
+    .bar-fill.rose { background: linear-gradient(90deg, #E11D48, #FB7185); }
+    .bar-val {
+      font-family: var(--font-en);
+      font-size: 24px;
+      font-weight: 700;
+      color: #fff;
+      text-align: end;
+      direction: ltr;
+    }
+
+    /* Interactive Toggle Buttons (Slide 15, 16) */
+    .seg-toggle {
+      display: inline-flex;
+      background: rgba(5, 11, 31, 0.72);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      border-radius: 14px;
+      padding: 5px;
+      gap: 6px;
+    }
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-soft);
+      font-family: inherit;
+      font-size: 22px;
+      font-weight: 700;
+      padding: 10px 22px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+    .seg-btn.active {
+      background: linear-gradient(135deg, var(--cyan), var(--sky));
+      color: #050B1F;
+      box-shadow: 0 4px 16px rgba(34, 211, 238, 0.35);
+    }
+
+    /* Mockup Window (Slide 16) */
+    .browser-mock {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      background: rgba(5, 11, 31, 0.88);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65);
+    }
+    .browser-bar {
+      height: 46px;
+      background: rgba(15, 34, 78, 0.9);
+      border-bottom: 1px solid rgba(56, 189, 248, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      direction: ltr;
+    }
+    .browser-dots { display: flex; gap: 8px; }
+    .browser-dots span { width: 12px; height: 12px; border-radius: 50%; background: rgba(148, 163, 184, 0.4); }
+    .browser-dots span:nth-child(1) { background: #F43F5E; }
+    .browser-dots span:nth-child(2) { background: #F59E0B; }
+    .browser-dots span:nth-child(3) { background: #10B981; }
+    .browser-url {
+      font-family: var(--font-en);
+      font-size: 16px;
+      color: var(--text-soft);
+      background: rgba(5, 11, 31, 0.6);
+      padding: 5px 18px;
+      border-radius: 8px;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+
+    /* Checklist (Slide 17) */
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-radius: 16px;
+      background: rgba(11, 30, 74, 0.5);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      font-size: 24px;
+    }
+    .check-item.warn {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+
+    /* Action links */
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      padding: 16px 28px;
+      border-radius: 16px;
+      text-decoration: none;
+      font-size: 24px;
+      font-weight: 700;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .cta-link.primary {
+      background: linear-gradient(135deg, var(--cyan), var(--sky));
+      color: #050B1F;
+      box-shadow: 0 10px 30px rgba(34, 211, 238, 0.3);
+    }
+    .cta-link.secondary {
+      background: rgba(233, 201, 139, 0.12);
+      border: 1px solid rgba(233, 201, 139, 0.4);
+      color: var(--sand);
+    }
+    .cta-link:hover { transform: translateY(-2px); }
+
+    /* =========================================================================
+       HUD / PRESENTER CHROME
+    ========================================================================= */
+    #progress-track {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: rgba(148, 163, 184, 0.16);
+      z-index: 40;
+    }
+    #progress-fill {
+      height: 100%;
+      width: 5%;
+      background: linear-gradient(90deg, var(--cyan), var(--sand));
+      transition: width 0.35s ease;
+    }
+
+    #hud-bar {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(5, 11, 31, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.24);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      z-index: 45;
+      direction: ltr;
+    }
+
+    .hud-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-soft);
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-family: var(--font-en);
+      font-size: 13px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .hud-btn:hover, .hud-btn.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: rgba(34, 211, 238, 0.35);
+      color: #fff;
+    }
+    .hud-btn.wide { width: auto; padding: 0 12px; }
+    .hud-sep { width: 1px; height: 20px; background: rgba(148, 163, 184, 0.25); }
+    #slide-counter {
+      font-family: var(--font-en);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--sand);
+      padding: 0 8px;
+      min-width: 68px;
+      text-align: center;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Speaker Notes Drawer */
+    #notes-panel {
+      position: fixed;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      width: min(920px, 92vw);
+      padding: 20px 26px;
+      border-radius: 20px;
+      background: rgba(5, 11, 31, 0.94);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(233, 201, 139, 0.32);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+      z-index: 50;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: all 0.25s ease;
+    }
+    #notes-panel.open {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .notes-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--sand);
+    }
+    #notes-text {
+      font-size: 19px;
+      line-height: 1.65;
+      color: var(--text-main);
+    }
+
+    /* Overview Grid Modal */
+    #overview-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 31, 0.94);
+      backdrop-filter: blur(22px);
+      z-index: 60;
+      padding: 40px 56px;
+      overflow-y: auto;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    #overview-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .overview-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 20px;
+    }
+    .ov-card {
+      padding: 20px;
+      border-radius: 16px;
+      background: rgba(11, 30, 74, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      text-align: start;
+      color: var(--text-main);
+      font-family: inherit;
+    }
+    .ov-card:hover, .ov-card.current {
+      border-color: var(--cyan);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(34, 211, 238, 0.2);
+    }
+    .ov-num { font-family: var(--font-en); font-size: 14px; font-weight: 700; color: var(--sand); margin-bottom: 6px; }
+    .ov-title { font-size: 19px; font-weight: 700; line-height: 1.35; }
+
+    /* Go-to-slide Modal */
+    #goto-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 31, 0.72);
+      backdrop-filter: blur(10px);
+      z-index: 70;
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+    #goto-modal.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .goto-box {
+      padding: 28px 34px;
+      border-radius: 20px;
+      background: #081535;
+      border: 1px solid rgba(34, 211, 238, 0.35);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 320px;
+    }
+    .goto-box input {
+      background: rgba(5, 11, 31, 0.9);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 24px;
+      color: #fff;
+      font-family: var(--font-en);
+      outline: none;
+    }
+
+    /* Keyframe animations for subtle continuous SVG flows */
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -48; }
+    }
+    .flow-dash {
+      stroke-dasharray: 12 12;
+      animation: dashFlow 1.4s linear infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 0.9; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+    .pulse-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pulseRing 2s ease-out infinite;
+    }
+
+    /* Pause offscreen SVG animations */
+    .slide:not(.active) .flow-dash,
+    .slide:not(.active) .pulse-ring {
+      animation-play-state: paused;
+    }
+
+    /* Reduced motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .fragment { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* =========================================================================
+       PRINT / PDF EXPORT (One slide per landscape 16:9 page)
+    ========================================================================= */
+    @page {
+      size: 1920px 1080px;
+      margin: 0;
+    }
+    @media print {
+      html, body {
+        width: auto;
+        height: auto;
+        overflow: visible !important;
+        background: #050B1F !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      #bg-canvas, #hud-bar, #progress-track, #notes-panel, #overview-modal, #goto-modal {
+        display: none !important;
+      }
+      #viewport {
+        position: static !important;
+        display: block !important;
+        overflow: visible !important;
+      }
+      #stage {
+        position: static !important;
+        width: 1920px !important;
+        height: auto !important;
+        transform: none !important;
+        overflow: visible !important;
+        background: none !important;
+        box-shadow: none !important;
+        border: none !important;
+      }
+      .slide {
+        position: relative !important;
+        width: 1920px !important;
+        height: 1080px !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        pointer-events: auto !important;
+        transform: none !important;
+        filter: none !important;
+        page-break-after: always !important;
+        break-after: page !important;
+        background: linear-gradient(135deg, #050B1F 0%, #0B1E4A 58%, #050B1F 100%) !important;
+      }
+      .slide:last-child { page-break-after: auto !important; break-after: auto !important; }
+      .fragment { opacity: 1 !important; transform: none !important; }
+      .bar-fill { width: var(--target-w, 80%) !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+  <div id="progress-track"><div id="progress-fill"></div></div>
+
+  <div id="viewport">
+    <main id="stage" role="region" aria-label="Presentation Slides">
+
+      <!-- ===================================================================
+           SLIDE 1: CINEMATIC TITLE
+      =================================================================== -->
+      <section class="slide active" data-slide="1">
+        <div class="hero-wrap">
+          <div class="slide-kicker anim-in" style="margin-bottom: 18px;">
+            <span class="dot"></span>
+            <span data-i18n="s1_kicker">مشروع تخرج هندسي — التوأم الرقمي v27</span>
+          </div>
+
+          <h1 class="hero-title-ar anim-in" data-i18n="s1_title">التوأم الرقمي لشبكة مياه الشرب بمدينة أسيوط الجديدة</h1>
+          <p class="hero-title-en anim-in">New Assiut City Water Distribution Network — Hydraulic-Stochastic Digital Twin (v27)</p>
+
+          <div class="hero-meta-row anim-in">
+            <div class="glass-cyan hero-card">
+              <div class="icon-box">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              </div>
+              <div>
+                <div class="hero-card-label" data-i18n="s1_presenter_lbl">إعداد وتقديم</div>
+                <div class="hero-card-val" data-i18n="s1_presenter">أحمد شعبان <span class="en" style="font-size:22px;color:var(--sky);font-weight:500;">Ahmed Shaban</span></div>
+              </div>
+            </div>
+
+            <div class="glass hero-card">
+              <div class="icon-box sand">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+              </div>
+              <div>
+                <div class="hero-card-label" data-i18n="s1_supervisor_lbl">إشراف علمي</div>
+                <div class="hero-card-val" data-i18n="s1_supervisor">د. عمرو أ. حسنين <span class="en" style="font-size:21px;color:var(--sand);font-weight:500;">Dr. Amr A. Hassanain</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:14px; margin-top:36px; flex-wrap:wrap;" class="anim-in">
+            <span class="chip">WNTR / EPANET 2.2 PDD</span>
+            <span class="chip sand">SimPy Monte Carlo (30 yr)</span>
+            <span class="chip">React 19 + MapLibre + Three.js</span>
+          </div>
+        </div>
+
+        <!-- Parallax Water Network Orb SVG -->
+        <svg class="hero-visual" id="hero-orb" viewBox="0 0 600 600" fill="none" aria-hidden="true">
+          <defs>
+            <radialGradient id="orbGrad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.28"/>
+              <stop offset="65%" stop-color="#0B1E4A" stop-opacity="0.1"/>
+              <stop offset="100%" stop-color="#050B1F" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <circle cx="300" cy="300" r="280" fill="url(#orbGrad)"/>
+          <circle cx="300" cy="300" r="230" stroke="#38BDF8" stroke-opacity="0.22" stroke-width="1.5" stroke-dasharray="8 8"/>
+          <circle cx="300" cy="300" r="165" stroke="#E9C98B" stroke-opacity="0.26" stroke-width="1.5"/>
+          <circle cx="300" cy="300" r="98" stroke="#22D3EE" stroke-opacity="0.4" stroke-width="2"/>
+          <!-- Stylized hydraulic network paths -->
+          <path class="draw-pipe flow-dash" d="M110 340 C170 250, 240 220, 300 220 C365 220, 420 270, 485 215" stroke="#22D3EE" stroke-width="3.5" stroke-linecap="round"/>
+          <path class="draw-pipe flow-dash" d="M135 415 C220 385, 290 340, 360 360 C425 380, 465 335, 505 290" stroke="#E9C98B" stroke-width="3" stroke-linecap="round"/>
+          <path class="draw-pipe" d="M300 220 L300 348 L220 380 M300 220 L395 260 L455 340" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="2"/>
+          <!-- Nodes -->
+          <g fill="#22D3EE">
+            <circle cx="110" cy="340" r="7"/><circle cx="300" cy="220" r="10"/><circle cx="485" cy="215" r="8"/>
+            <circle cx="300" cy="348" r="8" fill="#E9C98B"/><circle cx="395" cy="260" r="7" fill="#E9C98B"/>
+            <circle cx="220" cy="380" r="6"/><circle cx="505" cy="290" r="7" fill="#E9C98B"/>
+          </g>
+          <circle class="pulse-ring" cx="300" cy="220" r="14" stroke="#22D3EE" stroke-width="2"/>
+        </svg>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 2: THE PROBLEM
+      =================================================================== -->
+      <section class="slide" data-slide="2">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s2_kicker">لماذا نحتاج هذا المشروع؟</span></div>
+            <h2 class="slide-title" data-i18n="s2_title">ماذا يحدث لو انقطعت المياه عن المدينة؟</h2>
+            <p class="slide-subtitle" data-i18n="s2_sub">تشغيل شبكة مياه مدينة متنامية بدون أداة اختبار آمنة يعني أن كل قرار يُجرَّب مباشرةً على السكان.</p>
+          </div>
+          <span class="slide-badge" data-i18n="s2_badge">المشكلة الهندسية</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="glass problem-card fragment">
+              <div class="icon-box rose">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="card-h" data-i18n="s2_c1_h">أعطال مفاجئة وغير متوقعة</div>
+              <div class="card-p" data-i18n="s2_c1_p">كسر خط رئيسي أو توقف المحطة يقطع المياه عن آلاف السكان خلال ساعات قليلة.</div>
+            </div>
+
+            <div class="glass problem-card fragment">
+              <div class="icon-box amber">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              </div>
+              <div class="card-h" data-i18n="s2_c2_h">نمو سكاني متسارع</div>
+              <div class="card-p" data-i18n="s2_c2_p">متى ستعجز المحطة الحالية (<span class="num">405 L/s</span>) عن تغطية المدينة؟ نحتاج معرفة نقطة الانهيار قبل حدوثها.</div>
+            </div>
+
+            <div class="glass problem-card fragment">
+              <div class="icon-box">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+              </div>
+              <div class="card-h" data-i18n="s2_c3_h">قرارات تشغيل مكلفة</div>
+              <div class="card-p" data-i18n="s2_c3_p">هل نشتري مضخات جديدة أم نغيّر سياسة التحكم في الخزانات؟ التجربة في الواقع مكلفة وخطرة.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s2_plain">بدلاً من انتظار انقطاع المياه لنعرف أين الضعف، نبني نسخة رقمية نختبر فيها كل الأزمات بأمان.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 3: WHAT IS A DIGITAL TWIN?
+      =================================================================== -->
+      <section class="slide" data-slide="3">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s3_kicker">المفهوم الأساسي</span></div>
+            <h2 class="slide-title" data-i18n="s3_title">ما هو التوأم الرقمي (Digital Twin)؟</h2>
+            <p class="slide-subtitle" data-i18n="s3_sub">نسخة افتراضية دقيقة تحاكي فيزياء الشبكة وأعطالها وتصرف السكان، وترجع لنا بقرارات تشغيلية واضحة.</p>
+          </div>
+          <span class="slide-badge">Real &harr; Virtual Loop</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="glass" style="padding: 36px 40px;">
+            <svg viewBox="0 0 1660 440" width="100%" height="100%" style="max-height:430px;">
+              <defs>
+                <linearGradient id="pipeCyan" x1="0" y1="0" x2="1" y2="0">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="100%" stop-color="#22D3EE"/>
+                </linearGradient>
+                <linearGradient id="pipeSand" x1="1" y1="0" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#D4A857"/>
+                  <stop offset="100%" stop-color="#E9C98B"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Real Network Box (Right in RTL visual) -->
+              <g class="anim-in">
+                <rect x="1160" y="70" width="430" height="300" rx="28" fill="rgba(11,30,74,0.8)" stroke="#E9C98B" stroke-width="2.5"/>
+                <text x="1375" y="135" text-anchor="middle" fill="#E9C98B" font-size="24" font-weight="700" data-i18n-svg="s3_real_tag">العالم الحقيقي</text>
+                <text x="1375" y="185" text-anchor="middle" fill="#FFFFFF" font-size="34" font-weight="800" data-i18n-svg="s3_real_h">شبكة أسيوط الجديدة</text>
+                <text x="1375" y="240" text-anchor="middle" fill="#CBD5E1" font-size="22" data-i18n-svg="s3_real_l1">مواسير • مضخات • خزانات</text>
+                <text x="1375" y="280" text-anchor="middle" fill="#CBD5E1" font-size="22" data-i18n-svg="s3_real_l2">61 منطقة • 85,344 نسمة</text>
+                <rect x="1255" y="310" width="240" height="38" rx="19" fill="rgba(233,201,139,0.16)"/>
+                <text x="1375" y="336" text-anchor="middle" fill="#E9C98B" font-size="19" font-weight="700">design_v27-final.json</text>
+              </g>
+
+              <!-- Virtual Twin Box (Left) -->
+              <g class="anim-in">
+                <rect x="70" y="70" width="430" height="300" rx="28" fill="rgba(8,26,64,0.88)" stroke="#22D3EE" stroke-width="2.5"/>
+                <text x="285" y="135" text-anchor="middle" fill="#22D3EE" font-size="24" font-weight="700" data-i18n-svg="s3_virt_tag">العالم الافتراضي</text>
+                <text x="285" y="185" text-anchor="middle" fill="#FFFFFF" font-size="34" font-weight="800" data-i18n-svg="s3_virt_h">التوأم الرقمي v27</text>
+                <text x="285" y="240" text-anchor="middle" fill="#CBD5E1" font-size="22">EPANET PDD + SimPy MC</text>
+                <text x="285" y="280" text-anchor="middle" fill="#CBD5E1" font-size="22" data-i18n-svg="s3_virt_l2">وكلاء + خريطة 3D/2D تفاعلية</text>
+                <rect x="155" y="310" width="260" height="38" rx="19" fill="rgba(34,211,238,0.16)"/>
+                <text x="285" y="336" text-anchor="middle" fill="#22D3EE" font-size="19" font-weight="700" data-i18n-svg="s3_virt_pill">اختبار 30 سنة في دقائق</text>
+              </g>
+
+              <!-- Center Simulation Core -->
+              <g class="anim-in">
+                <circle cx="830" cy="220" r="108" fill="rgba(16,40,94,0.9)" stroke="#38BDF8" stroke-width="2.5"/>
+                <circle class="pulse-ring" cx="830" cy="220" r="108" stroke="#22D3EE" stroke-width="2"/>
+                <text x="830" y="210" text-anchor="middle" fill="#FFFFFF" font-size="28" font-weight="800" data-i18n-svg="s3_core_1">حلقة القرار</text>
+                <text x="830" y="248" text-anchor="middle" fill="#22D3EE" font-size="21" font-weight="600">What-If Engine</text>
+              </g>
+
+              <!-- Top Flow: Real -> Virtual -->
+              <path class="flow-dash" d="M1155 150 C1020 75, 640 75, 505 150" stroke="url(#pipeCyan)" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <rect x="670" y="32" width="320" height="44" rx="22" fill="#081636" stroke="#22D3EE" stroke-width="1.5"/>
+              <text x="830" y="61" text-anchor="middle" fill="#22D3EE" font-size="21" font-weight="700" data-i18n-svg="s3_flow_top">بيانات التصميم والمناسيب والطلب</text>
+
+              <!-- Bottom Flow: Virtual -> Real -->
+              <path class="flow-dash" d="M505 290 C640 365, 1020 365, 1155 290" stroke="url(#pipeSand)" stroke-width="5" fill="none" stroke-linecap="round"/>
+              <rect x="650" y="362" width="360" height="44" rx="22" fill="#081636" stroke="#E9C98B" stroke-width="1.5"/>
+              <text x="830" y="391" text-anchor="middle" fill="#E9C98B" font-size="21" font-weight="700" data-i18n-svg="s3_flow_bot">توصيات توسعة وتشغيل وطوارئ</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s3_plain">التوأم الرقمي يشبه «محاكي الطيران» لكن لشبكة المياه: ندرّب عليه القرارات قبل تطبيقها على المدينة الحقيقية.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 4: PROJECT AT A GLANCE (Animated Counters)
+      =================================================================== -->
+      <section class="slide" data-slide="4">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s4_kicker">المشروع في أرقام</span></div>
+            <h2 class="slide-title" data-i18n="s4_title">ملف تصميم هندسي واحد يقود المنصة بالكامل</h2>
+            <p class="slide-subtitle" data-i18n="s4_sub">جميع المحركات تعتمد على مصدر حقيقة واحد (<span class="en text-cyan">design_v27-final.json</span>) لضمان تطابق الأرقام.</p>
+          </div>
+          <span class="slide-badge">Single Source of Truth</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-3">
+            <div class="glass kpi-card anim-in">
+              <div><span class="kpi-value count-up" data-to="61" data-decimals="0">0</span></div>
+              <div class="kpi-label" data-i18n="s4_k1">منطقة سكنية وخدمية حقيقية</div>
+              <div class="kpi-sub" data-i18n="s4_k1s">مغطاة بالكامل بدون أي منطقة معزولة</div>
+            </div>
+
+            <div class="glass kpi-card anim-in">
+              <div><span class="kpi-value count-up" data-to="85344" data-decimals="0">0</span></div>
+              <div class="kpi-label" data-i18n="s4_k2">نسمة (السكان الحاليون)</div>
+              <div class="kpi-sub" data-i18n="s4_k2s">بإجمالي طلب سنوي ~6.98 مليون م³</div>
+            </div>
+
+            <div class="glass kpi-card anim-in">
+              <div><span class="kpi-value count-up" data-to="221.28" data-decimals="2">0</span><span class="kpi-unit">L/s</span></div>
+              <div class="kpi-label" data-i18n="s4_k3">متوسط الطلب على المياه</div>
+              <div class="kpi-sub" data-i18n="s4_k3s">التدفق اليومي المتوسط عبر الشبكة</div>
+            </div>
+
+            <div class="glass kpi-card anim-in">
+              <div><span class="kpi-value count-up text-amber" data-to="517.77" data-decimals="2">0</span><span class="kpi-unit">L/s</span></div>
+              <div class="kpi-label" data-i18n="s4_k4">ذروة الطلب (Peak Demand)</div>
+              <div class="kpi-sub" data-i18n="s4_k4s">أعلى من طاقة المحطة وتُغطّى بالخزانات</div>
+            </div>
+
+            <div class="glass kpi-card anim-in">
+              <div><span class="kpi-value count-up text-emerald" data-to="405" data-decimals="0">0</span><span class="kpi-unit">L/s</span></div>
+              <div class="kpi-label" data-i18n="s4_k5">طاقة محطة التنقية</div>
+              <div class="kpi-sub" data-i18n="s4_k5s">تعادل 35,000 m³/day من النيل</div>
+            </div>
+
+            <div class="glass kpi-card anim-in">
+              <div><span class="kpi-value count-up text-sand" data-to="15750" data-decimals="0">0</span><span class="kpi-unit">m³</span></div>
+              <div class="kpi-label" data-i18n="s4_k6">سعة التخزين المركّبة (7 خزانات)</div>
+              <div class="kpi-sub" data-i18n="s4_k6s">منها 14,000 m³ نشطة في 5 خزانات</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s4_plain">المشروع يغطي مدينة كاملة بأرقامها الحقيقية، والخزانات هي التي تسد الفارق حين يقفز الطلب وقت الذروة فوق طاقة المحطة.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 5: NETWORK JOURNEY (Animated SVG Flow)
+      =================================================================== -->
+      <section class="slide" data-slide="5">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s5_kicker">الشبكة الفيزيائية</span></div>
+            <h2 class="slide-title" data-i18n="s5_title">رحلة قطرة المياه: من النيل حتى 61 منطقة</h2>
+            <p class="slide-subtitle" data-i18n="s5_sub">خط مياه خام بطول <span class="num">22 km</span>، ثم معالجة ورفع عبر 5 محطات ضخ، وتوزيع في 3 مناطق ضغط.</p>
+          </div>
+          <span class="slide-badge">DN 800 mm &bull; 22 km</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="glass" style="padding: 28px 32px;">
+            <svg viewBox="0 0 1680 490" width="100%" height="100%" style="max-height:470px;">
+              <!-- Flowing pipe spine -->
+              <path id="journey-path" d="M 1570 140 L 1320 140 L 1060 140 L 790 140 L 520 140 L 230 140 C 140 140, 120 220, 120 265 C 120 330, 160 355, 240 355 L 1480 355"
+                    stroke="rgba(56,189,248,0.22)" stroke-width="14" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <path class="flow-dash" d="M 1570 140 L 1320 140 L 1060 140 L 790 140 L 520 140 L 230 140 C 140 140, 120 220, 120 265 C 120 330, 160 355, 240 355 L 1480 355"
+                    stroke="#22D3EE" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+              <!-- Top Row Stations (Right -> Left in RTL) -->
+              <g class="anim-in">
+                <rect x="1450" y="55" width="210" height="170" rx="20" fill="#091C47" stroke="#22D3EE" stroke-width="2"/>
+                <text x="1555" y="102" text-anchor="middle" fill="#22D3EE" font-size="22" font-weight="800" data-i18n-svg="s5_n1">مأخذ النيل</text>
+                <text x="1555" y="138" text-anchor="middle" fill="#E2E8F0" font-size="18" data-i18n-svg="s5_n1a">الضفة الشرقية</text>
+                <text x="1555" y="168" text-anchor="middle" fill="#94A3B8" font-size="17" data-i18n-svg="s5_n1b">شمال قناطر أسيوط</text>
+              </g>
+
+              <g class="anim-in">
+                <rect x="1185" y="55" width="215" height="170" rx="20" fill="#091C47" stroke="#38BDF8" stroke-width="2"/>
+                <text x="1292" y="102" text-anchor="middle" fill="#38BDF8" font-size="22" font-weight="800" data-i18n-svg="s5_n2">خط المياه الخام</text>
+                <text x="1292" y="142" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700">DN 800 mm</text>
+                <text x="1292" y="176" text-anchor="middle" fill="#E9C98B" font-size="21" font-weight="700">22 km</text>
+              </g>
+
+              <g class="anim-in">
+                <rect x="920" y="55" width="215" height="170" rx="20" fill="#091C47" stroke="#10B981" stroke-width="2"/>
+                <text x="1027" y="102" text-anchor="middle" fill="#10B981" font-size="22" font-weight="800" data-i18n-svg="s5_n3">محطة التنقية</text>
+                <text x="1027" y="142" text-anchor="middle" fill="#FFFFFF" font-size="25" font-weight="700">405 L/s</text>
+                <text x="1027" y="176" text-anchor="middle" fill="#CBD5E1" font-size="19">35,000 m³/day</text>
+              </g>
+
+              <g class="anim-in">
+                <rect x="650" y="55" width="220" height="170" rx="20" fill="#091C47" stroke="#E9C98B" stroke-width="2"/>
+                <text x="760" y="102" text-anchor="middle" fill="#E9C98B" font-size="22" font-weight="800" data-i18n-svg="s5_n4">5 محطات ضخ</text>
+                <text x="760" y="140" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">P-01 .. P-05</text>
+                <text x="760" y="174" text-anchor="middle" fill="#CBD5E1" font-size="18" data-i18n-svg="s5_n4b">احتياطي N+1 + مولدات</text>
+              </g>
+
+              <g class="anim-in">
+                <rect x="355" y="55" width="245" height="170" rx="20" fill="#091C47" stroke="#38BDF8" stroke-width="2"/>
+                <text x="477" y="102" text-anchor="middle" fill="#38BDF8" font-size="22" font-weight="800" data-i18n-svg="s5_n5">3 مناطق ضغط + 5 PRVs</text>
+                <text x="477" y="142" text-anchor="middle" fill="#FFFFFF" font-size="22" font-weight="700">HGL 124 / 136 / 148 m</text>
+                <text x="477" y="176" text-anchor="middle" fill="#CBD5E1" font-size="18" data-i18n-svg="s5_n5b">تنظيم الضغط حسب المنسوب</text>
+              </g>
+
+              <!-- Bottom Row Stations -->
+              <g class="anim-in">
+                <rect x="260" y="275" width="380" height="165" rx="20" fill="#091C47" stroke="#22D3EE" stroke-width="2"/>
+                <text x="450" y="320" text-anchor="middle" fill="#22D3EE" font-size="22" font-weight="800" data-i18n-svg="s5_n6">الخطوط الناقلة والمغذيات</text>
+                <text x="450" y="356" text-anchor="middle" fill="#FFFFFF" font-size="20" font-weight="600">MAN-01 • T1-A/B • M500 (M5-01/02) • H900</text>
+                <text x="450" y="392" text-anchor="middle" fill="#E9C98B" font-size="20" font-weight="700">+ 11 Feeders (FEED-01 .. 11)</text>
+              </g>
+
+              <g class="anim-in">
+                <rect x="700" y="275" width="430" height="165" rx="20" fill="#091C47" stroke="#E9C98B" stroke-width="2"/>
+                <text x="915" y="320" text-anchor="middle" fill="#E9C98B" font-size="22" font-weight="800" data-i18n-svg="s5_n7">التخزين: 15,750 m³ (14,000 نشط)</text>
+                <text x="915" y="356" text-anchor="middle" fill="#FFFFFF" font-size="19" font-weight="600">Active (5): T-G1, T-G2, T-RN, T-RH, T-Z1</text>
+                <text x="915" y="392" text-anchor="middle" fill="#94A3B8" font-size="18">Isolated (2): T-E1 (1,000 m³), T-RE (750 m³)</text>
+              </g>
+
+              <g class="anim-in">
+                <rect x="1190" y="275" width="340" height="165" rx="20" fill="rgba(16,185,129,0.14)" stroke="#10B981" stroke-width="2.5"/>
+                <text x="1360" y="325" text-anchor="middle" fill="#10B981" font-size="24" font-weight="800" data-i18n-svg="s5_n8">61 منطقة سكنية وخدمية</text>
+                <text x="1360" y="365" text-anchor="middle" fill="#FFFFFF" font-size="24" font-weight="700">85,344 <tspan font-size="19" fill="#CBD5E1" data-i18n-svg="s5_ppl">نسمة</tspan></text>
+                <text x="1360" y="402" text-anchor="middle" fill="#6EE7B7" font-size="19">221.28 avg / 517.77 peak L/s</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s5_plain">المياه تقطع 22 كم من النيل، تُنقّى وتُضخ عبر 3 مستويات ارتفاع، وتُخزَّن في 5 خزانات نشطة قبل الوصول لكل بيت.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 6: PRESSURE ZONES (Stacked Elevation Diagram)
+      =================================================================== -->
+      <section class="slide" data-slide="6">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s6_kicker">الهندسة الهيدروليكية للمناسيب</span></div>
+            <h2 class="slide-title" data-i18n="s6_title">3 مناطق ضغط لترويض تضاريس المدينة</h2>
+            <p class="slide-subtitle" data-i18n="s6_sub">تقسيم الشبكة إلى خطوط طاقة هيدروليكية (HGL) متدرجة يمنع انفجار المواسير المنخفضة وضعف الضغط في المرتفعات.</p>
+          </div>
+          <span class="slide-badge">HGL 124 / 136 / 148 m</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-60-40">
+            <!-- Stacked Elevation SVG -->
+            <div class="glass" style="padding: 28px;">
+              <svg viewBox="0 0 920 490" width="100%" height="460">
+                <!-- Elevation Axis -->
+                <line x1="70" y1="440" x2="70" y2="40" stroke="#64748B" stroke-width="2"/>
+                <text x="58" y="88" text-anchor="end" fill="#E9C98B" font-size="20" font-weight="700">148 m</text>
+                <text x="58" y="218" text-anchor="end" fill="#22D3EE" font-size="20" font-weight="700">136 m</text>
+                <text x="58" y="348" text-anchor="end" fill="#38BDF8" font-size="20" font-weight="700">124 m</text>
+
+                <!-- Zone 3 (High) -->
+                <g class="zone-tier">
+                  <rect x="570" y="65" width="310" height="375" rx="22" fill="rgba(233,201,139,0.12)" stroke="#E9C98B" stroke-width="2"/>
+                  <line x1="70" y1="82" x2="880" y2="82" stroke="#E9C98B" stroke-dasharray="7 7" stroke-opacity="0.5"/>
+                  <text x="725" y="128" text-anchor="middle" fill="#E9C98B" font-size="28" font-weight="800" data-i18n-svg="s6_z3">المنطقة المرتفعة</text>
+                  <text x="725" y="172" text-anchor="middle" fill="#FFFFFF" font-size="38" font-weight="700">HGL 148 m</text>
+                  <text x="725" y="220" text-anchor="middle" fill="#CBD5E1" font-size="20" data-i18n-svg="s6_z3d">أعلى منسوب في المدينة</text>
+                  <rect x="615" y="265" width="220" height="44" rx="12" fill="rgba(233,201,139,0.18)"/>
+                  <text x="725" y="294" text-anchor="middle" fill="#E9C98B" font-size="19" font-weight="700">T-RH / T-Z1 / H900</text>
+                </g>
+
+                <!-- Zone 2 (Mid) -->
+                <g class="zone-tier">
+                  <rect x="335" y="195" width="215" height="245" rx="22" fill="rgba(34,211,238,0.12)" stroke="#22D3EE" stroke-width="2"/>
+                  <line x1="70" y1="212" x2="550" y2="212" stroke="#22D3EE" stroke-dasharray="7 7" stroke-opacity="0.5"/>
+                  <text x="442" y="254" text-anchor="middle" fill="#22D3EE" font-size="25" font-weight="800" data-i18n-svg="s6_z2">المنطقة المتوسطة</text>
+                  <text x="442" y="300" text-anchor="middle" fill="#FFFFFF" font-size="34" font-weight="700">HGL 136 m</text>
+                  <text x="442" y="346" text-anchor="middle" fill="#CBD5E1" font-size="19">M500 / T-RN</text>
+                </g>
+
+                <!-- Zone 1 (Low) -->
+                <g class="zone-tier">
+                  <rect x="100" y="325" width="215" height="115" rx="22" fill="rgba(56,189,248,0.14)" stroke="#38BDF8" stroke-width="2"/>
+                  <text x="207" y="368" text-anchor="middle" fill="#38BDF8" font-size="24" font-weight="800" data-i18n-svg="s6_z1">المنطقة المنخفضة</text>
+                  <text x="207" y="408" text-anchor="middle" fill="#FFFFFF" font-size="30" font-weight="700">HGL 124 m</text>
+                </g>
+
+                <!-- Lifting pumps arrows -->
+                <path class="flow-dash" d="M 315 355 L 335 315 M 550 250 L 570 190" stroke="#10B981" stroke-width="5" stroke-linecap="round"/>
+              </svg>
+            </div>
+
+            <!-- Right info cards -->
+            <div style="display:flex; flex-direction:column; gap:22px;">
+              <div class="glass anim-in" style="padding:26px 28px;">
+                <div style="display:flex; align-items:center; gap:14px; margin-bottom:10px;">
+                  <span class="chip emerald">N+1 Redundancy</span>
+                  <span class="chip sand">Backup Generators</span>
+                </div>
+                <div class="card-h" style="font-size:28px;" data-i18n="s6_c1_h">5 محطات ضخ (P-01 .. P-05)</div>
+                <div class="card-p" style="font-size:23px; margin-top:6px;" data-i18n="s6_c1_p">كل محطة بها وحدة احتياطية جاهزة ومولد كهرباء، لرفع المياه بين المستويات دون انقطاع.</div>
+              </div>
+
+              <div class="glass anim-in" style="padding:26px 28px;">
+                <div class="card-h" style="font-size:28px;" data-i18n="s6_c2_h">5 صمامات تخفيض ضغط (PRVs)</div>
+                <div class="card-p" style="font-size:23px; margin-top:6px;" data-i18n="s6_c2_p">تحمي المناطق المنخفضة من الضغط الزائد وتثبّت التشغيل بدون ذبذبة متقطعة.</div>
+              </div>
+
+              <div class="glass anim-in" style="padding:24px 28px;">
+                <div class="card-h" style="font-size:26px;" data-i18n="s6_c3_h">الخزانات النشطة مقابل المعزولة</div>
+                <div class="card-p" style="font-size:22px; margin-top:6px;">
+                  <span class="text-cyan en">14,000 m³</span> <span data-i18n="s6_c3_a">نشطة (5 خزانات)</span> &bull;
+                  <span class="text-amber en">1,750 m³</span> <span data-i18n="s6_c3_b">معزولة (T-E1, T-RE)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s6_plain">المدينة ليست مستوية؛ لذلك نقسمها إلى 3 درجات ارتفاع بمضخات ترفع الماء للأعلى وصمامات تهدّئه في الأسفل.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 7: SYSTEM ARCHITECTURE
+      =================================================================== -->
+      <section class="slide" data-slide="7">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s7_kicker">معمارية المنصة</span></div>
+            <h2 class="slide-title" data-i18n="s7_title">5 طبقات متكاملة من البيانات حتى الواجهة ثلاثية الأبعاد</h2>
+            <p class="slide-subtitle" data-i18n="s7_sub">كل طبقة تؤدي دوراً محدداً وتتصل بالتالية عبر عقود بيانات مُتحقَّق منها آلياً.</p>
+          </div>
+          <span class="slide-badge">End-to-End Pipeline</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="arch-flow">
+            <div class="glass arch-card fragment">
+              <div class="arch-step">01 / SOURCE</div>
+              <div class="icon-box sand"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></div>
+              <div class="arch-title" data-i18n="s7_l1_t">ملف التصميم الهندسي</div>
+              <div class="arch-tech">design_v27-final.json</div>
+              <div class="arch-desc" data-i18n="s7_l1_d">61 منطقة، مواسير، خزانات، مضخات، ومناسيب حقيقية.</div>
+            </div>
+
+            <div class="glass-cyan arch-card fragment">
+              <div class="arch-step">02 / HYDRAULICS</div>
+              <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+              <div class="arch-title" data-i18n="s7_l2_t">المحرك الهيدروليكي</div>
+              <div class="arch-tech">WNTR / EPANET 2.2</div>
+              <div class="arch-desc" data-i18n="s7_l2_d">محاكاة الضغط والتدفق بنموذج PDD (ضغط مطلوب 15m، C=130).</div>
+            </div>
+
+            <div class="glass arch-card fragment">
+              <div class="arch-step">03 / STOCHASTIC</div>
+              <div class="icon-box sand"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.5" fill="currentColor"/></svg></div>
+              <div class="arch-title" data-i18n="s7_l3_t">المحرك العشوائي</div>
+              <div class="arch-tech">SimPy Monte Carlo</div>
+              <div class="arch-desc" data-i18n="s7_l3_d">30 سنة محاكاة، تيارات SHA-256 مستقلة، وتوزيع واعٍ بالمنسوب.</div>
+            </div>
+
+            <div class="glass arch-card fragment">
+              <div class="arch-step">04 / AGENTS</div>
+              <div class="icon-box emerald"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+              <div class="arch-title" data-i18n="s7_l4_t">طبقة الوكلاء</div>
+              <div class="arch-tech">Tanks • Trucks • Crews</div>
+              <div class="arch-desc" data-i18n="s7_l4_d">خزانات أسطح (65%)، 4 فناطيس طوارئ، وفرق صيانة متنقلة.</div>
+            </div>
+
+            <div class="glass-cyan arch-card fragment">
+              <div class="arch-step">05 / WEB TWIN</div>
+              <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+              <div class="arch-title" data-i18n="s7_l5_t">التوأم التفاعلي للويب</div>
+              <div class="arch-tech">React 19 • MapLibre • 3D</div>
+              <div class="arch-desc" data-i18n="s7_l5_d">خريطة 3D/2D ولوحة تحليلات من 10 أقسام على GitHub Pages.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s7_plain">ملف واحد يصف المدينة، محرك يحسب فيزياء الماء، محرك يختبر الأعطال، وكلاء يتصرفون وقت الأزمة، وشاشة تعرض كل شيء بوضوح.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 8: HYDRAULIC ENGINE (WNTR / EPANET PDD)
+      =================================================================== -->
+      <section class="slide" data-slide="8">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s8_kicker">فيزياء الشبكة</span></div>
+            <h2 class="slide-title" data-i18n="s8_title">المحرك الهيدروليكي: الطلب المعتمد على الضغط (PDD)</h2>
+            <p class="slide-subtitle" data-i18n="s8_sub">عبر <span class="en text-cyan">WNTR / EPANET 2.2</span> ومعامل احتكاك <span class="en text-sand">Hazen-Williams C = 130</span>، لا نفترض وصول المياه إذا انهار الضغط.</p>
+          </div>
+          <span class="slide-badge">P_req = 15 m &bull; C = 130</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-60-40">
+            <!-- Animated PDD Curve SVG -->
+            <div class="glass" style="padding: 30px;">
+              <div style="font-size:24px; font-weight:700; color:var(--sand); margin-bottom:14px;" data-i18n="s8_chart_t">منحنى التدفق الواصل مقابل الضغط (PDD Curve)</div>
+              <svg viewBox="0 0 880 390" width="100%" height="360">
+                <!-- Grid -->
+                <line x1="90" y1="330" x2="830" y2="330" stroke="#64748B" stroke-width="2"/>
+                <line x1="90" y1="330" x2="90" y2="35" stroke="#64748B" stroke-width="2"/>
+                <line x1="90" y1="75" x2="830" y2="75" stroke="#334155" stroke-dasharray="6 6"/>
+                <line x1="480" y1="330" x2="480" y2="75" stroke="#E9C98B" stroke-dasharray="7 7" stroke-width="2"/>
+
+                <!-- Labels -->
+                <text x="76" y="82" text-anchor="end" fill="#10B981" font-size="20" font-weight="700">100%</text>
+                <text x="76" y="205" text-anchor="end" fill="#94A3B8" font-size="18">50%</text>
+                <text x="76" y="335" text-anchor="end" fill="#94A3B8" font-size="18">0%</text>
+                <text x="90" y="368" text-anchor="middle" fill="#94A3B8" font-size="19">0 m</text>
+                <text x="480" y="368" text-anchor="middle" fill="#E9C98B" font-size="22" font-weight="700">15 m (Required)</text>
+                <text x="800" y="368" text-anchor="middle" fill="#94A3B8" font-size="19">30 m</text>
+
+                <!-- Shaded deficit zone -->
+                <path d="M 90 330 Q 210 110, 480 75 L 480 330 Z" fill="rgba(245,158,11,0.12)"/>
+                <text x="285" y="275" text-anchor="middle" fill="#FCD34D" font-size="21" font-weight="700" data-i18n-svg="s8_zone_part">تدفق جزئي (عجز)</text>
+                <text x="655" y="145" text-anchor="middle" fill="#6EE7B7" font-size="22" font-weight="700" data-i18n-svg="s8_zone_full">تغطية كاملة 100%</text>
+
+                <!-- PDD Curve -->
+                <path id="pdd-curve" d="M 90 330 Q 210 110, 480 75 L 820 75" stroke="#22D3EE" stroke-width="6" fill="none" stroke-linecap="round"/>
+                <circle id="pdd-dot" cx="480" cy="75" r="11" fill="#E9C98B" stroke="#050B1F" stroke-width="3"/>
+              </svg>
+            </div>
+
+            <!-- Pressure Gauge + Key Points -->
+            <div style="display:flex; flex-direction:column; gap:22px;">
+              <div class="glass-cyan anim-in" style="padding:26px; text-align:center;">
+                <svg viewBox="0 0 340 190" width="310" height="175" style="margin:0 auto; display:block;">
+                  <path d="M 40 165 A 130 130 0 0 1 300 165" stroke="rgba(148,163,184,0.22)" stroke-width="20" fill="none" stroke-linecap="round"/>
+                  <path id="gauge-pdd-arc" d="M 40 165 A 130 130 0 0 1 300 165" stroke="#22D3EE" stroke-width="20" fill="none" stroke-linecap="round" stroke-dasharray="408" stroke-dashoffset="408"/>
+                  <text x="170" y="138" text-anchor="middle" fill="#FFFFFF" font-size="44" font-weight="700" font-family="Space Grotesk">15 m</text>
+                  <text x="170" y="172" text-anchor="middle" fill="#E9C98B" font-size="20" font-weight="700" data-i18n-svg="s8_g_lbl">الضغط المطلوب للتغطية الكاملة</text>
+                </svg>
+              </div>
+
+              <div class="glass anim-in" style="padding:24px 28px;">
+                <div class="card-h" style="font-size:26px; margin-bottom:10px;" data-i18n="s8_why_h">لماذا PDD وليس DDA؟</div>
+                <div class="card-p" style="font-size:22px;" data-i18n="s8_why_p">النموذج التقليدي (DDA) يفترض أن الماء يصل حتى لو انخفض الضغط؛ أما <span class="en text-cyan">PDD</span> فيحسب بدقة كمية العجز الحقيقية في الأدوار العليا وقت الأعطال.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s8_plain">كلما قل ضغط المياه في الماسورة قلّت المياه التي تصل للصنبور — ومحركنا يحسب هذا الانخفاض بواقعية هندسية.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 9: STOCHASTIC ENGINE (SimPy Monte Carlo)
+      =================================================================== -->
+      <section class="slide" data-slide="9">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s9_kicker">محاكاة الأعطال وعدم اليقين</span></div>
+            <h2 class="slide-title" data-i18n="s9_title">محرك SimPy Monte Carlo: اختبار 30 سنة متتالية</h2>
+            <p class="slide-subtitle" data-i18n="s9_sub">الأعطال لا تحدث في موعد ثابت؛ لذلك نُجري 30 عاماً عشوائياً بتيارات <span class="en text-cyan">SHA-256</span> مستقلة للمقارنة العادلة.</p>
+          </div>
+          <span class="slide-badge">30 Years &bull; SHA-256 RNG</span>
+        </div>
+
+        <div class="slide-body">
+          <!-- Timeline Bar: 720h warm-up -> 8,760h counted year -->
+          <div class="glass anim-in" style="padding: 28px 34px; margin-bottom: 26px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+              <span style="font-size:26px; font-weight:800;" data-i18n="s9_tl_h">هيكل كل سنة محاكاة (مكررة 30 مرة)</span>
+              <span class="chip sand" data-i18n="s9_tl_chip">توزيع إمداد واعٍ بالمنسوب</span>
+            </div>
+            <div style="display:grid; grid-template-columns: 18% 82%; gap: 12px; align-items:center;">
+              <div style="background:rgba(245,158,11,0.18); border:1px dashed var(--amber); border-radius:14px; padding:18px 16px; text-align:center;">
+                <div class="en" style="font-size:28px; font-weight:700; color:var(--amber);">720 h</div>
+                <div style="font-size:19px; color:#FDE68A; margin-top:4px;" data-i18n="s9_warm">إحماء (مستبعد)</div>
+              </div>
+              <div style="background:linear-gradient(90deg, rgba(34,211,238,0.16), rgba(16,185,129,0.2)); border:1px solid var(--cyan); border-radius:14px; padding:18px 24px; display:flex; justify-content:space-between; align-items:center;">
+                <div>
+                  <div class="en" style="font-size:30px; font-weight:700; color:#fff;">8,760 h <span style="font-size:21px; color:var(--cyan); font-weight:500;">Counted Simulation Year</span></div>
+                  <div style="font-size:20px; color:var(--text-soft); margin-top:4px;" data-i18n="s9_year_d">حساب ساعات العجز، الحجم غير المخدوم، والموثوقية بدقة ساعية</div>
+                </div>
+                <span class="chip emerald">SHA-256 Streams</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Reliability Stats -->
+          <div class="grid-4">
+            <div class="glass anim-in" style="padding:24px;">
+              <div class="kpi-value" style="font-size:46px;">2.90<span class="kpi-unit">/yr</span></div>
+              <div class="kpi-label" style="font-size:22px;" data-i18n="s9_m1">معدل كسور المواسير</div>
+              <div class="kpi-sub">MTBF 3,020.7 h &bull; MTTR 5.32 h</div>
+            </div>
+            <div class="glass anim-in" style="padding:24px;">
+              <div class="kpi-value text-sand" style="font-size:46px;">292.7<span class="kpi-unit">h</span></div>
+              <div class="kpi-label" style="font-size:22px;" data-i18n="s9_m2">متوسط زمن عطل المضخة</div>
+              <div class="kpi-sub">Pump MTTR 7.44 h</div>
+            </div>
+            <div class="glass anim-in" style="padding:24px;">
+              <div class="kpi-value text-emerald" style="font-size:46px;">~1.3<span class="kpi-unit">%</span></div>
+              <div class="kpi-label" style="font-size:22px;" data-i18n="s9_m3">إشغال فرق الصيانة</div>
+              <div class="kpi-sub" data-i18n="s9_m3s">استجابة سريعة دون تراكم</div>
+            </div>
+            <div class="glass-cyan anim-in" style="padding:24px;">
+              <div style="font-size:26px; font-weight:800; color:var(--cyan); margin-bottom:8px;" data-i18n="s9_m4">لماذا SHA-256؟</div>
+              <div style="font-size:20px; color:var(--text-soft); line-height:1.45;" data-i18n="s9_m4s">يضمن أن نفس الأعطال بالضبط تحدث عند مقارنة سياستين، فلا تتدخل الصدفة في النتيجة.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s9_plain">نُشغّل المدينة 30 سنة افتراضية بكسور وأعطال واقعية، ونثبّت «حظ الأعطال» لنقارن الحلول بعدالة تامة.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 10: AGENT LAYER (Animated Mini-Map)
+      =================================================================== -->
+      <section class="slide" data-slide="10">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s10_kicker">طبقة الوكلاء والاستجابة</span></div>
+            <h2 class="slide-title" data-i18n="s10_title">كيف يخفف السكان وفرق الطوارئ أثر الانقطاع؟</h2>
+            <p class="slide-subtitle" data-i18n="s10_sub">الشبكة ليست مواسير فقط؛ خزانات الأسطح وفناطيس المياه وفرق الصيانة تغير النتيجة جذرياً.</p>
+          </div>
+          <span class="slide-badge">Agent-Based Layer</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-45-55">
+            <!-- 3 Agent Cards -->
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="glass anim-in" style="padding:22px 26px; display:flex; gap:18px; align-items:center;">
+                <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+                <div>
+                  <div class="card-h" style="font-size:26px;" data-i18n="s10_a1_h">خزانات الأسطح المنزلية</div>
+                  <div class="card-p" style="font-size:21px;" data-i18n="s10_a1_p">سعة <span class="num text-cyan">4 h</span> من متوسط الطلب، بنسبة انتشار <span class="num text-sand">65%</span> من المباني.</div>
+                </div>
+              </div>
+
+              <div class="glass-cyan anim-in" style="padding:22px 26px; display:flex; gap:18px; align-items:center;">
+                <div class="icon-box sand"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+                <div>
+                  <div class="card-h" style="font-size:26px;" data-i18n="s10_a2_h">أسطول فناطيس الطوارئ</div>
+                  <div class="card-p" style="font-size:21px;" data-i18n="s10_a2_p"><span class="num text-sand">4</span> سيارات × <span class="num text-cyan">20 m³</span>، بدورة إمداد كل <span class="num">2 h</span> للمناطق المتضررة.</div>
+                </div>
+              </div>
+
+              <div class="glass anim-in" style="padding:22px 26px; display:flex; gap:18px; align-items:center;">
+                <div class="icon-box emerald"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+                <div>
+                  <div class="card-h" style="font-size:26px;" data-i18n="s10_a3_h">فرق الصيانة المتنقلة</div>
+                  <div class="card-p" style="font-size:21px;" data-i18n="s10_a3_p"><span class="num text-emerald">2</span> فريق افتراضي بسرعة انتقال <span class="num">25 km/h</span> لإصلاح الكسور.</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Animated Dispatch Mini-Map SVG -->
+            <div class="glass" style="padding:24px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                <span style="font-size:22px; font-weight:700; color:var(--sand);" data-i18n="s10_map_t">خريطة تحرك أسطول الطوارئ والصيانة</span>
+                <span class="chip">Live Dispatch Sim</span>
+              </div>
+              <svg viewBox="0 0 760 410" width="100%" height="390">
+                <!-- Road/Pipe grid -->
+                <path d="M 110 210 L 340 120 L 630 110 M 110 210 L 370 295 L 640 285 M 340 120 L 370 295" stroke="rgba(56,189,248,0.28)" stroke-width="4" fill="none"/>
+                <path class="flow-dash" d="M 110 210 L 340 120 L 630 110" stroke="#E9C98B" stroke-width="3" fill="none"/>
+                <path class="flow-dash" d="M 110 210 L 370 295 L 640 285" stroke="#22D3EE" stroke-width="3" fill="none"/>
+
+                <!-- Depot -->
+                <rect x="46" y="165" width="128" height="90" rx="16" fill="#0B2256" stroke="#22D3EE" stroke-width="2.5"/>
+                <text x="110" y="205" text-anchor="middle" fill="#22D3EE" font-size="19" font-weight="800" data-i18n-svg="s10_depot">مركز الإمداد</text>
+                <text x="110" y="232" text-anchor="middle" fill="#CBD5E1" font-size="16">4 Trucks • 2 Crews</text>
+
+                <!-- Affected Areas -->
+                <g>
+                  <circle class="pulse-ring" cx="630" cy="110" r="24" stroke="#F43F5E" stroke-width="2.5"/>
+                  <circle cx="630" cy="110" r="22" fill="rgba(244,63,94,0.25)" stroke="#F43F5E" stroke-width="2.5"/>
+                  <text x="630" y="72" text-anchor="middle" fill="#FDA4AF" font-size="19" font-weight="700" data-i18n-svg="s10_z1">منطقة عجز (أ)</text>
+                </g>
+                <g>
+                  <circle class="pulse-ring" cx="640" cy="285" r="24" stroke="#F59E0B" stroke-width="2.5"/>
+                  <circle cx="640" cy="285" r="22" fill="rgba(245,158,11,0.25)" stroke="#F59E0B" stroke-width="2.5"/>
+                  <text x="640" y="340" text-anchor="middle" fill="#FCD34D" font-size="19" font-weight="700" data-i18n-svg="s10_z2">موقع كسر (ب)</text>
+                </g>
+
+                <!-- Moving Truck 1 -->
+                <g id="agent-truck-1">
+                  <rect x="-26" y="-15" width="52" height="30" rx="8" fill="#E9C98B" stroke="#050B1F" stroke-width="2"/>
+                  <text x="0" y="5" text-anchor="middle" fill="#050B1F" font-size="14" font-weight="800">20m³</text>
+                </g>
+                <!-- Moving Crew 1 -->
+                <g id="agent-crew-1">
+                  <circle cx="0" cy="0" r="15" fill="#10B981" stroke="#050B1F" stroke-width="2"/>
+                  <text x="0" y="5" text-anchor="middle" fill="#050B1F" font-size="13" font-weight="800">FIX</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s10_plain">خزانات الأسطح تشتري وقتاً للسكان، والفناطيس تعوض النقص، وفرق الصيانة تُسرّع عودة الشبكة.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 11: BASE RESULTS (KPIs + Reliability Gauge + -50.4% Bar)
+      =================================================================== -->
+      <section class="slide" data-slide="11">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s11_kicker">النتائج الأساسية (30 سنة مونت كارلو)</span></div>
+            <h2 class="slide-title" data-i18n="s11_title">طبقة الوكلاء تخفض العجز المائي بأكثر من النصف (-50.4%)</h2>
+            <p class="slide-subtitle" data-i18n="s11_sub">من إجمالي طلب سنوي يقارب <span class="num text-sand">6.98 M m³/yr</span>، تقفز الموثوقية الحجمية إلى <span class="num text-emerald">99.986%</span>.</p>
+          </div>
+          <span class="slide-badge">30-Year Baseline</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-45-55">
+            <!-- Reliability Gauge -->
+            <div class="glass-cyan anim-in" style="padding:32px; text-align:center;">
+              <div style="font-size:25px; font-weight:700; color:var(--sand); margin-bottom:14px;" data-i18n="s11_g_h">الموثوقية الحجمية (Volumetric Reliability)</div>
+              <svg viewBox="0 0 380 230" width="360" height="215" style="margin:0 auto; display:block;">
+                <path d="M 45 190 A 145 145 0 0 1 335 190" stroke="rgba(148,163,184,0.2)" stroke-width="24" fill="none" stroke-linecap="round"/>
+                <path id="rel-gauge" d="M 45 190 A 145 145 0 0 1 335 190" stroke="#10B981" stroke-width="24" fill="none" stroke-linecap="round" stroke-dasharray="455" stroke-dashoffset="455"/>
+                <text x="190" y="148" text-anchor="middle" fill="#FFFFFF" font-size="48" font-weight="700" font-family="Space Grotesk">99.986%</text>
+                <text x="190" y="186" text-anchor="middle" fill="#6EE7B7" font-size="21" font-weight="600" font-family="Space Grotesk">99.971% &rarr; 99.986%</text>
+              </svg>
+              <div style="margin-top:16px; padding-top:16px; border-top:1px solid rgba(148,163,184,0.2); display:flex; justify-content:space-around;">
+                <div>
+                  <div style="font-size:19px; color:var(--text-muted);" data-i18n="s11_no_ag">بدون وكلاء</div>
+                  <div class="en" style="font-size:28px; font-weight:700; color:var(--amber);">11.50 ± 9.71 h/yr</div>
+                  <div class="en" style="font-size:17px; color:var(--text-muted);">95% CI: 7.88–15.12</div>
+                </div>
+                <div>
+                  <div style="font-size:19px; color:var(--text-muted);" data-i18n="s11_w_ag">مع الوكلاء</div>
+                  <div class="en" style="font-size:28px; font-weight:700; color:var(--emerald);">10.67 h/yr</div>
+                  <div style="font-size:17px; color:#6EE7B7;" data-i18n="s11_sh_lbl">ساعات عجز سنوياً</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Unserved Volume -50.4% Breakdown -->
+            <div class="glass anim-in" style="padding:32px 34px; display:flex; flex-direction:column; gap:24px;">
+              <div style="display:flex; justify-content:space-between; align-items:center;">
+                <span style="font-size:28px; font-weight:800;" data-i18n="s11_vol_h">الحجم غير المخدوم (m³/yr)</span>
+                <span class="chip emerald" style="font-size:24px;">-50.4%</span>
+              </div>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:22px; margin-bottom:8px;">
+                  <span data-i18n="s11_b1">بدون وكلاء (الشبكة فقط)</span>
+                  <span class="en text-amber" style="font-weight:700;">2,001.1 m³/yr</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill amber" data-width="100%" style="--target-w:100%;"></div></div>
+              </div>
+
+              <div>
+                <div style="display:flex; justify-content:space-between; font-size:22px; margin-bottom:8px;">
+                  <span data-i18n="s11_b2">مع خزانات الأسطح والفناطيس</span>
+                  <span class="en text-emerald" style="font-weight:700;">992.3 m³/yr</span>
+                </div>
+                <div class="bar-track"><div class="bar-fill emerald" data-width="49.6%" style="--target-w:49.6%;"></div></div>
+              </div>
+
+              <div class="grid-2" style="margin-top:6px;">
+                <div style="padding:18px 20px; border-radius:16px; background:rgba(34,211,238,0.1); border:1px solid rgba(34,211,238,0.28);">
+                  <div class="en text-cyan" style="font-size:32px; font-weight:700;">757.3 m³</div>
+                  <div style="font-size:20px; color:var(--text-soft); margin-top:4px;" data-i18n="s11_rt">وفّرتها خزانات الأسطح</div>
+                </div>
+                <div style="padding:18px 20px; border-radius:16px; background:rgba(233,201,139,0.1); border:1px solid rgba(233,201,139,0.3);">
+                  <div class="en text-sand" style="font-size:32px; font-weight:700;">236.8 m³</div>
+                  <div style="font-size:20px; color:var(--text-soft); margin-top:4px;" data-i18n="s11_tr">عوّضتها الفناطيس (4 سيارات)</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s11_plain">الشبكة موثوقة جداً في الوضع الحالي، ووجود خزانات الأسطح والفناطيس يقطع كمية المياه المفقودة إلى النصف.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 12: WHAT CAUSES SHORTAGES? (Paired Attribution)
+      =================================================================== -->
+      <section class="slide" data-slide="12">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s12_kicker">تحليل الأسباب الجذرية (Paired Attribution)</span></div>
+            <h2 class="slide-title" data-i18n="s12_title">ما الذي يسبب الانقطاعات فعلياً؟</h2>
+            <p class="slide-subtitle" data-i18n="s12_sub">بفضل تيارات <span class="en text-cyan">SHA-256</span> المقترنة، عزلنا أثر كل مصدر عطل على حدة.</p>
+          </div>
+          <span class="slide-badge">Root Cause Proof</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="glass" style="padding: 40px 44px;">
+            <div class="bar-list" style="gap: 32px;">
+              <div class="bar-row">
+                <div class="bar-label" data-i18n="s12_r1">كسور المواسير (Pipe Breaks)</div>
+                <div class="bar-track" style="height:46px;"><div class="bar-fill rose" data-width="100%" style="--target-w:100%;"></div></div>
+                <div class="bar-val text-rose">+7.23 ± 1.57 h/yr</div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-label" data-i18n="s12_r2">أعطال محطة التنقية (Plant Failures)</div>
+                <div class="bar-track" style="height:46px;"><div class="bar-fill amber" data-width="58.5%" style="--target-w:58.5%;"></div></div>
+                <div class="bar-val text-amber">+4.23 ± 1.14 h/yr</div>
+              </div>
+
+              <div class="bar-row">
+                <div class="bar-label" data-i18n="s12_r3">أعطال المضخات الفردية (Pump Failures)</div>
+                <div class="bar-track" style="height:46px;"><div class="bar-fill emerald" data-width="2%" style="--target-w:2%;"></div></div>
+                <div class="bar-val text-emerald">0.00 h/yr</div>
+              </div>
+            </div>
+
+            <div class="glass-cyan anim-in" style="margin-top:38px; padding:24px 30px; display:flex; align-items:center; gap:20px;">
+              <div class="icon-box emerald">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              <div>
+                <div style="font-size:28px; font-weight:800; color:#6EE7B7;" data-i18n="s12_proof_h">إثبات هندسي: نظام الاحتياطي N+1 يعمل بكفاءة 100%</div>
+                <div style="font-size:23px; color:var(--text-soft); margin-top:4px;" data-i18n="s12_proof_p">أعطال المضخات الفردية لا تسبب أي ساعة عجز واحدة (<span class="en">0.00 h/yr</span>)، بينما تبقى كسور المواسير السبب الأول للانقطاع.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s12_plain">المضخات الاحتياطية تحمي المدينة تماماً، لكن كسور المواسير وأعطال المحطة هما السبب الحقيقي لأي انقطاع.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 13: SMART CONTROL POLICIES
+      =================================================================== -->
+      <section class="slide" data-slide="13">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s13_kicker">التحكم الذكي في الخزانات والصمامات</span></div>
+            <h2 class="slide-title" data-i18n="s13_title">سياسات التحكم الذكي: تقليل إجهاد الصمامات بنسبة 40.5%</h2>
+            <p class="slide-subtitle" data-i18n="s13_sub">مقارنة التشغيل التقليدي (<span class="en">legacy</span>) مع <span class="en text-cyan">hysteresis</span> و <span class="en text-emerald">demand_aware</span> دون أي تكلفة إنشائية.</p>
+          </div>
+          <span class="slide-badge">0 Intermittent PRV Cycles</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <!-- T-RH Valve Cycles Reduction -->
+            <div class="glass anim-in" style="padding:32px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;">
+                <span style="font-size:28px; font-weight:800;" data-i18n="s13_c1_h">دورات صمام خزان T-RH (سنوياً)</span>
+                <span class="chip emerald">-40.5%</span>
+              </div>
+              <div class="bar-list" style="gap:20px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:22px; margin-bottom:6px;">
+                    <span class="en">legacy</span><span class="en text-rose" style="font-weight:700;">1,821.9 cycles/yr</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill rose" data-width="100%" style="--target-w:100%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:22px; margin-bottom:6px;">
+                    <span class="en">hysteresis</span><span class="en text-cyan" style="font-weight:700;">1,084.1 cycles/yr</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" data-width="59.5%" style="--target-w:59.5%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:22px; margin-bottom:6px;">
+                    <span class="en">demand_aware</span><span class="en text-emerald" style="font-weight:700;">1,088.6 cycles/yr</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill emerald" data-width="59.8%" style="--target-w:59.8%;"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- T-Z1 Activation -->
+            <div class="glass-cyan anim-in" style="padding:32px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:22px;">
+                <span style="font-size:28px; font-weight:800;" data-i18n="s13_c2_h">تفعيل خزان T-Z1 الخامل (سنوياً)</span>
+                <span class="chip sand">Active Storage</span>
+              </div>
+              <div class="bar-list" style="gap:20px;">
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:22px; margin-bottom:6px;">
+                    <span class="en">legacy</span><span class="en text-muted" style="font-weight:700;">1.7 cycles/yr</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill amber" data-width="3%" style="--target-w:3%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:22px; margin-bottom:6px;">
+                    <span class="en">hysteresis</span><span class="en text-cyan" style="font-weight:700;">385.9 cycles/yr</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill" data-width="97.9%" style="--target-w:97.9%;"></div></div>
+                </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; font-size:22px; margin-bottom:6px;">
+                    <span class="en">demand_aware</span><span class="en text-emerald" style="font-weight:700;">394.1 cycles/yr</span>
+                  </div>
+                  <div class="bar-track"><div class="bar-fill emerald" data-width="100%" style="--target-w:100%;"></div></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s13_plain">برمجة أذكى للصمامات أطالت عمرها بـ 40% وأعادت تشغيل خزان كان شبه متوقف — بدون حفر متر واحد في الأرض.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 14: STRESS EXPERIMENTS A–J
+      =================================================================== -->
+      <section class="slide" data-slide="14">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s14_kicker">اختبارات الإجهاد والسيناريوهات (A–J)</span></div>
+            <h2 class="slide-title" data-i18n="s14_title">أين تنهار الشبكة؟ وكيف نصل لأفضل أداء؟</h2>
+            <p class="slide-subtitle" data-i18n="s14_sub">مقياس لوغاريتمي لساعات العجز السنوية (<span class="en">h/yr</span>) يكشف حافة الانهيار عند <span class="num text-rose">135k</span> نسمة وأفضل حزمة تشغيل.</p>
+          </div>
+          <span class="slide-badge">Log Scale &bull; h/yr</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="glass" style="padding: 24px 32px;">
+            <div class="bar-list" style="gap: 11px;">
+              <div class="bar-row compact">
+                <div class="bar-label text-emerald" style="font-size:21px;" data-i18n="s14_e1">حزمة التشغيل المتكاملة (demand_aware + 3 فرق + 4 فناطيس)</div>
+                <div class="bar-track"><div class="bar-fill emerald" data-width="30%" style="--target-w:30%;"></div></div>
+                <div class="bar-val text-emerald" style="font-size:21px;">8.40 h/yr (99.994%)</div>
+              </div>
+              <div class="bar-row compact">
+                <div class="bar-label" style="font-size:21px;" data-i18n="s14_e2">الوضع الأساسي (Baseline)</div>
+                <div class="bar-track"><div class="bar-fill" data-width="35%" style="--target-w:35%;"></div></div>
+                <div class="bar-val" style="font-size:21px;">11.50 h/yr</div>
+              </div>
+              <div class="bar-row compact">
+                <div class="bar-label" style="font-size:21px;" data-i18n="s14_e3">مضاعفة الكسور (Breaks 2x)</div>
+                <div class="bar-track"><div class="bar-fill" data-width="38%" style="--target-w:38%;"></div></div>
+                <div class="bar-val" style="font-size:21px;">13.90 h/yr</div>
+              </div>
+              <div class="bar-row compact">
+                <div class="bar-label" style="font-size:21px;" data-i18n="s14_e4">بطء الإصلاح (Repair 10 h)</div>
+                <div class="bar-track"><div class="bar-fill" data-width="38.5%" style="--target-w:38.5%;"></div></div>
+                <div class="bar-val" style="font-size:21px;">14.00 h/yr</div>
+              </div>
+              <div class="bar-row compact">
+                <div class="bar-label" style="font-size:21px;" data-i18n="s14_e5">فقدان وحدة في P-03</div>
+                <div class="bar-track"><div class="bar-fill sand" data-width="43%" style="--target-w:43%;"></div></div>
+                <div class="bar-val text-sand" style="font-size:21px;">19.00 h/yr</div>
+              </div>
+              <div class="bar-row compact">
+                <div class="bar-label" style="font-size:21px;" data-i18n="s14_e6">3 أضعاف الكسور (Breaks 3x)</div>
+                <div class="bar-track"><div class="bar-fill sand" data-width="43.5%" style="--target-w:43.5%;"></div></div>
+                <div class="bar-val text-sand" style="font-size:21px;">19.50 h/yr</div>
+              </div>
+              <div class="bar-row compact">
+                <div class="bar-label" style="font-size:21px;" data-i18n="s14_e7">نمو السكان إلى 110,000 نسمة</div>
+                <div class="bar-track"><div class="bar-fill amber" data-width="53%" style="--target-w:53%;"></div></div>
+                <div class="bar-val text-amber" style="font-size:21px;">38.00 h/yr</div>
+              </div>
+              <div class="bar-row compact">
+                <div class="bar-label" style="font-size:21px;" data-i18n="s14_e8">إجهاد مركّب (Combined Stress — 19,818.1 m³)</div>
+                <div class="bar-track"><div class="bar-fill amber" data-width="61%" style="--target-w:61%;"></div></div>
+                <div class="bar-val text-amber" style="font-size:21px;">67.40 h/yr</div>
+              </div>
+              <div class="bar-row compact">
+                <div class="bar-label" style="font-size:21px;" data-i18n="s14_e9">فقدان وحدة في المحطة الرئيسية P-01</div>
+                <div class="bar-track"><div class="bar-fill amber" data-width="62%" style="--target-w:62%;"></div></div>
+                <div class="bar-val text-amber" style="font-size:21px;">68.40 h/yr</div>
+              </div>
+              <div class="bar-row compact">
+                <div class="bar-label text-rose" style="font-size:22px; font-weight:800;" data-i18n="s14_e10">نمو السكان إلى 135,000 (حافة الانهيار — 97.847%)</div>
+                <div class="bar-track"><div class="bar-fill rose" data-width="100%" style="--target-w:100%;"></div></div>
+                <div class="bar-val text-rose" style="font-size:22px;">1,139.30 h/yr</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s14_plain">بين 110 و135 ألف نسمة تنهار المحطة فجأة؛ بينما حزمة التشغيل الذكي (448.4 m³ فقط) ترفع الموثوقية إلى 99.994%.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 15: CASE STUDY — 13 DECEMBER BREAK (Interactive 5h vs 12h)
+      =================================================================== -->
+      <section class="slide" data-slide="15">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s15_kicker">دراسة حالة واقعية</span></div>
+            <h2 class="slide-title" data-i18n="s15_title">إعادة محاكاة كسر 13 ديسمبر (خط 500 mm الدائري)</h2>
+            <p class="slide-subtitle" data-i18n="s15_sub">كسر بين <span class="en text-rose">M5-01</span> و <span class="en text-rose">M5-02</span>، مع عزل الصمامات وتأثر <span class="num text-amber">24</span> منطقة (الجامعات مستبعدة لوجود خزاناتها الخاصة).</p>
+          </div>
+          <div class="seg-toggle" id="dec13-toggle" role="group" aria-label="Duration Toggle">
+            <button class="seg-btn active" data-mode="5h">5 h (09:00 &rarr; 14:00)</button>
+            <button class="seg-btn" data-mode="12h">12 h Sensitivity</button>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-60-40">
+            <!-- Animated Incident Map SVG -->
+            <div class="glass" style="padding:26px;">
+              <svg viewBox="0 0 900 440" width="100%" height="420">
+                <!-- Ring Road Main M500 -->
+                <path d="M 80 220 L 310 220" stroke="#22D3EE" stroke-width="8" stroke-linecap="round"/>
+                <path d="M 310 220 L 560 220" stroke="#F43F5E" stroke-width="10" stroke-dasharray="12 10" stroke-linecap="round"/>
+                <path d="M 560 220 L 820 220" stroke="#64748B" stroke-width="8" stroke-linecap="round"/>
+
+                <!-- Isolation Valves -->
+                <rect x="294" y="196" width="32" height="48" rx="6" fill="#0B1E4A" stroke="#F59E0B" stroke-width="3"/>
+                <text x="310" y="182" text-anchor="middle" fill="#FCD34D" font-size="18" font-weight="700">M5-01</text>
+                <rect x="544" y="196" width="32" height="48" rx="6" fill="#0B1E4A" stroke="#F59E0B" stroke-width="3"/>
+                <text x="560" y="182" text-anchor="middle" fill="#FCD34D" font-size="18" font-weight="700">M5-02</text>
+
+                <!-- Break Epicenter -->
+                <circle class="pulse-ring" cx="435" cy="220" r="32" stroke="#F43F5E" stroke-width="3"/>
+                <circle cx="435" cy="220" r="22" fill="#F43F5E"/>
+                <text x="435" y="227" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800">500</text>
+                <text x="435" y="276" text-anchor="middle" fill="#FDA4AF" font-size="20" font-weight="800" data-i18n-svg="s15_brk">موقع الكسر (DN 500 mm)</text>
+
+                <!-- Affected Zones Turning Red -->
+                <g fill="rgba(244,63,94,0.22)" stroke="#F43F5E" stroke-width="2">
+                  <rect x="595" y="45" width="265" height="92" rx="16"/>
+                  <rect x="595" y="295" width="265" height="92" rx="16"/>
+                  <circle cx="495" cy="85" r="14"/><circle cx="535" cy="105" r="11"/><circle cx="515" cy="345" r="14"/><circle cx="555" cy="330" r="10"/>
+                </g>
+                <text x="727" y="84" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="700" data-i18n-svg="s15_nu">شمال الجامعة</text>
+                <text x="727" y="118" text-anchor="middle" fill="#FDA4AF" font-size="22" font-weight="700" id="dec13-nu-val">285.8 m³</text>
+
+                <text x="727" y="334" text-anchor="middle" fill="#FFFFFF" font-size="21" font-weight="700" data-i18n-svg="s15_eb">ابني بيتك 2</text>
+                <text x="727" y="368" text-anchor="middle" fill="#FDA4AF" font-size="22" font-weight="700" id="dec13-eb-val">328.8 m³</text>
+
+                <!-- Healthy Upstream -->
+                <rect x="45" y="70" width="210" height="84" rx="16" fill="rgba(16,185,129,0.14)" stroke="#10B981" stroke-width="2"/>
+                <text x="150" y="106" text-anchor="middle" fill="#6EE7B7" font-size="20" font-weight="700" data-i18n-svg="s15_up">المصدر والمحطة</text>
+                <text x="150" y="136" text-anchor="middle" fill="#CBD5E1" font-size="18" data-i18n-svg="s15_up2">تدفق مستمر قبل العزل</text>
+              </svg>
+            </div>
+
+            <!-- Deficit Readout Panel -->
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="glass-cyan" style="padding:28px 30px; border-color:rgba(244,63,94,0.45);">
+                <div style="font-size:22px; color:#FDA4AF; font-weight:700;" id="dec13-mode-lbl" data-i18n="s15_m5">حادثة 5 ساعات (09:00 &rarr; 14:00)</div>
+                <div style="margin-top:10px;">
+                  <span class="kpi-value text-rose" id="dec13-deficit">1,054.5</span>
+                  <span class="kpi-unit">m³</span>
+                </div>
+                <div style="font-size:21px; color:var(--text-soft); margin-top:6px;" data-i18n="s15_def_lbl">إجمالي العجز المائي خلال الحادثة</div>
+              </div>
+
+              <div class="glass" style="padding:24px 28px;">
+                <div style="display:flex; justify-content:space-between; font-size:23px; margin-bottom:12px;">
+                  <span data-i18n="s15_aff">المناطق المتضررة</span>
+                  <span class="en text-amber" style="font-weight:700;">24 / 61</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:22px; margin-bottom:10px;">
+                  <span data-i18n="s15_eb">ابني بيتك 2 (5h)</span>
+                  <span class="en text-rose" style="font-weight:700;">328.8 m³</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:22px;">
+                  <span data-i18n="s15_nu">شمال الجامعة (5h)</span>
+                  <span class="en text-rose" style="font-weight:700;">285.8 m³</span>
+                </div>
+              </div>
+
+              <div class="glass" style="padding:18px 24px; font-size:20px; color:var(--text-soft);">
+                <span class="text-sand" style="font-weight:700;" data-i18n="s15_note_t">ملاحظة:</span>
+                <span data-i18n="s15_note_p">استُبعدت الجامعات لامتلاكها خزانات خاصة، وإطالة الإصلاح إلى 12 ساعة ترفع العجز إلى <span class="en text-rose">2,764.8 m³</span>.</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s15_plain">التوأم الرقمي أعاد تمثيل كسر حقيقي بالمدينة وحسب بدقة أين ذهب العجز وكم يتضاعف لو تأخر الإصلاح.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 16: INTERACTIVE 3D/2D WEB DIGITAL TWIN
+      =================================================================== -->
+      <section class="slide" data-slide="16">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s16_kicker">التطبيق التفاعلي المنشور</span></div>
+            <h2 class="slide-title" data-i18n="s16_title">توأم رقمي تفاعلي 3D/2D يعمل مباشرة على المتصفح</h2>
+            <p class="slide-subtitle" data-i18n="s16_sub">لوحة تحليلات من 10 أقسام، تبديل فوري بين العرض ثلاثي وثنائي الأبعاد، ونشر تلقائي عبر <span class="en">GitHub Pages CI/CD</span>.</p>
+          </div>
+          <div class="seg-toggle" id="view-toggle">
+            <button class="seg-btn active" data-view="3d">3D Terrain View</button>
+            <button class="seg-btn" data-view="2d">2D GIS View</button>
+          </div>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-60-40">
+            <!-- Stylized Browser Mockup -->
+            <div class="browser-mock anim-in">
+              <div class="browser-bar">
+                <div class="browser-dots"><span></span><span></span><span></span></div>
+                <div class="browser-url">ahmedshaban0.github.io/new-assiut-water-sim/</div>
+                <div style="font-family:var(--font-en); font-size:14px; color:#10B981; font-weight:700;">LIVE &bull; v27</div>
+              </div>
+              <div style="display:grid; grid-template-columns: 1fr 270px; height:380px; position:relative; direction:ltr;">
+                <!-- Interactive Map Canvas Preview -->
+                <div id="mock-map-stage" style="position:relative; background:radial-gradient(circle at 45% 50%, #102A63, #050C24); overflow:hidden; display:flex; align-items:center; justify-content:center;">
+                  <svg id="mock-map-svg" viewBox="0 0 560 360" width="100%" height="100%" style="transition: transform 0.55s cubic-bezier(0.22,1,0.36,1); transform: perspective(700px) rotateX(38deg) rotateZ(-14deg) scale(1.06);">
+                    <g stroke="rgba(56,189,248,0.16)" stroke-width="1">
+                      <line x1="0" y1="60" x2="560" y2="60"/><line x1="0" y1="120" x2="560" y2="120"/><line x1="0" y1="180" x2="560" y2="180"/><line x1="0" y1="240" x2="560" y2="240"/><line x1="0" y1="300" x2="560" y2="300"/>
+                      <line x1="80" y1="0" x2="80" y2="360"/><line x1="160" y1="0" x2="160" y2="360"/><line x1="240" y1="0" x2="240" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/><line x1="400" y1="0" x2="400" y2="360"/><line x1="480" y1="0" x2="480" y2="360"/>
+                    </g>
+                    <path class="flow-dash" d="M 60 280 L 170 210 L 310 190 L 460 110" stroke="#22D3EE" stroke-width="5" fill="none"/>
+                    <path class="flow-dash" d="M 170 210 L 240 285 L 430 265" stroke="#E9C98B" stroke-width="4" fill="none"/>
+                    <!-- 3D Extruded Tank Cylinders -->
+                    <rect x="158" y="165" width="24" height="45" rx="5" fill="#22D3EE" fill-opacity="0.75" stroke="#fff"/>
+                    <rect x="298" y="135" width="26" height="55" rx="5" fill="#E9C98B" fill-opacity="0.8" stroke="#fff"/>
+                    <rect x="448" y="75" width="24" height="38" rx="5" fill="#10B981" fill-opacity="0.8" stroke="#fff"/>
+                  </svg>
+                  <div style="position:absolute; bottom:14px; left:16px; padding:6px 14px; border-radius:10px; background:rgba(5,11,31,0.8); border:1px solid rgba(34,211,238,0.3); font-family:var(--font-en); font-size:14px; color:#22D3EE;">MapLibre GL + Three.js</div>
+                </div>
+                <!-- 10-Section Dashboard Sidebar Preview -->
+                <div style="background:rgba(8,20,48,0.94); border-left:1px solid rgba(56,189,248,0.2); padding:18px; display:flex; flex-direction:column; gap:10px;">
+                  <div style="font-family:var(--font-en); font-size:14px; font-weight:700; color:var(--sand);">10-SECTION ANALYTICS</div>
+                  <div style="height:54px; border-radius:10px; background:rgba(34,211,238,0.12); padding:10px;">
+                    <div style="font-size:12px; color:#94A3B8;">RELIABILITY</div>
+                    <div style="font-family:var(--font-en); font-size:20px; font-weight:700; color:#10B981;">99.986%</div>
+                  </div>
+                  <div style="height:54px; border-radius:10px; background:rgba(233,201,139,0.1); padding:10px;">
+                    <div style="font-size:12px; color:#94A3B8;">ACTIVE STORAGE</div>
+                    <div style="font-family:var(--font-en); font-size:20px; font-weight:700; color:#E9C98B;">14,000 m³</div>
+                  </div>
+                  <div style="height:54px; border-radius:10px; background:rgba(56,189,248,0.1); padding:10px;">
+                    <div style="font-size:12px; color:#94A3B8;">PEAK / PLANT</div>
+                    <div style="font-family:var(--font-en); font-size:18px; font-weight:700; color:#38BDF8;">517.8 / 405 L/s</div>
+                  </div>
+                  <div style="margin-top:auto; font-family:var(--font-en); font-size:13px; color:#94A3B8;">HGL • Pumps • Agents • Dec 13 • QA</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tech Stack + Live Link -->
+            <div style="display:flex; flex-direction:column; gap:22px;">
+              <div class="glass anim-in" style="padding:26px;">
+                <div style="font-size:25px; font-weight:800; color:var(--sand); margin-bottom:14px;" data-i18n="s16_tech">التقنيات المستخدمة</div>
+                <div style="display:flex; flex-wrap:wrap; gap:10px;">
+                  <span class="chip">React 19</span>
+                  <span class="chip">TypeScript</span>
+                  <span class="chip">Vite</span>
+                  <span class="chip sand">MapLibre GL</span>
+                  <span class="chip sand">Three.js</span>
+                  <span class="chip">Tailwind</span>
+                  <span class="chip">Zustand</span>
+                  <span class="chip emerald">Zod</span>
+                </div>
+              </div>
+
+              <div class="glass-cyan anim-in" style="padding:24px 26px; display:flex; align-items:center; justify-content:space-between; gap:18px;">
+                <div>
+                  <div style="font-size:24px; font-weight:800; margin-bottom:10px;" data-i18n="s16_try">جرّب التوأم الرقمي مباشرة</div>
+                  <a class="cta-link primary" href="https://ahmedshaban0.github.io/new-assiut-water-sim/" target="_blank" rel="noopener">
+                    <span data-i18n="s16_btn">فتح المنصة المباشرة</span>
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                  </a>
+                </div>
+                <!-- Stylized QR-badge SVG -->
+                <svg width="96" height="96" viewBox="0 0 96 96" aria-hidden="true" style="flex-shrink:0; border-radius:12px; background:#fff; padding:8px;">
+                  <rect x="4" y="4" width="26" height="26" rx="4" fill="#050B1F"/><rect x="10" y="10" width="14" height="14" fill="#fff"/><rect x="14" y="14" width="6" height="6" fill="#050B1F"/>
+                  <rect x="66" y="4" width="26" height="26" rx="4" fill="#050B1F"/><rect x="72" y="10" width="14" height="14" fill="#fff"/><rect x="76" y="14" width="6" height="6" fill="#050B1F"/>
+                  <rect x="4" y="66" width="26" height="26" rx="4" fill="#050B1F"/><rect x="10" y="72" width="14" height="14" fill="#fff"/><rect x="14" y="76" width="6" height="6" fill="#050B1F"/>
+                  <rect x="38" y="8" width="8" height="8" fill="#0B1E4A"/><rect x="50" y="16" width="8" height="14" fill="#0B1E4A"/><rect x="38" y="38" width="20" height="20" rx="4" fill="#0891B2"/>
+                  <rect x="66" y="40" width="10" height="18" fill="#0B1E4A"/><rect x="82" y="48" width="10" height="10" fill="#0B1E4A"/>
+                  <rect x="40" y="68" width="12" height="10" fill="#0B1E4A"/><rect x="60" y="66" width="14" height="14" fill="#0B1E4A"/><rect x="78" y="78" width="14" height="14" fill="#050B1F"/>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s16_plain">أي مهندس أو صانع قرار يفتح الرابط من المتصفح ليرى الشبكة ثلاثية الأبعاد ويختبر النتائج فوراً بدون تثبيت أي برنامج.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 17: VERIFICATION, QA & TRANSPARENCY (13/14 PASS + 1 Honest FAIL)
+      =================================================================== -->
+      <section class="slide" data-slide="17">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s17_kicker">التحقق وضمان الجودة</span></div>
+            <h2 class="slide-title" data-i18n="s17_title">الشفافية الهندسية: 13/14 اختبار ناجح وفحص واحد صريح</h2>
+            <p class="slide-subtitle" data-i18n="s17_sub">نُظهر نقطة الضعف المكتشفة بوضوح لأن إخفاء هامش الضغط لا يليق بالعمل الهندسي.</p>
+          </div>
+          <span class="slide-badge">13 / 14 PASS</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="split-60-40">
+            <!-- Animated Checklist -->
+            <div style="display:flex; flex-direction:column; gap:14px;">
+              <div class="check-item fragment">
+                <span data-i18n="s17_c1">اتزان الكتلة (Mass Balance Error)</span>
+                <span class="chip emerald en">0.000000 m³ &bull; PASS</span>
+              </div>
+              <div class="check-item fragment">
+                <span data-i18n="s17_c2">المناطق المعزولة (Isolated Areas)</span>
+                <span class="chip emerald en">0 Areas &bull; PASS</span>
+              </div>
+              <div class="check-item fragment">
+                <span data-i18n="s17_c3">الضغوط السالبة (Negative Pressures)</span>
+                <span class="chip emerald en">0 Nodes &bull; PASS</span>
+              </div>
+              <div class="check-item warn fragment">
+                <div>
+                  <div style="font-weight:800; color:#FCD34D;" data-i18n="s17_c4_h">أقل ضغط عند AREA-14 (فشل صريح واحد)</div>
+                  <div style="font-size:20px; color:#FDE68A; margin-top:4px;" data-i18n="s17_c4_p">المقاس <span class="en">14.68 m (1.44 bar)</span> مقابل التصميم <span class="en">15.30 m (1.50 bar)</span></div>
+                </div>
+                <span class="chip amber en">1 FAIL</span>
+              </div>
+            </div>
+
+            <!-- Test Counters + CI/CD -->
+            <div style="display:flex; flex-direction:column; gap:20px;">
+              <div class="grid-2">
+                <div class="glass-cyan anim-in" style="padding:24px; text-align:center;">
+                  <div class="kpi-value text-emerald" style="font-size:50px;">23/23</div>
+                  <div class="kpi-label" style="font-size:21px;">Python Tests</div>
+                </div>
+                <div class="glass-cyan anim-in" style="padding:24px; text-align:center;">
+                  <div class="kpi-value text-cyan" style="font-size:50px;">11/11</div>
+                  <div class="kpi-label" style="font-size:21px;">Web Tests</div>
+                </div>
+              </div>
+
+              <div class="glass anim-in" style="padding:24px 26px;">
+                <div style="font-size:23px; font-weight:800; color:var(--sand); margin-bottom:14px;">GitHub Actions CI/CD</div>
+                <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; direction:ltr;">
+                  <span class="chip" style="font-size:17px;">1. Lint &amp; Zod</span>
+                  <span style="color:var(--cyan);">&rarr;</span>
+                  <span class="chip emerald" style="font-size:17px;">2. 34 Tests</span>
+                  <span style="color:var(--cyan);">&rarr;</span>
+                  <span class="chip sand" style="font-size:17px;">3. Deploy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s17_plain">الاختبارات الآلية تثبت سلامة الحسابات، وكشف نقص الضغط الطفيف عند AREA-14 يساعدنا على إصلاحه مبكراً.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 18: RECOMMENDATIONS
+      =================================================================== -->
+      <section class="slide" data-slide="18">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s18_kicker">خارطة طريق هندسية</span></div>
+            <h2 class="slide-title" data-i18n="s18_title">5 توصيات عملية لمتخذي القرار</h2>
+            <p class="slide-subtitle" data-i18n="s18_sub">مرتبة حسب الأولوية والأثر المباشر على استدامة مياه الشرب في أسيوط الجديدة.</p>
+          </div>
+          <span class="slide-badge">Action Plan</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-5">
+            <div class="glass fragment" style="padding:26px 22px; border-top:4px solid var(--rose);">
+              <div class="en text-rose" style="font-size:22px; font-weight:700; margin-bottom:10px;">01 &bull; PRIORITY</div>
+              <div class="card-h" style="font-size:25px; margin-bottom:10px;" data-i18n="s18_r1_h">توسعة المحطة قبل 110k</div>
+              <div class="card-p" style="font-size:21px;" data-i18n="s18_r1_p">طاقة <span class="en">405 L/s</span> تنهار بين <span class="en">110k–135k</span> نسمة؛ التوسعة ضرورة استباقية.</div>
+            </div>
+
+            <div class="glass fragment" style="padding:26px 22px; border-top:4px solid var(--emerald);">
+              <div class="en text-emerald" style="font-size:22px; font-weight:700; margin-bottom:10px;">02 &bull; ZERO CAPEX</div>
+              <div class="card-h" style="font-size:25px; margin-bottom:10px;" data-i18n="s18_r2_h">اعتماد التحكم الذكي</div>
+              <div class="card-p" style="font-size:21px;" data-i18n="s18_r2_p">تطبيق <span class="en">hysteresis / demand_aware</span> لخفض إجهاد الصمامات 40.5% وتفعيل T-Z1.</div>
+            </div>
+
+            <div class="glass fragment" style="padding:26px 22px; border-top:4px solid var(--amber);">
+              <div class="en text-amber" style="font-size:22px; font-weight:700; margin-bottom:10px;">03 &bull; PRESSURE</div>
+              <div class="card-h" style="font-size:25px; margin-bottom:10px;" data-i18n="s18_r3_h">معالجة هامش الضغط</div>
+              <div class="card-p" style="font-size:21px;" data-i18n="s18_r3_p">رفع الضغط عند <span class="en">AREA-14 / AREA-11</span> فوق الحد التصميمي <span class="en">15.30 m</span>.</div>
+            </div>
+
+            <div class="glass fragment" style="padding:26px 22px; border-top:4px solid var(--cyan);">
+              <div class="en text-cyan" style="font-size:22px; font-weight:700; margin-bottom:10px;">04 &bull; RESILIENCE</div>
+              <div class="card-h" style="font-size:25px; margin-bottom:10px;" data-i18n="s18_r4_h">الحفاظ على N+1 والفناطيس</div>
+              <div class="card-p" style="font-size:21px;" data-i18n="s18_r4_p">الاستمرار في احتياطي المضخات وأسطول الـ 4 فناطيس لحماية الذروة والطوارئ.</div>
+            </div>
+
+            <div class="glass fragment" style="padding:26px 22px; border-top:4px solid var(--sand);">
+              <div class="en text-sand" style="font-size:22px; font-weight:700; margin-bottom:10px;">05 &bull; DATA</div>
+              <div class="card-h" style="font-size:25px; margin-bottom:10px;" data-i18n="s18_r5_h">جمع بيانات ميدانية</div>
+              <div class="card-p" style="font-size:21px;" data-i18n="s18_r5_p">توثيق الفاقد (NRW) وسجلات الكسور وأزمنة الإصلاح لمعايرة التوأم مستقبلاً.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s18_plain">ابدأ بالتحكم الذكي اليوم مجاناً، خطّط لتوسعة المحطة قبل 110 ألف نسمة، وعالج ضغط AREA-14.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 19: LIMITATIONS & FUTURE WORK
+      =================================================================== -->
+      <section class="slide" data-slide="19">
+        <div class="slide-header">
+          <div>
+            <div class="slide-kicker"><span class="dot"></span><span data-i18n="s19_kicker">الأمانة العلمية والتطوير المستقبلي</span></div>
+            <h2 class="slide-title" data-i18n="s19_title">المحددات الحالية وما الخطوة القادمة؟</h2>
+            <p class="slide-subtitle" data-i18n="s19_sub">كل نموذج هندسي قوي بقدر صدق افتراضاته؛ لذا نوثّق ما هو مُقاس وما هو افتراض هندسي مُعلَن.</p>
+          </div>
+          <span class="slide-badge">Honest Engineering</span>
+        </div>
+
+        <div class="slide-body">
+          <div class="grid-2">
+            <div class="glass anim-in" style="padding:34px; border-inline-start:5px solid var(--amber);">
+              <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+                <div class="icon-box amber"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
+                <div class="card-h" data-i18n="s19_l_h">الافتراضات الهندسية المُعلنة</div>
+              </div>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:16px; font-size:24px; color:var(--text-soft); line-height:1.5;">
+                <li data-i18n="s19_l1">&bull; نسب الفاقد غير المحسوب (<span class="en text-amber">NRW</span>) تحتاج قياساً ميدانياً من شركة المياه.</li>
+                <li data-i18n="s19_l2">&bull; معدلات كسور المواسير (<span class="en">2.90/yr</span>) وأزمنة الإصلاح (<span class="en">MTTR 5.32 h</span>) افتراضات هندسية قياسية.</li>
+                <li data-i18n="s19_l3">&bull; تحديث سلوك الاستهلاك الموسمي واليومي يتطلب قراءات عدادات فعلية.</li>
+              </ul>
+            </div>
+
+            <div class="glass-cyan anim-in" style="padding:34px; border-inline-start:5px solid var(--cyan);">
+              <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
+                <div class="icon-box"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+                <div class="card-h" data-i18n="s19_f_h">التطوير المستقبلي</div>
+              </div>
+              <ul style="list-style:none; display:flex; flex-direction:column; gap:16px; font-size:24px; color:var(--text-soft); line-height:1.5;">
+                <li data-i18n="s19_f1">&bull; الربط المباشر مع حساسات الضغط والتدفق (<span class="en text-cyan">SCADA / IoT</span>) لتحديث فوري.</li>
+                <li data-i18n="s19_f2">&bull; معايرة النموذج بسجلات الصيانة الحقيقية لشركة مياه أسيوط.</li>
+                <li data-i18n="s19_f3">&bull; إضافة محاكاة جودة المياه (الكلور المتبقي) وتخطيط التوسعات فوق <span class="en">110k</span> نسمة.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="plain-bar anim-in">
+          <strong data-i18n="plain_lbl">ببساطة:</strong>
+          <span data-i18n="s19_plain">البنية جاهزة 100%؛ وبمجرد ربطها ببيانات شركة المياه الميدانية تتحول إلى غرفة تحكم حية للمدينة.</span>
+        </div>
+      </section>
+
+      <!-- ===================================================================
+           SLIDE 20: THANK YOU + Q&A
+      =================================================================== -->
+      <section class="slide" data-slide="20">
+        <div class="slide-body" style="align-items:center; text-align:center;">
+          <div class="slide-kicker anim-in" style="justify-content:center; margin-bottom:16px;">
+            <span class="dot"></span>
+            <span data-i18n="s20_kicker">شكراً لحسن استماعكم</span>
+          </div>
+
+          <h2 class="hero-title-ar anim-in" style="font-size:84px; text-align:center; margin-bottom:14px;" data-i18n="s20_title">شكراً لكم — يسعدني استقبال أسئلتكم</h2>
+          <p class="hero-title-en anim-in" style="text-align:center; margin-bottom:36px;">New Assiut City Water Distribution Network — Digital Twin v27</p>
+
+          <div style="display:flex; gap:20px; flex-wrap:wrap; justify-content:center; margin-bottom:44px;" class="anim-in">
+            <a class="cta-link primary" href="https://ahmedshaban0.github.io/new-assiut-water-sim/" target="_blank" rel="noopener">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span data-i18n="s20_live">التوأم الرقمي المباشر</span>
+            </a>
+            <a class="cta-link secondary" href="https://github.com/AhmedShaban0/new-assiut-water-sim" target="_blank" rel="noopener">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+              <span class="en">GitHub Repository</span>
+            </a>
+          </div>
+
+          <div class="glass anim-in" style="padding:22px 44px; display:flex; gap:44px; align-items:center; flex-wrap:wrap; justify-content:center;">
+            <div>
+              <div style="font-size:19px; color:var(--sand);" data-i18n="s1_presenter_lbl">إعداد وتقديم</div>
+              <div style="font-size:28px; font-weight:800;">أحمد شعبان &bull; <span class="en" style="font-size:22px; color:var(--cyan);">Ahmed Shaban</span></div>
+            </div>
+            <div style="width:1px; height:48px; background:rgba(148,163,184,0.28);"></div>
+            <div>
+              <div style="font-size:19px; color:var(--sand);" data-i18n="s1_supervisor_lbl">إشراف علمي</div>
+              <div style="font-size:28px; font-weight:800;">د. عمرو أ. حسنين &bull; <span class="en" style="font-size:22px; color:var(--sand);">Dr. Amr A. Hassanain</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- =========================================================================
+       HUD & PRESENTER OVERLAYS
+  ========================================================================= -->
+  <nav id="hud-bar" aria-label="Presentation Controls">
+    <button class="hud-btn" id="btn-prev" title="Previous Slide (Right Arrow in RTL)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <span id="slide-counter">01 / 20</span>
+    <button class="hud-btn" id="btn-next" title="Next Slide (Left Arrow / Space in RTL)">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+    <div class="hud-sep"></div>
+    <button class="hud-btn wide" id="btn-lang" title="Toggle AR / EN (L)">EN</button>
+    <button class="hud-btn" id="btn-notes" title="Speaker Notes (N)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+    </button>
+    <button class="hud-btn" id="btn-overview" title="Slide Overview (O)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+    </button>
+    <button class="hud-btn" id="btn-fs" title="Fullscreen (F)">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+    </button>
+  </nav>
+
+  <!-- Speaker Notes Panel -->
+  <aside id="notes-panel" aria-label="Speaker Notes">
+    <div class="notes-head">
+      <span id="notes-title">ملاحظات المتحدث (N لإغلاق)</span>
+      <button class="hud-btn" id="notes-close" style="width:28px;height:28px;">&times;</button>
+    </div>
+    <div id="notes-text"></div>
+  </aside>
+
+  <!-- Overview Grid -->
+  <div id="overview-modal" role="dialog" aria-label="Slide Overview">
+    <div class="overview-head">
+      <h3 style="font-size:28px; font-weight:800; color:var(--sand);" id="ov-heading">نظرة عامة على الشرائح (ESC للإغلاق)</h3>
+      <button class="hud-btn wide" id="ov-close" style="border-color:rgba(148,163,184,0.3);">ESC</button>
+    </div>
+    <div class="overview-grid" id="overview-grid"></div>
+  </div>
+
+  <!-- Go-to-slide Dialog -->
+  <div id="goto-modal" role="dialog" aria-label="Go to slide">
+    <form class="goto-box" id="goto-form">
+      <label for="goto-input" style="font-size:20px; font-weight:700; color:var(--sand);" id="goto-lbl">انتقال سريع إلى شريحة (1 – 20):</label>
+      <input id="goto-input" type="number" min="1" max="20" placeholder="1..20" />
+      <div style="display:flex; justify-content:flex-end; gap:10px;">
+        <button type="button" class="seg-btn" id="goto-cancel" style="font-size:17px; padding:8px 16px;">Cancel</button>
+        <button type="submit" class="seg-btn active" style="font-size:17px; padding:8px 18px;">Go</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* =======================================================================
+         1. STRUCTURED SLIDE METADATA, SPEAKER NOTES & BILINGUAL DICTIONARY
+      ======================================================================= */
+      const SPEAKER_NOTES = {
+        ar: [
+          "أهلاً بحضراتكم. اليوم أقدم التوأم الرقمي الهيدروليكي والعشوائي لشبكة مياه الشرب بمدينة أسيوط الجديدة (الإصدار v27)، بإشراف الدكتور عمرو حسنين.",
+          "نبدأ بسؤال بسيط: ماذا يحدث لو انقطعت المياه فجأة؟ هدفنا أن نختبر كل الأزمات والتوسعات رقمياً قبل أن يتأثر أي مواطن.",
+          "التوأم الرقمي ليس مجرد خريطة؛ بل حلقة متكاملة تربط الشبكة الحقيقية بنموذج فيزيائي وعشوائي يعطينا توصيات تشغيلية موثوقة.",
+          "جميع أرقام المنصة تخرج من ملف تصميم واحد design_v27-final.json: 61 منطقة، 85,344 نسمة، طلب متوسط 221.28 وذروة 517.77 لتر/ثانية مقابل محطة 405 لتر/ثانية.",
+          "هذه رحلة المياه من مأخذ النيل عبر خط DN 800 بطول 22 كم إلى المحطة ثم 5 محطات ضخ بـ N+1 و3 مناطق ضغط و7 خزانات منها 5 نشطة بسعة 14,000 متر مكعب.",
+          "تضاريس المدينة فرضت 3 مناطق ضغط (124 و136 و148 متر)، مع 5 صمامات PRV تحمي المناطق المنخفضة دون أي ذبذبة.",
+          "المعمارية مبنية على 5 طبقات واضحة: ملف التصميم، ثم EPANET PDD، ثم SimPy Monte Carlo، ثم طبقة الوكلاء، وأخيراً تطبيق الويب ثلاثي الأبعاد.",
+          "اخترنا نموذج PDD في EPANET 2.2 لأن الضغط هو ما يحدد وصول الماء فعلياً؛ أقل من 15 متراً يظهر عجز جزئي حقيقي.",
+          "في المحرك العشوائي نشغّل 30 سنة مونت كارلو مع استبعاد 720 ساعة إحماء، ونستخدم تيارات SHA-256 مستقلة حتى تكون المقارنة بين السياسات عادلة تماماً.",
+          "طبقة الوكلاء تمثل الواقع: 65% من المباني بها خزانات أسطح تكفي 4 ساعات، بالإضافة إلى 4 فناطيس بسعة 20 م³ وفرقتي صيانة.",
+          "النتائج الأساسية مبشرة: الموثوقية ترتفع من 99.971% إلى 99.986%، والعجز الحجمي ينخفض بأكثر من النصف (-50.4%) بفضل خزانات الأسطح والفناطيس.",
+          "تحليل الأسباب المقترن يثبت أن المضخات الاحتياطية N+1 تمنع العجز تماماً (0.00 ساعة)، بينما تبقى كسور المواسير (+7.23 ساعة) وأعطال المحطة (+4.23 ساعة) هما السبب الرئيسي.",
+          "بدون أي تكلفة إنشائية، سياسات التحكم الذكي خفضت دورات صمام T-RH بنسبة 40.5% ونشّطت خزان T-Z1 من 1.7 إلى نحو 394 دورة سنوياً.",
+          "اختبارات الإجهاد تكشف أخطر نتيجة: بين 110 و135 ألف نسمة تقفز ساعات العجز إلى 1,139.3 ساعة سنوياً! بينما أفضل حزمة تشغيلية تخفضها إلى 8.40 ساعة فقط.",
+          "أعدنا محاكاة كسر 13 ديسمبر في خط 500 مم الدائري: خلال 5 ساعات تأثرت 24 منطقة بعجز 1,054.5 م³، ويمكننا تبديل العرض لرؤية حساسية 12 ساعة (2,764.8 م³).",
+          "المنصة منشورة ومفتوحة على GitHub Pages بتقنيات React 19 وMapLibre GL وThree.js مع لوحة تحليلات من 10 أقسام وتبديل 3D/2D.",
+          "نجحت 13 من 14 اختبار تحقق مع خطأ اتزان كتلة صفري، و23/23 اختبار Python و11/11 للويب. ونعرض بكل شفافية الفشل الوحيد عند AREA-14 (14.68م مقابل 15.30م).",
+          "توصياتنا الخمس تبدأ بالتحكم الذكي فوراً، والتخطيط لتوسعة المحطة قبل 110 آلاف نسمة، ومعالجة ضغط AREA-14، وجمع بيانات ميدانية.",
+          "بكل أمانة علمية، معدلات الكسور والفاقد وأزمنة الإصلاح هي افتراضات هندسية معلنة، والخطوة القادمة هي الربط مع بيانات شركة المياه وحساسات SCADA.",
+          "شكراً جزيلاً لحسن استماعكم، ويسعدني استقبال أسئلتكم ومناقشتكم الآن."
+        ],
+        en: [
+          "Welcome everyone. Today I present the Hydraulic-Stochastic Digital Twin (v27) for New Assiut City's drinking-water network, supervised by Dr. Amr A. Hassanain.",
+          "We start with a simple question: what happens when the water stops? Our goal is to test failures and growth safely in software before citizens feel any impact.",
+          "A Digital Twin is not just a map — it is a closed loop linking the real network with hydraulic and stochastic simulation to guide real engineering decisions.",
+          "Everything is driven by a single file (design_v27-final.json): 61 areas, 85,344 residents, 221.28 L/s average demand, 517.77 L/s peak, and a 405 L/s plant.",
+          "Water travels 22 km from the Nile via a DN 800 mm raw-water line to the 405 L/s plant, 5 N+1 pump stations, 3 pressure zones, and 14,000 m³ of active storage.",
+          "City elevation requires 3 HGL zones (124 / 136 / 148 m) with 5 PRVs and N+1 pumps keeping pressures balanced.",
+          "The architecture connects 5 clean layers: Design JSON, WNTR/EPANET PDD, SimPy Monte Carlo, the Agent layer, and the live 3D/2D Web Twin.",
+          "We use Pressure-Driven Demand (15 m required, Hazen-Williams C=130) so low pressure realistically reduces delivered water.",
+          "SimPy runs 30 Monte Carlo years with 720 h warm-up excluded and independent SHA-256 RNG streams for fair policy comparisons.",
+          "The agent layer models 65% rooftop tank adoption (4 h capacity), 4 emergency water trucks (20 m³, 2 h cycle), and 2 maintenance crews (25 km/h).",
+          "Baseline 30-year results show agents cut unserved volume by 50.4% (2,001.1 to 992.3 m³/yr) and lift reliability from 99.971% to 99.986%.",
+          "Paired attribution proves N+1 pump redundancy works (0.00 h/yr from individual pump failures), while pipe breaks (+7.23 h/yr) and plant outages (+4.23 h/yr) drive shortages.",
+          "Smart control (hysteresis / demand_aware) cuts T-RH valve cycles by 40.5% and wakes up T-Z1 storage with zero intermittent PRV cycles.",
+          "Stress tests reveal a collapse cliff between 110k and 135k residents (1,139.30 h/yr), while the combined ops package achieves 8.40 h/yr and 99.994% reliability.",
+          "Re-simulating the Dec 13 DN 500 mm ring-road break shows 24 affected areas and 1,054.5 m³ deficit in 5 h (2,764.8 m³ in 12 h). Toggle to compare.",
+          "The interactive 3D/2D web twin is live on GitHub Pages with React 19, MapLibre GL, Three.js, and a 10-section analytics dashboard.",
+          "13 of 14 QA checks pass with 0.000000 m³ mass-balance error and 34/34 automated tests. We honestly highlight the 1 FAIL at AREA-14 (14.68 m vs 15.30 m).",
+          "Our 5 recommendations: expand the plant before 110k population, adopt smart control, fix AREA-14 pressure margin, keep N+1 + 4 trucks, and gather utility field data.",
+          "We transparently note that NRW, break rates, and repair times are declared engineering assumptions ready for calibration with real utility SCADA data.",
+          "Thank you for listening — I welcome your questions and discussion."
+        ]
+      };
+
+      const I18N_EN = {
+        plain_lbl: "In plain words:",
+        s1_kicker: "Engineering Graduation Project — Digital Twin v27",
+        s1_title: "New Assiut City Drinking-Water Digital Twin",
+        s1_presenter_lbl: "Presented by",
+        s1_presenter: "Ahmed Shaban",
+        s1_supervisor_lbl: "Supervised by",
+        s1_supervisor: "Dr. Amr A. Hassanain",
+        s2_kicker: "Why This Project?",
+        s2_title: "What Happens If the Water Stops?",
+        s2_sub: "Operating a growing city's water network without a safe testing environment means every decision is tested on citizens.",
+        s2_badge: "Engineering Challenge",
+        s2_c1_h: "Sudden Unexpected Outages",
+        s2_c1_p: "A main pipe break or treatment plant failure cuts supply to thousands within hours.",
+        s2_c2_h: "Rapid Population Growth",
+        s2_c2_p: "When will the 405 L/s plant hit capacity? We need to find the collapse edge before it happens.",
+        s2_c3_h: "Costly Operational Decisions",
+        s2_c3_p: "Buy new pumps or change tank control policies? Trial-and-error in the field is expensive and risky.",
+        s2_plain: "Instead of waiting for outages to reveal weak spots, we build a virtual copy to test every crisis safely.",
+        s3_kicker: "Core Concept",
+        s3_title: "What Is a Digital Twin?",
+        s3_sub: "An accurate virtual replica simulating network physics, random failures, and human response to guide operations.",
+        s3_plain: "Think of it as a flight simulator for a water network: we test decisions safely before applying them to the real city.",
+        s4_kicker: "Project at a Glance",
+        s4_title: "One Engineering Design File Powers the Entire Platform",
+        s4_sub: "Every engine reads from a single source of truth (design_v27-final.json) so numbers never drift.",
+        s4_k1: "Real Residential & Service Areas",
+        s4_k1s: "100% connected with 0 isolated areas",
+        s4_k2: "Current Residents",
+        s4_k2s: "~6.98 M m³/yr total annual demand",
+        s4_k3: "Average Water Demand",
+        s4_k3s: "Mean daily flow across the city",
+        s4_k4: "Peak Demand",
+        s4_k4s: "Exceeds plant capacity; buffered by tanks",
+        s4_k5: "Treatment Plant Capacity",
+        s4_k5s: "Equivalent to 35,000 m³/day from the Nile",
+        s4_k6: "Installed Storage (7 Tanks)",
+        s4_k6s: "14,000 m³ active across 5 tanks",
+        s4_plain: "The model covers the real city end-to-end; storage tanks bridge the gap whenever peak demand exceeds plant output.",
+        s5_kicker: "Physical Network",
+        s5_title: "Water's Journey: From the Nile to 61 Areas",
+        s5_sub: "A 22 km DN 800 mm raw-water line feeds the treatment plant, 5 pump stations, 3 pressure zones, and 11 feeders.",
+        s5_plain: "Water travels 22 km from the Nile, is treated and lifted across 3 elevation tiers, and stored in 5 active tanks before reaching homes.",
+        s6_kicker: "Elevation Hydraulics",
+        s6_title: "3 Pressure Zones Taming City Terrain",
+        s6_sub: "Stepped Hydraulic Grade Lines (HGL) prevent pipe bursts in low zones and weak pressure in high zones.",
+        s6_c1_h: "5 Pump Stations (P-01 .. P-05)",
+        s6_c1_p: "Each station has N+1 standby units and backup generators to lift water reliably between tiers.",
+        s6_c2_h: "5 Pressure Reducing Valves (PRVs)",
+        s6_c2_p: "Protect lower zones from excess pressure with zero intermittent cycling.",
+        s6_c3_h: "Active vs Isolated Storage",
+        s6_c3_a: "active (5 tanks)",
+        s6_c3_b: "isolated (T-E1, T-RE)",
+        s6_plain: "Because the city slopes, we split it into 3 elevation levels with pumps lifting up and PRVs calming pressure down.",
+        s7_kicker: "System Architecture",
+        s7_title: "5 Connected Layers From Design File to 3D Web Twin",
+        s7_sub: "Each layer has a clear contract and feeds verified outputs into the next.",
+        s7_l1_t: "Engineering Design",
+        s7_l1_d: "61 areas, pipes, tanks, pumps, and true elevations.",
+        s7_l2_t: "Hydraulic Engine",
+        s7_l2_d: "Pressure-Driven Demand simulation (15 m req, C=130).",
+        s7_l3_t: "Stochastic Engine",
+        s7_l3_d: "30 Monte Carlo years, SHA-256 streams, elevation-aware allocation.",
+        s7_l4_t: "Agent Layer",
+        s7_l4_d: "Rooftop tanks (65%), 4 emergency trucks, mobile repair crews.",
+        s7_l5_t: "Web Digital Twin",
+        s7_l5_d: "3D/2D map & 10-section analytics on GitHub Pages.",
+        s7_plain: "One file describes the city, one engine solves water physics, one tests failures, agents respond, and the web app visualizes all of it.",
+        s8_kicker: "Network Physics",
+        s8_title: "Hydraulic Engine: Pressure-Driven Demand (PDD)",
+        s8_sub: "Using WNTR / EPANET 2.2 (Hazen-Williams C=130), delivered flow depends realistically on available pressure.",
+        s8_chart_t: "Delivered Flow vs. Pressure (PDD Curve)",
+        s8_why_h: "Why PDD Instead of DDA?",
+        s8_why_p: "Traditional DDA assumes water arrives even at zero pressure; PDD accurately measures real deficits on upper floors during outages.",
+        s8_plain: "Lower pipe pressure means less water at the tap — our hydraulic engine captures that reality.",
+        s9_kicker: "Uncertainty & Failures",
+        s9_title: "SimPy Monte Carlo: Testing 30 Simulated Years",
+        s9_sub: "Failures happen randomly; 30 Monte Carlo runs with independent SHA-256 streams enable fair A/B comparisons.",
+        s9_tl_h: "Structure of Each Simulated Year (Repeated 30x)",
+        s9_tl_chip: "Elevation-Aware Supply Allocation",
+        s9_warm: "Warm-up (Excluded)",
+        s9_year_d: "Hourly tracking of shortage hours, unserved volume, and reliability",
+        s9_m1: "Pipe Break Rate",
+        s9_m2: "Pump Mean Time Between Failures",
+        s9_m3: "Maintenance Crew Utilization",
+        s9_m3s: "Fast response without backlog",
+        s9_m4: "Why SHA-256 Streams?",
+        s9_m4s: "Guarantees identical random failures when comparing two policies — zero luck bias.",
+        s9_plain: "We run 30 virtual years of realistic breaks and outages, locking the random seed so policy comparisons are 100% fair.",
+        s10_kicker: "Community & Operations",
+        s10_title: "How Citizens & Emergency Crews Cushion Outages",
+        s10_sub: "A water system isn't just pipes — rooftop tanks, water trucks, and repair crews cut real-world impact.",
+        s10_a1_h: "Household Rooftop Tanks",
+        s10_a1_p: "4 h of average demand capacity at 65% household adoption.",
+        s10_a2_h: "Emergency Water-Truck Fleet",
+        s10_a2_p: "4 trucks × 20 m³ on a 2 h delivery cycle to affected areas.",
+        s10_a3_h: "Mobile Maintenance Crews",
+        s10_a3_p: "2 default crews traveling at 25 km/h to isolate and repair breaks.",
+        s10_map_t: "Emergency Fleet & Repair Dispatch Simulation",
+        s10_plain: "Rooftop tanks buy time, water trucks bridge deficits, and repair crews restore pipes faster.",
+        s11_kicker: "Baseline Results (30 Monte Carlo Years)",
+        s11_title: "Agents Cut Unserved Water Volume by 50.4%",
+        s11_sub: "Out of ~6.98 M m³/yr total demand, volumetric reliability climbs to 99.986%.",
+        s11_g_h: "Volumetric Reliability",
+        s11_no_ag: "Without Agents",
+        s11_w_ag: "With Agents",
+        s11_sh_lbl: "shortage hours / yr",
+        s11_vol_h: "Unserved Volume (m³/yr)",
+        s11_b1: "Without Agents (Network Only)",
+        s11_b2: "With Rooftop Tanks & Trucks",
+        s11_rt: "Buffered by Rooftop Tanks",
+        s11_tr: "Delivered by 4 Water Trucks",
+        s11_plain: "The network is highly reliable today, and rooftop tanks plus trucks cut remaining water deficits in half.",
+        s12_kicker: "Paired Root-Cause Attribution",
+        s12_title: "What Actually Causes Water Shortages?",
+        s12_sub: "Paired SHA-256 runs isolate the exact shortage contribution of each failure source.",
+        s12_r1: "Pipe Breaks",
+        s12_r2: "Treatment Plant Failures",
+        s12_r3: "Individual Pump Failures",
+        s12_proof_h: "Engineering Proof: N+1 Pump Redundancy Works 100%",
+        s12_proof_p: "Individual pump failures cause 0.00 h/yr of shortage; pipe breaks and plant outages are the true drivers.",
+        s12_plain: "Backup pumps protect the city completely — pipe breaks and plant outages cause virtually all shortages.",
+        s13_kicker: "Smart Tank & Valve Control",
+        s13_title: "Smart Control Policies Cut Valve Wear by 40.5%",
+        s13_sub: "Comparing legacy operation vs. hysteresis and demand_aware with zero construction cost.",
+        s13_c1_h: "T-RH Tank Valve Cycles (per year)",
+        s13_c2_h: "Waking Up Idle T-Z1 Storage (per year)",
+        s13_plain: "Smarter valve logic cuts mechanical wear by 40.5% and activates an under-used tank — without digging a single meter.",
+        s14_kicker: "Stress Experiments (A–J)",
+        s14_title: "Where Does the Network Break — And What Works Best?",
+        s14_sub: "Log-scale shortage hours (h/yr) expose the 135k population collapse cliff and highlight the optimal ops package.",
+        s14_e1: "Combined Ops Package (demand_aware + 3 crews + 4 trucks)",
+        s14_e2: "Baseline",
+        s14_e3: "Pipe Breaks 2x",
+        s14_e4: "Slow Repair (10 h)",
+        s14_e5: "Lose P-03 Pump Unit",
+        s14_e6: "Pipe Breaks 3x",
+        s14_e7: "Population Growth to 110,000",
+        s14_e8: "Combined Stress (19,818.1 m³)",
+        s14_e9: "Lose Main P-01 Pump Unit",
+        s14_e10: "Population 135,000 (Collapse Edge — 97.847%)",
+        s14_plain: "Between 110k and 135k residents the plant hits a collapse cliff, while the smart ops package cuts deficit to 448.4 m³ (99.994%).",
+        s15_kicker: "Real-World Case Study",
+        s15_title: "13 December Pipe-Break Re-Simulation (DN 500 mm)",
+        s15_sub: "Ring-road main break between M5-01 and M5-02 affecting 24 areas (universities excluded due to private tanks).",
+        s15_m5: "5 h Event (09:00 → 14:00)",
+        s15_def_lbl: "Total Water Deficit During Event",
+        s15_aff: "Affected Areas",
+        s15_eb: "Ebny Beitak 2 (5h)",
+        s15_nu: "North University (5h)",
+        s15_note_t: "Note:",
+        s15_note_p: "Universities excluded (private tanks). Extending repair to 12 h raises deficit to 2,764.8 m³.",
+        s15_plain: "The twin recreated a real city pipe break, pinpointing exactly where deficits hit and how fast they grow if repair drags.",
+        s16_kicker: "Live Web Application",
+        s16_title: "Interactive 3D/2D Digital Twin in the Browser",
+        s16_sub: "10-section analytics dashboard, instant 3D/2D switching, deployed automatically on GitHub Pages with CI/CD.",
+        s16_tech: "Technology Stack",
+        s16_try: "Explore the Live Digital Twin",
+        s16_btn: "Open Live Platform",
+        s16_plain: "Any engineer or decision-maker can open the URL in a browser to inspect the 3D city network with zero installation.",
+        s17_kicker: "Verification & Quality Assurance",
+        s17_title: "Engineering Transparency: 13/14 PASS & 1 Honest FAIL",
+        s17_sub: "We surface the single pressure-margin failure openly because transparency is an engineering strength.",
+        s17_c1: "Mass Balance Error",
+        s17_c2: "Isolated Areas",
+        s17_c3: "Negative Pressures",
+        s17_c4_h: "Minimum Pressure at AREA-14 (1 Honest FAIL)",
+        s17_c4_p: "Measured 14.68 m (1.44 bar) vs. design target 15.30 m (1.50 bar)",
+        s17_plain: "Automated checks prove math accuracy, and flagging the slight pressure dip at AREA-14 lets engineers fix it early.",
+        s18_kicker: "Engineering Roadmap",
+        s18_title: "5 Actionable Recommendations",
+        s18_sub: "Prioritized by impact on New Assiut's drinking-water resilience.",
+        s18_r1_h: "Expand Plant Before 110k",
+        s18_r1_p: "The 405 L/s plant collapses between 110k–135k residents; expand proactively.",
+        s18_r2_h: "Adopt Smart Control",
+        s18_r2_p: "Deploy hysteresis / demand_aware to cut valve wear 40.5% and activate T-Z1.",
+        s18_r3_h: "Fix Pressure Margin",
+        s18_r3_p: "Raise AREA-14 / AREA-11 above the 15.30 m design threshold.",
+        s18_r4_h: "Keep N+1 & 4 Trucks",
+        s18_r4_p: "Maintain pump redundancy and emergency truck fleet for peak resilience.",
+        s18_r5_h: "Collect Field Data",
+        s18_r5_p: "Record real NRW, break rates, and repair times to calibrate future runs.",
+        s18_plain: "Turn on smart control today for free, plan plant expansion before 110k residents, and fix AREA-14 pressure.",
+        s19_kicker: "Scientific Honesty & Next Steps",
+        s19_title: "Limitations & Future Work",
+        s19_sub: "Every model is only as honest as its assumptions — we clearly separate measured design from engineering assumptions.",
+        s19_l_h: "Declared Engineering Assumptions",
+        s19_l1: "• Non-Revenue Water (NRW) levels require field measurements from the water utility.",
+        s19_l2: "• Break rates (2.90/yr) and repair times (MTTR 5.32 h) are declared engineering assumptions.",
+        s19_l3: "• Seasonal and daily consumption curves should be calibrated with real meter logs.",
+        s19_f_h: "Future Roadmap",
+        s19_f1: "• Live SCADA / IoT pressure and flow sensor integration for real-time updates.",
+        s19_f2: "• Calibration against actual Assiut Water Company maintenance records.",
+        s19_f3: "• Water quality (chlorine decay) modeling and >110k expansion planning.",
+        s19_plain: "The platform is ready — connecting real utility field data turns it into a live city control room.",
+        s20_kicker: "Thank You for Listening",
+        s20_title: "Thank You — Questions & Discussion",
+        s20_live: "Launch Live Digital Twin"
+      };
+
+      const I18N_SVG_EN = {
+        s3_real_tag: "REAL WORLD",
+        s3_real_h: "New Assiut Network",
+        s3_real_l1: "Pipes • Pumps • Tanks",
+        s3_real_l2: "61 Areas • 85,344 Residents",
+        s3_virt_tag: "VIRTUAL WORLD",
+        s3_virt_h: "Digital Twin v27",
+        s3_virt_l2: "Agents + 3D/2D Web Map",
+        s3_virt_pill: "Test 30 Years in Minutes",
+        s3_core_1: "Decision Loop",
+        s3_flow_top: "Design, Elevation & Demand Data",
+        s3_flow_bot: "Expansion, Control & Emergency Actions",
+        s5_n1: "Nile Intake",
+        s5_n1a: "East Bank",
+        s5_n1b: "North of Assiut Bridge",
+        s5_n2: "Raw-Water Main",
+        s5_n3: "Treatment Plant",
+        s5_n4: "5 Pump Stations",
+        s5_n4b: "N+1 Redundancy + Gensets",
+        s5_n5: "3 Zones + 5 PRVs",
+        s5_n5b: "Elevation Pressure Control",
+        s5_n6: "Transmission Mains & Feeders",
+        s5_n7: "Storage: 15,750 m³ (14,000 active)",
+        s5_n8: "61 Residential & Service Areas",
+        s5_ppl: "residents",
+        s6_z1: "Low Zone",
+        s6_z2: "Mid Zone",
+        s6_z3: "High Zone",
+        s6_z3d: "Highest City Elevation",
+        s8_zone_part: "Partial Flow (Deficit)",
+        s8_zone_full: "100% Full Supply",
+        s8_g_lbl: "Required Pressure for Full Supply",
+        s10_depot: "Dispatch Depot",
+        s10_z1: "Deficit Area (A)",
+        s10_z2: "Break Site (B)",
+        s15_brk: "Break Site (DN 500 mm)",
+        s15_nu: "North University",
+        s15_eb: "Ebny Beitak 2",
+        s15_up: "Source & Plant",
+        s15_up2: "Continuous Upstream Flow"
+      };
+
+      // Cache original Arabic text for seamless toggling
+      const I18N_AR = {};
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        I18N_AR[el.dataset.i18n] = el.innerHTML;
+      });
+      const I18N_SVG_AR = {};
+      document.querySelectorAll('[data-i18n-svg]').forEach(el => {
+        I18N_SVG_AR[el.dataset.i18nSvg] = el.textContent;
+      });
+
+      /* =======================================================================
+         2. STAGE 16:9 SCALING
+      ======================================================================= */
+      const stage = document.getElementById('stage');
+      function scaleStage() {
+        const vw = window.innerWidth;
+        const vh = window.innerHeight;
+        const scale = Math.min(vw / 1920, vh / 1080);
+        stage.style.transform = `scale(${scale})`;
+      }
+      window.addEventListener('resize', scaleStage);
+      scaleStage();
+
+      /* =======================================================================
+         3. LIGHTWEIGHT 60FPS WATER CAUSTICS / PARTICLE BACKDROP
+      ======================================================================= */
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const canvas = document.getElementById('bg-canvas');
+      const ctx = canvas.getContext('2d');
+      let cw = 0, ch = 0, particles = [];
+
+      function resizeCanvas() {
+        cw = canvas.width = window.innerWidth;
+        ch = canvas.height = window.innerHeight;
+        particles = Array.from({ length: 34 }, () => ({
+          x: Math.random() * cw,
+          y: Math.random() * ch,
+          r: 1.5 + Math.random() * 2.8,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: -0.15 - Math.random() * 0.35,
+          a: 0.15 + Math.random() * 0.45,
+          sand: Math.random() > 0.72
+        }));
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      let t = 0;
+      function drawBackdrop() {
+        if (reducedMotion) return;
+        t += 0.008;
+        ctx.clearRect(0, 0, cw, ch);
+
+        // Soft drifting water caustic waves
+        for (let i = 0; i < 3; i++) {
+          ctx.beginPath();
+          const yBase = ch * (0.28 + i * 0.25);
+          ctx.moveTo(0, yBase);
+          for (let x = 0; x <= cw; x += 90) {
+            const y = yBase + Math.sin(x * 0.003 + t + i * 1.7) * 34 + Math.cos(x * 0.0018 - t * 0.8) * 18;
+            ctx.lineTo(x, y);
+          }
+          ctx.strokeStyle = i === 1 ? 'rgba(233, 201, 139, 0.05)' : 'rgba(34, 211, 238, 0.06)';
+          ctx.lineWidth = 2;
+          ctx.stroke();
+        }
+
+        // Floating water droplets / sand motes
+        for (const p of particles) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = ch + 10; p.x = Math.random() * cw; }
+          if (p.x < -10) p.x = cw + 10;
+          if (p.x > cw + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = p.sand ? `rgba(233, 201, 139, ${p.a * 0.65})` : `rgba(56, 189, 248, ${p.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(drawBackdrop);
+      }
+      if (!reducedMotion) requestAnimationFrame(drawBackdrop);
+
+      /* =======================================================================
+         4. SLIDE ENGINE + FRAGMENTS + GSAP ANIMATIONS
+      ======================================================================= */
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const totalSlides = slides.length;
+      let currentIdx = 0;
+      let currentLang = 'ar';
+      let activeTimelines = [];
+
+      const progressFill = document.getElementById('progress-fill');
+      const slideCounter = document.getElementById('slide-counter');
+      const notesText = document.getElementById('notes-text');
+
+      function hasGsap() { return typeof window.gsap !== 'undefined' && !reducedMotion; }
+
+      function killActiveAnimations() {
+        activeTimelines.forEach(tl => tl && tl.kill && tl.kill());
+        activeTimelines = [];
+      }
+
+      function animateSlideIn(slide) {
+        killActiveAnimations();
+        const animEls = slide.querySelectorAll('.anim-in');
+        const bars = slide.querySelectorAll('.bar-fill');
+        const counters = slide.querySelectorAll('.count-up');
+
+        if (!hasGsap()) {
+          animEls.forEach(el => { el.style.opacity = 1; el.style.transform = 'none'; });
+          bars.forEach(b => { b.style.width = b.dataset.width || '80%'; });
+          counters.forEach(c => {
+            const dec = parseInt(c.dataset.decimals || '0', 10);
+            c.textContent = Number(c.dataset.to).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+          });
+          return;
+        }
+
+        const tl = gsap.timeline();
+        if (animEls.length) {
+          tl.fromTo(animEls, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.55, stagger: 0.08, ease: 'power3.out' }, 0.08);
+        }
+
+        // Animated Bars
+        if (bars.length) {
+          bars.forEach((bar, i) => {
+            tl.fromTo(bar, { width: '0%' }, { width: bar.dataset.width || '80%', duration: 0.85, ease: 'power3.out' }, 0.18 + i * 0.055);
+          });
+        }
+
+        // Animated Count-up KPIs
+        counters.forEach((el, i) => {
+          const target = parseFloat(el.dataset.to);
+          const dec = parseInt(el.dataset.decimals || '0', 10);
+          const obj = { val: 0 };
+          tl.to(obj, {
+            val: target,
+            duration: 1.15,
+            ease: 'power2.out',
+            onUpdate: () => {
+              el.textContent = obj.val.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+            }
+          }, 0.15 + i * 0.07);
+        });
+
+        // Slide-specific signature animations
+        const sNum = parseInt(slide.dataset.slide, 10);
+
+        if (sNum === 6) {
+          const tiers = slide.querySelectorAll('.zone-tier');
+          tl.fromTo(tiers, { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.65, stagger: 0.16, ease: 'power3.out' }, 0.1);
+        }
+
+        if (sNum === 8) {
+          const arc = slide.querySelector('#gauge-pdd-arc');
+          if (arc) tl.fromTo(arc, { strokeDashoffset: 408 }, { strokeDashoffset: 92, duration: 1.2, ease: 'power3.out' }, 0.25);
+          const dot = slide.querySelector('#pdd-dot');
+          if (dot) tl.fromTo(dot, { scale: 0, transformOrigin: 'center' }, { scale: 1, duration: 0.5, ease: 'back.out(2)' }, 0.6);
+        }
+
+        if (sNum === 10) {
+          const truck = slide.querySelector('#agent-truck-1');
+          const crew = slide.querySelector('#agent-crew-1');
+          if (truck) {
+            const tLoop = gsap.timeline({ repeat: -1 });
+            tLoop.set(truck, { x: 110, y: 210 })
+              .to(truck, { x: 340, y: 120, duration: 1.4, ease: 'power1.inOut' })
+              .to(truck, { x: 600, y: 110, duration: 1.5, ease: 'power1.inOut' })
+              .to(truck, { x: 110, y: 210, duration: 1.8, delay: 0.6, ease: 'power1.inOut' });
+            activeTimelines.push(tLoop);
+          }
+          if (crew) {
+            const cLoop = gsap.timeline({ repeat: -1 });
+            cLoop.set(crew, { x: 110, y: 210 })
+              .to(crew, { x: 370, y: 295, duration: 1.6, ease: 'power1.inOut' })
+              .to(crew, { x: 612, y: 285, duration: 1.4, ease: 'power1.inOut' })
+              .to(crew, { x: 110, y: 210, duration: 1.9, delay: 0.7, ease: 'power1.inOut' });
+            activeTimelines.push(cLoop);
+          }
+        }
+
+        if (sNum === 11) {
+          const relGauge = slide.querySelector('#rel-gauge');
+          if (relGauge) tl.fromTo(relGauge, { strokeDashoffset: 455 }, { strokeDashoffset: 28, duration: 1.35, ease: 'power3.out' }, 0.2);
+        }
+
+        activeTimelines.push(tl);
+      }
+
+      function revealAllFragments(slide) {
+        slide.querySelectorAll('.fragment').forEach(f => f.classList.add('revealed'));
+      }
+      function resetFragments(slide) {
+        slide.querySelectorAll('.fragment').forEach(f => f.classList.remove('revealed'));
+      }
+
+      function updateHUD() {
+        const num = currentIdx + 1;
+        slideCounter.textContent = `${String(num).padStart(2, '0')} / ${String(totalSlides).padStart(2, '0')}`;
+        progressFill.style.width = `${(num / totalSlides) * 100}%`;
+        notesText.textContent = (SPEAKER_NOTES[currentLang] || SPEAKER_NOTES.ar)[currentIdx] || '';
+        if (window.location.hash !== `#${num}`) {
+          history.replaceState(null, '', `#${num}`);
+        }
+        document.querySelectorAll('.ov-card').forEach((c, idx) => c.classList.toggle('current', idx === currentIdx));
+      }
+
+      function goToSlide(targetIdx, opts = {}) {
+        const clamped = Math.max(0, Math.min(totalSlides - 1, targetIdx));
+        if (clamped === currentIdx && !opts.force) return;
+
+        const prevSlide = slides[currentIdx];
+        const nextSlide = slides[clamped];
+        const dirSign = clamped >= currentIdx ? 1 : -1;
+        const rtlMult = document.documentElement.dir === 'rtl' ? -1 : 1;
+        const shiftX = dirSign * rtlMult * 60;
+
+        if (prevSlide && prevSlide !== nextSlide) {
+          prevSlide.classList.remove('active');
+          resetFragments(prevSlide);
+          if (hasGsap()) {
+            gsap.set(prevSlide, { clearProps: 'all' });
+          }
+        }
+
+        currentIdx = clamped;
+        nextSlide.classList.add('active');
+        if (opts.revealFragments) {
+          revealAllFragments(nextSlide);
+        } else {
+          resetFragments(nextSlide);
+          // Automatically reveal first fragment on entry so slide never feels empty
+          const firstFrag = nextSlide.querySelector('.fragment');
+          if (firstFrag) setTimeout(() => firstFrag.classList.add('revealed'), 180);
+        }
+
+        if (hasGsap() && !opts.instant) {
+          gsap.fromTo(nextSlide,
+            { opacity: 0, x: shiftX, scale: 0.985 },
+            { opacity: 1, x: 0, scale: 1, duration: 0.45, ease: 'power3.out', clearProps: 'transform' }
+          );
+        }
+
+        animateSlideIn(nextSlide);
+        updateHUD();
+      }
+
+      function nextStep() {
+        const activeSlide = slides[currentIdx];
+        const nextFrag = activeSlide.querySelector('.fragment:not(.revealed)');
+        if (nextFrag) {
+          nextFrag.classList.add('revealed');
+          return;
+        }
+        if (currentIdx < totalSlides - 1) goToSlide(currentIdx + 1);
+      }
+
+      function prevStep() {
+        const activeSlide = slides[currentIdx];
+        const revealed = Array.from(activeSlide.querySelectorAll('.fragment.revealed'));
+        if (revealed.length > 1) {
+          revealed[revealed.length - 1].classList.remove('revealed');
+          return;
+        }
+        if (currentIdx > 0) goToSlide(currentIdx - 1, { revealFragments: true });
+      }
+
+      /* =======================================================================
+         5. INTERACTIVE SLIDE WIDGETS (Slide 1 Parallax, Slide 15 & 16 Toggles)
+      ======================================================================= */
+      const heroOrb = document.getElementById('hero-orb');
+      window.addEventListener('mousemove', (e) => {
+        if (reducedMotion || currentIdx !== 0 || !heroOrb) return;
+        const dx = (e.clientX / window.innerWidth - 0.5) * 26;
+        const dy = (e.clientY / window.innerHeight - 0.5) * 26;
+        heroOrb.style.transform = `translateY(-50%) translate(${dx}px, ${dy}px)`;
+      });
+
+      // Slide 15: 5h vs 12h toggle
+      const dec13Toggle = document.getElementById('dec13-toggle');
+      if (dec13Toggle) {
+        dec13Toggle.addEventListener('click', (e) => {
+          const btn = e.target.closest('.seg-btn');
+          if (!btn) return;
+          dec13Toggle.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          const is12 = btn.dataset.mode === '12h';
+          const defEl = document.getElementById('dec13-deficit');
+          const lblEl = document.getElementById('dec13-mode-lbl');
+          if (defEl) defEl.textContent = is12 ? '2,764.8' : '1,054.5';
+          if (lblEl) {
+            lblEl.textContent = is12
+              ? (currentLang === 'ar' ? 'حساسية 12 ساعة (تأخر الإصلاح)' : '12 h Sensitivity (Extended Repair)')
+              : (currentLang === 'ar' ? 'حادثة 5 ساعات (09:00 → 14:00)' : '5 h Event (09:00 → 14:00)');
+          }
+        });
+      }
+
+      // Slide 16: 3D vs 2D toggle
+      const viewToggle = document.getElementById('view-toggle');
+      const mockSvg = document.getElementById('mock-map-svg');
+      if (viewToggle && mockSvg) {
+        viewToggle.addEventListener('click', (e) => {
+          const btn = e.target.closest('.seg-btn');
+          if (!btn) return;
+          viewToggle.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          mockSvg.style.transform = btn.dataset.view === '2d'
+            ? 'perspective(700px) rotateX(0deg) rotateZ(0deg) scale(1)'
+            : 'perspective(700px) rotateX(38deg) rotateZ(-14deg) scale(1.06)';
+        });
+      }
+
+      /* =======================================================================
+         6. AR / EN LANGUAGE TOGGLE
+      ======================================================================= */
+      const btnLang = document.getElementById('btn-lang');
+      function setLanguage(lang) {
+        currentLang = lang;
+        document.documentElement.lang = lang;
+        document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+        btnLang.textContent = lang === 'ar' ? 'EN' : 'عربي';
+
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.dataset.i18n;
+          if (lang === 'en' && I18N_EN[key]) {
+            el.textContent = I18N_EN[key];
+          } else if (lang === 'ar' && I18N_AR[key] !== undefined) {
+            el.innerHTML = I18N_AR[key];
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-svg]').forEach(el => {
+          const key = el.dataset.i18nSvg;
+          if (lang === 'en' && I18N_SVG_EN[key]) {
+            el.textContent = I18N_SVG_EN[key];
+          } else if (lang === 'ar' && I18N_SVG_AR[key] !== undefined) {
+            el.textContent = I18N_SVG_AR[key];
+          }
+        });
+
+        document.getElementById('notes-title').textContent = lang === 'ar' ? 'ملاحظات المتحدث (N لإغلاق)' : 'Speaker Notes (Press N to close)';
+        document.getElementById('ov-heading').textContent = lang === 'ar' ? 'نظرة عامة على الشرائح (ESC للإغلاق)' : 'Slide Overview (ESC to close)';
+        document.getElementById('goto-lbl').textContent = lang === 'ar' ? 'انتقال سريع إلى شريحة (1 – 20):' : 'Jump to slide (1 – 20):';
+        buildOverview();
+        updateHUD();
+      }
+      btnLang.addEventListener('click', () => setLanguage(currentLang === 'ar' ? 'en' : 'ar'));
+
+      /* =======================================================================
+         7. OVERLAYS: NOTES, OVERVIEW, GOTO, FULLSCREEN
+      ======================================================================= */
+      const notesPanel = document.getElementById('notes-panel');
+      const overviewModal = document.getElementById('overview-modal');
+      const gotoModal = document.getElementById('goto-modal');
+      const gotoInput = document.getElementById('goto-input');
+      const btnNotes = document.getElementById('btn-notes');
+      const btnOverview = document.getElementById('btn-overview');
+
+      function closeOverlays() {
+        overviewModal.classList.remove('open');
+        gotoModal.classList.remove('open');
+        btnOverview.classList.remove('active');
+      }
+
+      function toggleNotes() {
+        notesPanel.classList.toggle('open');
+        btnNotes.classList.toggle('active', notesPanel.classList.contains('open'));
+      }
+
+      function buildOverview() {
+        const grid = document.getElementById('overview-grid');
+        grid.innerHTML = '';
+        slides.forEach((s, idx) => {
+          const titleEl = s.querySelector('.slide-title, .hero-title-ar');
+          const title = titleEl ? titleEl.textContent.trim() : `Slide ${idx + 1}`;
+          const card = document.createElement('button');
+          card.className = 'ov-card' + (idx === currentIdx ? ' current' : '');
+          card.innerHTML = `<div class="ov-num">${String(idx + 1).padStart(2, '0')} / ${totalSlides}</div><div class="ov-title">${title}</div>`;
+          card.addEventListener('click', () => { closeOverlays(); goToSlide(idx); });
+          grid.appendChild(card);
+        });
+      }
+      buildOverview();
+
+      function toggleOverview() {
+        const willOpen = !overviewModal.classList.contains('open');
+        closeOverlays();
+        if (willOpen) {
+          overviewModal.classList.add('open');
+          btnOverview.classList.add('active');
+        }
+      }
+
+      function openGoto() {
+        closeOverlays();
+        gotoModal.classList.add('open');
+        gotoInput.value = '';
+        setTimeout(() => gotoInput.focus(), 40);
+      }
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+        } else {
+          document.exitFullscreen && document.exitFullscreen();
+        }
+      }
+
+      document.getElementById('btn-prev').addEventListener('click', prevStep);
+      document.getElementById('btn-next').addEventListener('click', nextStep);
+      btnNotes.addEventListener('click', toggleNotes);
+      document.getElementById('notes-close').addEventListener('click', toggleNotes);
+      btnOverview.addEventListener('click', toggleOverview);
+      document.getElementById('ov-close').addEventListener('click', closeOverlays);
+      document.getElementById('btn-fs').addEventListener('click', toggleFullscreen);
+      document.getElementById('goto-cancel').addEventListener('click', closeOverlays);
+      document.getElementById('goto-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const n = parseInt(gotoInput.value, 10);
+        if (n >= 1 && n <= totalSlides) goToSlide(n - 1);
+        closeOverlays();
+      });
+
+      /* =======================================================================
+         8. KEYBOARD & TOUCH NAVIGATION (RTL-AWARE)
+      ======================================================================= */
+      window.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT') {
+          if (e.key === 'Escape') closeOverlays();
+          return;
+        }
+        const isRTL = document.documentElement.dir === 'rtl';
+
+        switch (e.key) {
+          case 'ArrowLeft':
+            e.preventDefault();
+            isRTL ? nextStep() : prevStep();
+            break;
+          case 'ArrowRight':
+            e.preventDefault();
+            isRTL ? prevStep() : nextStep();
+            break;
+          case ' ':
+          case 'ArrowDown':
+          case 'PageDown':
+            e.preventDefault();
+            nextStep();
+            break;
+          case 'ArrowUp':
+          case 'PageUp':
+            e.preventDefault();
+            prevStep();
+            break;
+          case 'Home':
+            e.preventDefault();
+            goToSlide(0);
+            break;
+          case 'End':
+            e.preventDefault();
+            goToSlide(totalSlides - 1);
+            break;
+          case 'f': case 'F':
+            e.preventDefault();
+            toggleFullscreen();
+            break;
+          case 'o': case 'O':
+            e.preventDefault();
+            toggleOverview();
+            break;
+          case 'n': case 'N':
+            e.preventDefault();
+            toggleNotes();
+            break;
+          case 'g': case 'G':
+            e.preventDefault();
+            openGoto();
+            break;
+          case 'l': case 'L':
+            e.preventDefault();
+            setLanguage(currentLang === 'ar' ? 'en' : 'ar');
+            break;
+          case 'Escape':
+            closeOverlays();
+            if (notesPanel.classList.contains('open')) toggleNotes();
+            break;
+        }
+      });
+
+      // Touch swipe support
+      let touchStartX = 0;
+      window.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+      window.addEventListener('touchend', (e) => {
+        const dx = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(dx) < 55) return;
+        const isRTL = document.documentElement.dir === 'rtl';
+        if (dx < 0) { isRTL ? prevStep() : nextStep(); }
+        else { isRTL ? nextStep() : prevStep(); }
+      }, { passive: true });
+
+      // Ensure all counters, gauges, bars, and fragments are in final state for PDF printing
+      window.addEventListener('beforeprint', () => {
+        document.querySelectorAll('.count-up').forEach(c => {
+          const dec = parseInt(c.dataset.decimals || '0', 10);
+          c.textContent = Number(c.dataset.to).toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec });
+        });
+        document.querySelectorAll('.bar-fill').forEach(b => { b.style.width = b.dataset.width || '80%'; });
+        document.querySelectorAll('.fragment').forEach(f => f.classList.add('revealed'));
+        const pddArc = document.getElementById('gauge-pdd-arc');
+        if (pddArc) pddArc.style.strokeDashoffset = '92';
+        const relGauge = document.getElementById('rel-gauge');
+        if (relGauge) relGauge.style.strokeDashoffset = '28';
+      });
+
+      // Hash initialization
+      function initFromHash() {
+        const match = window.location.hash.match(/^#(\d+)$/);
+        const startIdx = match ? Math.max(0, Math.min(totalSlides - 1, parseInt(match[1], 10) - 1)) : 0;
+        goToSlide(startIdx, { force: true, instant: true });
+      }
+      window.addEventListener('hashchange', initFromHash);
+      window.addEventListener('load', initFromHash);
+      if (document.readyState === 'complete') initFromHash();
+    })();
+  </script>
+</body>
+</html>

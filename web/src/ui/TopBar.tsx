@@ -6,12 +6,12 @@ import { PYTHON_BACKEND_AVAILABLE, STATIC_MODE_NOTE_AR } from '../lib/simApi';
 import {
   IconActivity,
   IconBarChart,
-  IconDroplet,
   IconLayoutDashboard,
   IconMap,
   IconPlay,
   IconSearch,
 } from '../components/ui/Icons';
+import { BrandLogo } from '../components/ui/BrandLogo';
 
 const LiveCoordsReadout: React.FC = React.memo(() => {
   const spanRef = useRef<HTMLDivElement | null>(null);
@@ -143,12 +143,16 @@ export const TopBar: React.FC<TopBarProps> = ({ data, onReturnHome }) => {
         title="العودة للصفحة الرئيسية"
         className="flex cursor-pointer items-center gap-2.5 rounded-lg px-1.5 py-1 text-right transition hover:bg-white/[0.05]"
       >
-        <div className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-[#0EA5E9]/35 bg-[#0EA5E9]/12 text-[#38BDF8]">
-          <IconDroplet size={15} />
-        </div>
+        <BrandLogo variant="icon" animationMode="reveal" className="h-8 w-8 shrink-0" />
         <div className="leading-tight">
-          <div dir="ltr" className="text-right text-[13px] font-bold tracking-tight text-[#F1F5F9]">
-            New Assiut Water Twin
+          <div dir="ltr" className="flex items-center gap-1.5 text-right text-[13px] font-bold tracking-tight text-[#F1F5F9]">
+            <span className="text-[9px] font-bold tracking-[0.18em] text-[#E9C98B]">NEW</span>
+            <span>
+              Assiut<span className="text-[#22D3EE]">Flow</span>
+            </span>
+            <span className="rounded-full bg-gradient-to-r from-[#0EA5E9] to-[#D4A857] px-1.5 py-[1px] text-[8.5px] font-extrabold tracking-wider text-white">
+              TWIN
+            </span>
           </div>
           <LiveCoordsReadout />
         </div>
